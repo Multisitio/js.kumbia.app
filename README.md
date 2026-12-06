@@ -5,11 +5,12 @@ Dependency-free browser behaviors declared with `data-*`. The documentation uses
 ## Build and preview
 
 ```sh
+npm ci --ignore-scripts
 python build.py
 php -S 127.0.0.1:8080 -t web
 ```
 
-Open http://127.0.0.1:8080/. Build uses the Python standard library. The docs are static; PHP is only used for the stateless AJAX examples. No application database is involved.
+Open http://127.0.0.1:8080/. The build uses Prism for HTML and JavaScript syntax highlighting. The generated docs are static and do not load Prism; PHP is only used for the stateless AJAX examples. No application database is involved.
 
 ## Source and compatibility
 

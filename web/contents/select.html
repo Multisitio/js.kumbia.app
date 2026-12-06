@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Select | KumbiaJS</title>
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
-	<link rel="stylesheet" href="/css/docs.css?v=2600-family">
+	<link rel="stylesheet" href="/css/docs.css?v=2600-examples">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/kumbia.js?v=2600" defer></script>
 </head>
@@ -32,7 +32,7 @@
 				<h1>Select</h1>
 				<p>Use a select to load a fragment, navigate to a page or display an existing group.</p>
 <hr><h2>Load: data-ajax and data-href</h2><p>The selected value is appended as one path segment to data-href. Empty options do nothing.</p>
-<fieldset><legend>Live example</legend>
+<fieldset data-live-example><legend>Live example</legend>
 <label>Choose a color
 	<select data-ajax="#select-result" data-href="/examples/choice">
 		<option value="">Choose…</option>
@@ -42,16 +42,16 @@
 </label>
 <p id="select-result" aria-live="polite">No color selected.</p>
 </fieldset>
-<details><summary>View HTML</summary><pre><code>&lt;label&gt;Choose a color
-	&lt;select data-ajax=&quot;#select-result&quot; data-href=&quot;/examples/choice&quot;&gt;
-		&lt;option value=&quot;&quot;&gt;Choose…&lt;/option&gt;
-		&lt;option value=&quot;green.html&quot;&gt;Green&lt;/option&gt;
-		&lt;option value=&quot;blue.html&quot;&gt;Blue&lt;/option&gt;
-	&lt;/select&gt;
-&lt;/label&gt;
-&lt;p id=&quot;select-result&quot; aria-live=&quot;polite&quot;&gt;No color selected.&lt;/p&gt;</code></pre></details>
+<details><summary>View HTML</summary><pre><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span><span class="token punctuation">></span></span>Choose a color
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>select</span> <span class="token attr-name">data-ajax</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#select-result<span class="token punctuation">"</span></span> <span class="token attr-name">data-href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/examples/choice<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>option</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Choose…<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>option</span><span class="token punctuation">></span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>option</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>green.html<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Green<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>option</span><span class="token punctuation">></span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>option</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>blue.html<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Blue<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>option</span><span class="token punctuation">></span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>select</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>select-result<span class="token punctuation">"</span></span> <span class="token attr-name">aria-live</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>polite<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>No color selected.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre></details>
 <hr><h2>Navigate: data-redirect</h2><p>The selected value is appended as one path segment to the base URL. This performs normal same-origin navigation.</p>
-<fieldset><legend>Live example</legend>
+<fieldset data-live-example><legend>Live example</legend>
 <label>Go to a reference page
 	<select data-redirect="/contents">
 		<option value="">Choose…</option>
@@ -60,15 +60,15 @@
 	</select>
 </label>
 </fieldset>
-<details><summary>View HTML</summary><pre><code>&lt;label&gt;Go to a reference page
-	&lt;select data-redirect=&quot;/contents&quot;&gt;
-		&lt;option value=&quot;&quot;&gt;Choose…&lt;/option&gt;
-		&lt;option value=&quot;effects.html&quot;&gt;Effects&lt;/option&gt;
-		&lt;option value=&quot;scroll.html&quot;&gt;Auto-scroll&lt;/option&gt;
-	&lt;/select&gt;
-&lt;/label&gt;</code></pre></details>
+<details><summary>View HTML</summary><pre><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span><span class="token punctuation">></span></span>Go to a reference page
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>select</span> <span class="token attr-name">data-redirect</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/contents<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>option</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Choose…<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>option</span><span class="token punctuation">></span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>option</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>effects.html<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Effects<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>option</span><span class="token punctuation">></span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>option</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>scroll.html<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Auto-scroll<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>option</span><span class="token punctuation">></span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>select</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span></code></pre></details>
 <hr><h2>Switch groups: data-change_toggle and data-grp</h2><p>The selector identifies the groups. Only the group whose data-grp matches the chosen value is shown. Switching keeps any values you typed.</p>
-<fieldset><legend>Live example</legend>
+<fieldset data-live-example><legend>Live example</legend>
 <label>Choose a format
 	<select data-change_toggle="[data-format-example]">
 		<option value="table">Board game</option>
@@ -78,14 +78,14 @@
 <label data-format-example data-grp="table">Board game <input></label>
 <label data-format-example data-grp="role" hidden>Roleplaying game <input></label>
 </fieldset>
-<details><summary>View HTML</summary><pre><code>&lt;label&gt;Choose a format
-	&lt;select data-change_toggle=&quot;[data-format-example]&quot;&gt;
-		&lt;option value=&quot;table&quot;&gt;Board game&lt;/option&gt;
-		&lt;option value=&quot;role&quot;&gt;Roleplaying&lt;/option&gt;
-	&lt;/select&gt;
-&lt;/label&gt;
-&lt;label data-format-example data-grp=&quot;table&quot;&gt;Board game &lt;input&gt;&lt;/label&gt;
-&lt;label data-format-example data-grp=&quot;role&quot; hidden&gt;Roleplaying game &lt;input&gt;&lt;/label&gt;</code></pre></details>
+<details><summary>View HTML</summary><pre><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span><span class="token punctuation">></span></span>Choose a format
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>select</span> <span class="token attr-name">data-change_toggle</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>[data-format-example]<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>option</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>table<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Board game<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>option</span><span class="token punctuation">></span></span>
+		<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>option</span> <span class="token attr-name">value</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>role<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Roleplaying<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>option</span><span class="token punctuation">></span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>select</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">data-format-example</span> <span class="token attr-name">data-grp</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>table<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Board game <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">data-format-example</span> <span class="token attr-name">data-grp</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>role<span class="token punctuation">"</span></span> <span class="token attr-name">hidden</span><span class="token punctuation">></span></span>Roleplaying game <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span></code></pre></details>
 			</section>
 		</section>
 		<footer><p>KumbiaJS 2.6.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>

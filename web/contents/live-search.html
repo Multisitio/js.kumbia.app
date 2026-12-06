@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Live search | KumbiaJS</title>
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
-	<link rel="stylesheet" href="/css/docs.css?v=2600-family">
+	<link rel="stylesheet" href="/css/docs.css?v=2600-examples">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/kumbia.js?v=2600" defer></script>
 </head>
@@ -32,16 +32,16 @@
 				<h1>Live search</h1>
 				<p>Send input changes to a local endpoint. The current value arrives as keywords, and only the latest request for the result target can update it.</p>
 <hr><h2>data-live and data-href</h2><p>Try dragon, goblin, or wolf. A paste or mobile input change works as well as a keystroke.</p>
-<fieldset><legend>Live example</legend>
+<fieldset data-live-example><legend>Live example</legend>
 <label>Search creatures
 	<input type="search" data-live="#live-result" data-href="/examples/fragment.php?kind=search" autocomplete="off">
 </label>
 <ul id="live-result" aria-live="polite"><li>Enter a creature name.</li></ul>
 </fieldset>
-<details><summary>View HTML</summary><pre><code>&lt;label&gt;Search creatures
-	&lt;input type=&quot;search&quot; data-live=&quot;#live-result&quot; data-href=&quot;/examples/fragment.php?kind=search&quot; autocomplete=&quot;off&quot;&gt;
-&lt;/label&gt;
-&lt;ul id=&quot;live-result&quot; aria-live=&quot;polite&quot;&gt;&lt;li&gt;Enter a creature name.&lt;/li&gt;&lt;/ul&gt;</code></pre></details>
+<details><summary>View HTML</summary><pre><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span><span class="token punctuation">></span></span>Search creatures
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>search<span class="token punctuation">"</span></span> <span class="token attr-name">data-live</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#live-result<span class="token punctuation">"</span></span> <span class="token attr-name">data-href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/examples/fragment.php?kind=search<span class="token punctuation">"</span></span> <span class="token attr-name">autocomplete</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>off<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>live-result<span class="token punctuation">"</span></span> <span class="token attr-name">aria-live</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>polite<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Enter a creature name.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">></span></span></code></pre></details>
 			</section>
 		</section>
 		<footer><p>KumbiaJS 2.6.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>

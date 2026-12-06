@@ -22,8 +22,31 @@
 	height: 24px;
 }
 
-[data-doc-layout] fieldset {
+[data-live-example] {
 	min-inline-size: 0;
+	max-inline-size: 100%;
+	box-sizing: border-box;
+	padding: 16px 20px 20px;
+}
+
+[data-live-example] > legend {
+	margin: 0;
+}
+
+[data-doc-layout] pre .token:is(.tag, .keyword, .boolean, .constant, .number) {
+	color: #ffa9d1;
+}
+
+[data-doc-layout] pre .token:is(.attr-name, .property, .function, .class-name) {
+	color: #9edbff;
+}
+
+[data-doc-layout] pre .token:is(.attr-value, .string, .template-string, .regex) {
+	color: #c4e793;
+}
+
+[data-doc-layout] pre .token:is(.comment, .punctuation, .operator) {
+	color: #b7c1ce;
 }
 
 [data-doc-layout] :is(pre, code) {

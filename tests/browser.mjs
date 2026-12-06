@@ -107,6 +107,24 @@ try {
 	await waitFor("data-keep", "document.querySelector('#keep-result').textContent.includes('Kept')");
 
 	await nav("/contents/live-search.html");
+	await click("details > summary");
+	await waitFor("live example has the KumbiaCSS dialog inset on mobile", `(() => {
+		const field = document.querySelector('[data-live-example]');
+		const box = field.getBoundingClientRect();
+		const input = field.querySelector('input').getBoundingClientRect();
+		return getComputedStyle(field).paddingInlineStart === '20px'
+			&& input.left - box.left >= 20 && box.right - input.right >= 20
+			&& document.documentElement.scrollWidth <= 391;
+	})()`);
+	await waitFor("HTML source is colored without a browser highlighter", `(() => {
+		const code = document.querySelector('details[open] pre code');
+		return code.textContent.includes('<input type="search" data-live="#live-result"')
+			&& new Set(Array.from(code.querySelectorAll('.token'), el => getComputedStyle(el).color)).size > 2
+			&& !window.Prism && !code.querySelector('[style]');
+	})()`);
+	await cdp("Emulation.setDeviceMetricsOverride", { width: 1100, height: 900, deviceScaleFactor: 1, mobile: false });
+	await waitFor("live example keeps its desktop inset", "getComputedStyle(document.querySelector('[data-live-example]')).paddingInlineStart === '20px'");
+	await cdp("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 	await change("[data-live]", "dra", "input");
 	await change("[data-live]", "wolf", "input");
 	await waitFor("latest search wins", "document.querySelector('#live-result').textContent.trim()==='Wolf'");

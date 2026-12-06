@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Auto-scroll | KumbiaJS</title>
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
-	<link rel="stylesheet" href="/css/docs.css?v=2600-family">
+	<link rel="stylesheet" href="/css/docs.css?v=2600-examples">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/kumbia.js?v=2600" defer></script>
 </head>
@@ -32,7 +32,7 @@
 				<h1>Auto-scroll</h1>
 				<p>Put data-autoscroll on the element that scrolls, not its parent. Newly added content takes it to the end. Use it where following the latest item is the expected behavior.</p>
 <hr><h2>data-autoscroll</h2><p>Watch the log position when messages are added. This demo uses the same cloning action as the Actions page.</p>
-<fieldset><legend>Live example</legend>
+<fieldset data-live-example><legend>Live example</legend>
 <button type="button" data-clone_append="#log-source li, #example-log">Add a log entry</button>
 <ul id="log-source" hidden><li>A new message arrived.</li></ul>
 <ol id="example-log" data-demo-scroll data-autoscroll tabindex="0" aria-label="Example log">
@@ -41,22 +41,22 @@
 	<li>Latest entry</li>
 </ol>
 </fieldset>
-<details><summary>View HTML</summary><pre><code>&lt;button type=&quot;button&quot; data-clone_append=&quot;#log-source li, #example-log&quot;&gt;Add a log entry&lt;/button&gt;
-&lt;ul id=&quot;log-source&quot; hidden&gt;&lt;li&gt;A new message arrived.&lt;/li&gt;&lt;/ul&gt;
-&lt;ol id=&quot;example-log&quot; data-demo-scroll data-autoscroll tabindex=&quot;0&quot; aria-label=&quot;Example log&quot;&gt;
-	&lt;li&gt;First entry&lt;/li&gt;
-	&lt;li&gt;Another entry&lt;/li&gt;
-	&lt;li&gt;Latest entry&lt;/li&gt;
-&lt;/ol&gt;</code></pre></details>
+<details><summary>View HTML</summary><pre><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>button<span class="token punctuation">"</span></span> <span class="token attr-name">data-clone_append</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#log-source li, #example-log<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Add a log entry<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ul</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>log-source<span class="token punctuation">"</span></span> <span class="token attr-name">hidden</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>A new message arrived.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ul</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>ol</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>example-log<span class="token punctuation">"</span></span> <span class="token attr-name">data-demo-scroll</span> <span class="token attr-name">data-autoscroll</span> <span class="token attr-name">tabindex</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>0<span class="token punctuation">"</span></span> <span class="token attr-name">aria-label</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>Example log<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>First entry<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Another entry<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+	<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>li</span><span class="token punctuation">></span></span>Latest entry<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>li</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>ol</span><span class="token punctuation">></span></span></code></pre></details>
 <hr><h2>data-remove_id and data-id</h2><p>A dynamically inserted marker removes the first matching data-id and then removes itself. The demo inserts its marker through AJAX.</p>
-<fieldset><legend>Live example</legend>
+<fieldset data-live-example><legend>Live example</legend>
 <a href="/examples/fragment.php?kind=remove" data-ajax="#remove-mount">Load a removal marker</a>
 <p data-id="demo-row">This row will be removed.</p>
 <p id="remove-mount" aria-live="polite">Waiting for the fragment.</p>
 </fieldset>
-<details><summary>View HTML</summary><pre><code>&lt;a href=&quot;/examples/fragment.php?kind=remove&quot; data-ajax=&quot;#remove-mount&quot;&gt;Load a removal marker&lt;/a&gt;
-&lt;p data-id=&quot;demo-row&quot;&gt;This row will be removed.&lt;/p&gt;
-&lt;p id=&quot;remove-mount&quot; aria-live=&quot;polite&quot;&gt;Waiting for the fragment.&lt;/p&gt;</code></pre></details>
+<details><summary>View HTML</summary><pre><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/examples/fragment.php?kind=remove<span class="token punctuation">"</span></span> <span class="token attr-name">data-ajax</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#remove-mount<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Load a removal marker<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">data-id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>demo-row<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>This row will be removed.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>remove-mount<span class="token punctuation">"</span></span> <span class="token attr-name">aria-live</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>polite<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Waiting for the fragment.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre></details>
 			</section>
 		</section>
 		<footer><p>KumbiaJS 2.6.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>

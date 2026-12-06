@@ -1,6 +1,7 @@
 from html import escape
 import json
 from pathlib import Path
+from subprocess import run
 
 root = Path(__file__).resolve().parent
 web = root / 'web'
@@ -9,6 +10,15 @@ bundle = ''.join(path.read_text(encoding='utf-8') for path in modules)
 (web / 'javascript').mkdir(exist_ok=True)
 (web / 'javascript/kumbia.js').write_text(bundle, encoding='utf-8', newline='\n')
 sections = json.loads((root / 'docs/reference.json').read_text(encoding='utf-8'))
+snippets = [
+	['javascript' if slug == 'api' else 'markup', code]
+	for _, slug, _, examples in sections
+	for _, _, code, *_ in examples if code
+]
+highlighted = iter(json.loads(run(
+	['node', str(root / 'docs/highlight.cjs')], input=json.dumps(snippets),
+	capture_output=True, encoding='utf-8', check=True
+).stdout))
 (web / 'contents').mkdir(exist_ok=True)
 
 def layout(title, slug, body):
@@ -23,7 +33,7 @@ def layout(title, slug, body):
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{escape(title)} | KumbiaJS</title>
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
-	<link rel="stylesheet" href="/css/docs.css?v=2600-family">
+	<link rel="stylesheet" href="/css/docs.css?v=2600-examples">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/kumbia.js?v=2600" defer></script>
 </head>
@@ -59,10 +69,10 @@ for title, slug, intro, examples in sections:
 		if not code:
 			continue
 		if demo:
-			body.append(f'<fieldset><legend>Live example</legend>\n{code}\n</fieldset>')
+			body.append(f'<fieldset data-live-example><legend>Live example</legend>\n{code}\n</fieldset>')
 		is_js = slug == 'api'
 		nav_label = 'View JavaScript' if is_js else 'View HTML'
-		body.append(f'<details><summary>{nav_label}</summary><pre><code>{escape(code)}</code></pre></details>')
+		body.append(f'<details><summary>{nav_label}</summary><pre><code>{next(highlighted)}</code></pre></details>')
 	page = layout(title, slug, '\n'.join(body))
 	(web / f'contents/{slug}.html').write_text(page, encoding='utf-8', newline='\n')
 	if slug == 'introduction':

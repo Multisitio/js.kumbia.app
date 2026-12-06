@@ -11,3 +11,5 @@
 - ROLEplus Componentes is the shared v2.5 baseline. Fichas contains useful native visibility and fetch changes. Editor's autosave and MTGsearch's jQuery bindings are app-specific, not requirements for this library.
 - Exercise form validation, retries, keyboard submission and dynamically inserted controls. A shorter example does not count if the reader cannot try it.
 - Treat fetched fragments as trusted, server-rendered, same-origin content. Removing scripts and inline handlers does not safely turn arbitrary user-supplied HTML into a template.
+
+- KumbiaCSS gives fieldsets zero padding by default. In the docs, follow the spacing of the KumbiaCSS Dialog examples without changing the shared framework. Highlight the original snippets at build time; keep the copied text intact and the browser free of highlighting dependencies.
