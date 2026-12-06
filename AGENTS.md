@@ -22,3 +22,5 @@
 - Keep the 2.x release separate. Verify links, native form semantics, stale searches, controls added by AJAX and a real editable password field through the local documentation before committing. Do not treat clipboard or share mocks as operating system verification.
 
 - Publish the versioned download before matching docs; the unversioned public script and old demo URLs still belong to 2.6.0. Do not overwrite them when publishing a major version.
+
+- For a field with a trailing icon, use adjacent controls in KumbiaCSS data-field-group and check the seam at phone and desktop sizes. Do not isolate the button in another row or restyle either control.

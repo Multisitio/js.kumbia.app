@@ -29,6 +29,10 @@
 	padding: 16px 20px 20px;
 }
 
+[data-live-example] > p[data-field-group] {
+	display: flex;
+}
+
 [data-live-example] > legend {
 	margin: 0;
 }

@@ -20,6 +20,7 @@ def layout(title, slug, body):
 		f'<li><a href="/contents/{key}.html"' + (' aria-current="page"' if key == slug else '') + f'>{escape(label)}</a></li>'
 		for label, key, *_ in sections
 	)
+	style_version = "2600-pygments-eye" if slug == "actions" else "2600-pygments"
 	return f'''<!doctype html>
 <html lang="en" data-color="green" data-theme="dark">
 <head>
@@ -27,7 +28,7 @@ def layout(title, slug, body):
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{escape(title)} | KumbiaJS</title>
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
-	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments">
+	<link rel="stylesheet" href="/css/docs.css?v={style_version}">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/{filename}" defer></script>
 </head>

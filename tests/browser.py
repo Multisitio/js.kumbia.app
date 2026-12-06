@@ -212,6 +212,23 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		waitFor("toggle hides an existing target", "document.querySelector('#effect-target').hidden")
 
 		nav("/contents/actions.html")
+		joined = """(() => {
+			const field = document.querySelector('#passphrase');
+			const eye = field.nextElementSibling;
+			const a = field.getBoundingClientRect();
+			const b = eye.getBoundingClientRect();
+			const image = eye.querySelector('img');
+			return eye.matches('button[data-attr]') && field.labels.length === 1 && image.complete && image.naturalWidth > 0
+				&& Math.abs(a.right - b.left) < 1 && Math.abs(a.top + a.bottom - b.top - b.bottom) < 2
+				&& b.right <= document.documentElement.clientWidth
+				&& getComputedStyle(field).borderTopRightRadius === '0px'
+				&& getComputedStyle(eye).borderTopLeftRadius === '0px';
+		})()"""
+		for width in (320, 414, 1100):
+			viewport(width, 844, width < 600)
+			waitFor(f"eye sits flush with its field at {width}px", joined)
+		viewport(390, 844, True)
+
 
 		run("""(() => {
 			const field = document.querySelector('#passphrase');
