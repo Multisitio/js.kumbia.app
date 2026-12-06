@@ -7,7 +7,7 @@
       [
         "Install",
         "Download the bundle and serve it from your own site. Load it once with defer. Use native HTML as the starting point; interactive examples on this site load the same bundle.",
-        "<script src=\"/javascript/kumbia.js\" defer></script>",
+        "<script src=\"/javascript/kumbia-3.0.0.js\" defer></script>",
         false
       ],
       [
@@ -209,7 +209,7 @@
   [
     "Migration",
     "migration",
-    "KumbiaJS 3.0 consolidates the behavior of 2.7.0 into shared attribute families. It does not interpret 2.x declarations. Keep existing projects on 2.x until you update both markup and script.",
+    "KumbiaJS 3.0 consolidates the behavior of 2.7.0 into shared attribute families. It does not interpret 2.x declarations. Keep existing projects on 2.x until you update both markup and script. The existing /javascript/kumbia.js download still serves 2.6.0; use the versioned download for 3.0.",
     [
       [
         "AJAX and fields",

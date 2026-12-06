@@ -77,6 +77,11 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		cdp("Emulation.setEmulatedMedia", features=[{"name":"prefers-reduced-motion","value":"reduce"}])
 		viewport(1100, 900, False)
 		nav("/")
+		waitFor("versioned download and legacy download are separate", """(() => {
+			const downloads = Array.from(document.querySelectorAll('a[download]'), a => a.getAttribute('href'));
+			return downloads.includes('/javascript/kumbia-3.0.0.js') && downloads.includes('/javascript/kumbia.js')
+				&& !!document.querySelector('script[src="/javascript/kumbia-3.0.0.js"]');
+		})()""")
 		waitFor("desktop navigation", "getComputedStyle(document.querySelector('aside')).display!=='none' && document.querySelectorAll('aside li').length===9")
 		click("[data-effect^=toggle]")
 		waitFor("intro reveals one real element", "!document.querySelector('#hello').hidden")

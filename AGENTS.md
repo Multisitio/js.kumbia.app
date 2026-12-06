@@ -20,3 +20,5 @@
 
 - KumbiaJS 3 uses one attribute per family. The operation comes first; fields with commas use a quoted argument. Do not add a per-operation alias or interpret 2.x syntax in 3.x.
 - Keep the 2.x release separate. Verify links, native form semantics, stale searches, controls added by AJAX and a real editable password field through the local documentation before committing. Do not treat clipboard or share mocks as operating system verification.
+
+- Publish the versioned download before matching docs; the unversioned public script and old demo URLs still belong to 2.6.0. Do not overwrite them when publishing a major version.

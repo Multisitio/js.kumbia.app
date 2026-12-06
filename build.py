@@ -1,5 +1,6 @@
 from html import escape
 import json
+import re
 from pathlib import Path
 from docs.highlight import highlight
 
@@ -8,7 +9,9 @@ web = root / 'web'
 modules = sorted((root / 'src').glob('*.js'))
 bundle = ''.join(path.read_text(encoding='utf-8') for path in modules)
 (web / 'javascript').mkdir(exist_ok=True)
-(web / 'javascript/kumbia.js').write_text(bundle, encoding='utf-8', newline='\n')
+version = re.search(r'/\* KumbiaJS ([0-9.]+) \|', bundle)[1]
+filename = f'kumbia-{version}.js'
+(web / 'javascript' / filename).write_text(bundle, encoding='utf-8', newline='\n')
 sections = json.loads((root / 'docs/reference.json').read_text(encoding='utf-8'))
 (web / 'contents').mkdir(exist_ok=True)
 
@@ -26,7 +29,7 @@ def layout(title, slug, body):
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
 	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
-	<script src="/javascript/kumbia.js?v=3000" defer></script>
+	<script src="/javascript/{filename}" defer></script>
 </head>
 <body>
 	<nav aria-label="Site">
@@ -44,7 +47,7 @@ def layout(title, slug, body):
 				{body}
 			</section>
 		</section>
-		<footer><p>KumbiaJS 3.0.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+		<footer><p>KumbiaJS {version} · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
 	</main>
 </body>
 </html>
@@ -53,7 +56,8 @@ def layout(title, slug, body):
 for title, slug, intro, examples in sections:
 	body = [f'<p>{escape(intro)}</p>']
 	if slug == 'introduction':
-		body.append('<p><a role="button" download href="/javascript/kumbia.js">Download KumbiaJS</a> <a href="/contents/ajax.html">Explore the reference</a></p>')
+		body.append(f'<p><a role="button" download href="/javascript/{filename}">Download KumbiaJS {version}</a> <a href="/contents/ajax.html">Explore the reference</a></p>')
+		body.append('<p>Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>')
 	for heading, description, code, *flags in examples:
 		demo = not flags or flags[0]
 		body.append(f'<hr><h2>{escape(heading)}</h2><p>{escape(description)}</p>')

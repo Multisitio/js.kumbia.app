@@ -1,4 +1,4 @@
-/* KumbiaJS 3.0.0 | Derived from ROLEplus Componentes and Fichas */
+/* KumbiaJS 2.6.0 | Derived from ROLEplus Componentes and Fichas */
 ((global) => {
 	"use strict";
 
@@ -15,6 +15,19 @@
 	}
 
 	const Utils = {
+		getData(el, key) {
+			if (!el || !el.getAttribute) return null;
+			const name = key.replace(/[A-Z]/g, c => "-" + c.toLowerCase());
+			return el.getAttribute("data-" + key) || el.getAttribute("data-" + name) || el.getAttribute("data-" + name.replace(/-/g, "_"));
+		},
+		requireSelector(raw, label) {
+			const selector = String(raw || "").trim();
+			if (!selector) log(label + ": missing selector");
+			return selector;
+		},
+		selectorOf(el, fallback) {
+			return fallback || (el && (el.id ? "#" + el.id : el.localName)) || "";
+		},
 		toQuery(params) {
 			const query = new URLSearchParams(params || {}).toString();
 			return query ? "?" + query : "";
@@ -84,7 +97,7 @@
 		else if (mode === "prepend") target.prepend(fragment);
 		else target.replaceChildren(fragment);
 		target.hidden = false;
-		if (target.matches('[data-scroll="follow"]')) AutoScroll.force(target);
+		if (target.hasAttribute("data-autoscroll")) AutoScroll.force(target);
 	}
 
 	async function getFragment(target, url, params) {
@@ -202,8 +215,8 @@
 		}
 
 		function scan(root = document) {
-			if (root.matches && root.matches("[data-scroll=\"follow\"]")) setup(root);
-			root.querySelectorAll("[data-scroll=\"follow\"]").forEach(setup);
+			if (root.matches && root.matches("[data-autoscroll]")) setup(root);
+			root.querySelectorAll("[data-autoscroll]").forEach(setup);
 		}
 
 		function prune(all) {
@@ -215,22 +228,17 @@
 		return { setup, scan, force, disconnect, prune };
 	})();
 
-
 	const DeferredRemove = {
 		apply(root = document) {
-			const selector = '[data-dom^="remove-id,"]';
-			const markers = Array.from(root.querySelectorAll(selector));
-			if (root.matches && root.matches(selector)) markers.unshift(root);
+			const markers = Array.from(root.querySelectorAll("[data-remove_id]"));
+			if (root.matches && root.matches("[data-remove_id]")) markers.unshift(root);
 			for (const marker of markers) {
-				try {
-					const [, id, ...extra] = fields(marker.getAttribute("data-dom"));
-					if (!id || extra.length) throw new SyntaxError("remove-id needs an element ID");
-					const target = document.getElementById(id);
-					if (target && !target.contains(marker)) target.remove();
-					marker.remove();
-				} catch (error) {
-					reportError(marker, error);
+				const id = marker.getAttribute("data-remove_id");
+				if (id) {
+					const target = document.querySelector('[data-id="' + CSS.escape(id) + '"]');
+					if (target) target.remove();
 				}
+				marker.remove();
 			}
 		}
 	};
@@ -246,55 +254,26 @@
 		return selector ? document.querySelectorAll(selector) : [fallback];
 	}
 
-	function formRequest(url, method, encoding, data) {
-		const options = { method };
-		if (method === "POST" && encoding === "multipart/form-data") {
-			options.body = data;
-		} else {
-			const normalize = value => value.replace(/\r\n|\r|\n/g, "\r\n");
-			const entries = Array.from(data, ([key, value]) => [
-				normalize(key), normalize(typeof value === "string" ? value : value.name)
-			]);
-			const params = new URLSearchParams(entries);
-			if (method === "GET") {
-				// A GET form replaces the action query with its successful controls.
-				url.search = params;
-			} else if (encoding === "text/plain") {
-				options.body = entries.map(([key, value]) => key + "=" + value + "\r\n").join("");
-				options.headers = { "Content-Type": "text/plain;charset=UTF-8" };
-			} else {
-				options.body = params;
-			}
-		}
-		return Utils.fetch(url.href, options);
-	}
-
 	const Handlers = {
-		ajaxLink(ev, selector) {
+		ajaxLink(ev) {
 			if (ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || this.hasAttribute("download")
 				|| (this.target && this.target !== "_self")) return;
-			const target = targetFor(selector);
+			const target = targetFor(Utils.getData(this, "ajax"));
 			if (!target || !this.hasAttribute("href")) return;
-			const url = new URL(this.href);
-			if (url.origin !== global.location.origin || !/^https?:$/.test(url.protocol)) return;
 			ev.preventDefault();
-			return getFragment(target, url.href);
+			return getFragment(target, this.href);
 		},
-		async ajaxForm(ev, selector, mode) {
-			const target = targetFor(selector);
-			if (!target || ev.defaultPrevented) return;
-			const submitter = ev.submitter;
-			const setting = (attribute, property) => submitter && submitter.hasAttribute(attribute)
-				? submitter[property] : this[attribute.slice(4)];
-			const method = setting("formmethod", "formMethod").toUpperCase();
-			const frame = setting("formtarget", "formTarget");
-			const url = new URL(setting("formaction", "formAction"), global.location.href);
-			if ((method !== "GET" && method !== "POST") || (frame && frame.toLowerCase() !== "_self")
-				|| url.origin !== global.location.origin || !/^https?:$/.test(url.protocol)) return;
+		async ajaxForm(ev) {
+			const append = this.hasAttribute("data-ajax_append");
+			const prepend = this.hasAttribute("data-ajax_prepend");
+			const mode = append ? "append" : prepend ? "prepend" : "replace";
+			const target = targetFor(this.getAttribute("data-ajax_append") || this.getAttribute("data-ajax_prepend") || this.getAttribute("data-ajax"));
+			if (!target) return;
 			ev.preventDefault();
 			if (submissions.has(this)) return;
+			const submitter = ev.submitter;
 			const scoped = Array.from(this.elements).filter(el => !el.disabled && el.matches("input:not([type=hidden]), textarea, select")
-				&& !el.matches('[data-field="keep"]') && el.closest("[hidden], .hide"));
+				&& !el.hasAttribute("data-keep") && el.closest("[hidden], .hide"));
 			let data;
 			try {
 				scoped.forEach(el => { el.disabled = true; });
@@ -307,7 +286,8 @@
 			buttons.forEach(el => { el.disabled = true; });
 			target.setAttribute("aria-busy", "true");
 			try {
-				const html = await formRequest(url, method, setting("formenctype", "formEnctype"), data);
+				const url = submitter && submitter.hasAttribute("formaction") ? submitter.formAction : this.action;
+				const html = await Utils.fetch(url, { method: "POST", body: data });
 				insertFragment(target, html, mode);
 			} catch (error) {
 				reportError(target, error);
@@ -317,23 +297,26 @@
 				target.removeAttribute("aria-busy");
 			}
 		},
-		liveSearch(ev, selector, url) {
-			const target = targetFor(selector);
+		liveSearch() {
+			const url = Utils.getData(this, "href");
+			const target = targetFor(Utils.getData(this, "live"));
 			if (url && target) return getFragment(target, url, { keywords: this.value });
 		},
-		selectAjax(ev, selector, base) {
-			const target = targetFor(selector);
+		selectAjax() {
+			const base = Utils.getData(this, "href");
+			const target = targetFor(Utils.getData(this, "ajax"));
 			const url = base && Utils.buildUrlWithSegment(base, this.value);
 			if (url && target) return getFragment(target, url);
 		},
-		selectRedirect(ev, base) {
+		selectRedirect() {
+			const base = Utils.getData(this, "redirect");
 			const url = base && Utils.buildUrlWithSegment(base, this.value);
 			if (url && new URL(url).origin === global.location.origin) global.location.assign(url);
 		},
 		effect(name) {
-			return function (ev, selector) {
+			return function (ev) {
 				if (name === "click" && clicks.has(this)) return;
-				const targets = targetsFor(selector, this);
+				const targets = targetsFor(Utils.getData(this, name), this);
 				if (name !== "click") {
 					for (const el of targets) FX[name](el);
 					return;
@@ -347,34 +330,8 @@
 				}
 			};
 		},
-		async copy(ev, value) {
-			if (ev.defaultPrevented) return;
-			ev.preventDefault();
-			try {
-				const text = value || this.href;
-				if (!text) throw new TypeError("Copy requires text or a link");
-				if (!global.navigator.clipboard) throw new Error("Clipboard unavailable");
-				await global.navigator.clipboard.writeText(text);
-				this.dispatchEvent(new CustomEvent("kumbia:copy", { bubbles: true }));
-			} catch (error) {
-				reportError(this, error);
-			}
-		},
-		async share(ev, value = this.href) {
-			if (ev.defaultPrevented) return;
-			ev.preventDefault();
-			try {
-				if (!value) throw new TypeError("Share requires a link");
-				const url = new URL(value, global.location.href);
-				if (!/^https?:$/.test(url.protocol)) throw new TypeError("HTTP link required");
-				if (typeof global.navigator.share !== "function") throw new Error("Native share unavailable");
-				await global.navigator.share({ url: url.href });
-				this.dispatchEvent(new CustomEvent("kumbia:share", { bubbles: true }));
-			} catch (error) {
-				if (error.name !== "AbortError") reportError(this, error);
-			}
-		},
-		active(ev, selector) {
+		active() {
+			const selector = Utils.getData(this, "active");
 			const group = this.closest("nav, ul, ol, section");
 			const nodes = selector ? document.querySelectorAll(selector) : group ? group.querySelectorAll("a, button") : [];
 			for (const node of nodes) {
@@ -384,33 +341,49 @@
 			this.setAttribute("aria-current", "true");
 			this.classList.add("active");
 		},
-		alert(ev, message) {
-			global.alert(message);
+		alert() {
+			global.alert(Utils.getData(this, "alert") || "");
 		},
-		confirm(ev, message) {
+		confirm(ev) {
 			if (ev.defaultPrevented) return;
-			if (!global.confirm(message)) {
+			if (!global.confirm(Utils.getData(this, "confirm") || "")) {
 				ev.preventDefault();
 				ev.stopImmediatePropagation();
 			}
 		},
-
-		remove(ev, selector) {
+		remove() {
+			const raw = Utils.getData(this, "remove");
 			const relative = { parent: this.parentElement, "parent parent": this.parentElement && this.parentElement.parentElement };
-			const targets = Object.hasOwn(relative, selector) ? [relative[selector]] : targetsFor(selector, this);
-			for (const el of targets) if (el) el.remove();
+			const parts = raw ? raw.split(/,(?![^()]*\))/).map(value => value.trim()).filter(Boolean) : [];
+			if (!parts.length) this.remove();
+			for (const part of parts) {
+				if (Object.hasOwn(relative, part)) {
+					if (relative[part]) relative[part].remove();
+				} else {
+					document.querySelectorAll(part).forEach(el => el.remove());
+				}
+			}
 		},
-		toggleClass(ev, selector, name) {
+		toggleClass() {
+			const value = Utils.getData(this, "toggleClass") || "";
+			const split = value.indexOf(",");
+			const name = (split < 0 ? value : value.slice(0, split)).trim();
+			const selector = split < 0 ? "" : value.slice(split + 1).trim();
 			if (name) for (const el of targetsFor(selector, this)) el.classList.toggle(name);
 		},
-		cloneAppend(ev, source, selector) {
-			const from = targetFor(source);
-			const to = targetFor(selector);
+		cloneAppend() {
+			const raw = Utils.getData(this, "cloneAppend") || "";
+			const split = raw.indexOf(",");
+			if (split < 0) return;
+			const from = targetFor(raw.slice(0, split).trim());
+			const to = targetFor(raw.slice(split + 1).trim());
 			if (from && to && !from.contains(to)) to.append(from.cloneNode(true));
 		},
-		selectToggle(ev, scope) {
+		selectToggle() {
+			const scope = Utils.getData(this, "changeToggle");
+			if (!scope) return;
 			const groups = Array.from(document.querySelectorAll(scope));
-			const target = groups.find(group => group.getAttribute("data-group") === this.value);
+			const target = groups.find(group => group.getAttribute("data-grp") === this.value);
 			if (!target) return;
 			for (const group of groups) FX[group === target ? "show" : "hide"](group);
 		}
@@ -419,109 +392,8 @@
 	let events;
 	let observer;
 
-	// Fields separated by commas; double-quoted fields may contain commas and "".
-	function fields(raw) {
-		const tokens = raw.match(/(?:^|,)\s*(?:"(?:[^"]|"")*"|[^",]*)\s*(?=,|$)/g);
-		if (!tokens || tokens.join("") !== raw) throw new SyntaxError("Invalid Kumbia action arguments");
-		return tokens.map((token, i) => {
-			const value = (i ? token.slice(1) : token).trim();
-			return value.startsWith('"') ? value.slice(1, -1).replace(/""/g, '"') : value;
-		});
-	}
-
-	const attr = {
-		get(el, name) {
-			return el.getAttribute(name);
-		},
-		set(el, name, value) {
-			if (name === "type" && el.matches("input") && ["password", "text"].includes(el.type)
-				&& ["password", "text"].includes(value)) {
-				const start = el.selectionStart;
-				const end = el.selectionEnd;
-				const direction = el.selectionDirection;
-				el.type = value;
-				if (start !== null) el.setSelectionRange(start, end, direction);
-			} else if (["title", "aria-label", "aria-pressed", "aria-expanded", "aria-current"].includes(name)) {
-				el.setAttribute(name, value);
-			} else throw new TypeError("Attribute not supported by Kumbia: " + name);
-			return value;
-		},
-		toggle(el, name, a, b) {
-			const value = attr.get(el, name);
-			if (value !== a && value !== b) throw new TypeError("Current attribute value must match a toggle value");
-			return attr.set(el, name, value === a ? b : a);
-		}
-	};
-
-	const bindings = {
-		click: {
-			"data-guard": { confirm: [1, 1, Handlers.confirm] },
-			"a[data-ajax]": { replace: [1, 1, Handlers.ajaxLink] },
-			"data-attr": {
-				set: [3, 3, function (ev, selector, name, value) {
-					const el = requiredTarget(selector);
-					attr.set(el, name, value);
-				}],
-				toggle: [4, 4, function (ev, selector, name, a, b) {
-					const el = requiredTarget(selector);
-					const value = attr.toggle(el, name, a, b);
-					if (name === "type" && this.matches("button[aria-pressed]")) this.setAttribute("aria-pressed", String(value === "text"));
-				}]
-			},
-			"data-effect": Object.fromEntries([
-				["show", "show"], ["hide", "hide"], ["toggle", "toggle"],
-				["fade-out", "fadeOut"], ["slide-down", "slideDown"]
-			].map(([verb, method]) => [verb, [0, 1, Handlers.effect(method)]])),
-			"data-action": {
-				click: [1, 1, Handlers.effect("click")],
-				active: [0, 1, Handlers.active],
-				alert: [1, 1, Handlers.alert],
-				copy: [0, 1, Handlers.copy],
-				share: [0, 1, Handlers.share]
-			},
-			"data-dom": {
-				remove: [0, 1, Handlers.remove],
-				"clone-append": [2, 2, Handlers.cloneAppend]
-			},
-			"data-class": { toggle: [2, 2, Handlers.toggleClass] }
-		},
-		submit: { "form[data-ajax]": Object.fromEntries(["replace", "append", "prepend"]
-			.map(mode => [mode, [1, 1, function (ev, selector) { return Handlers.ajaxForm.call(this, ev, selector, mode); }]])) },
-		input: { "input[data-ajax]": { search: [2, 2, Handlers.liveSearch] } },
-		change: {
-			"select[data-ajax]": { load: [2, 2, Handlers.selectAjax] },
-			"select[data-select]": {
-				navigate: [1, 1, Handlers.selectRedirect],
-				group: [1, 1, Handlers.selectToggle]
-			}
-		}
-	};
-
-	function requiredTarget(selector) {
-		const target = targetFor(selector);
-		if (!target) throw new TypeError("Target not found: " + selector);
-		return target;
-	}
-
-	function observeAdded() {
-		AutoScroll.scan();
-		DeferredRemove.apply();
-		if (observer) return;
-		observer = new MutationObserver(records => {
-			for (const record of records) {
-				for (const node of record.addedNodes) {
-					if (!(node instanceof Element) || !node.isConnected) continue;
-					AutoScroll.scan(node);
-					DeferredRemove.apply(node);
-				}
-			}
-			AutoScroll.prune(false);
-		});
-		observer.observe(document.documentElement, { childList: true, subtree: true });
-	}
-
 	const Kumbia = {
-		version: "3.0.0",
+		version: "2.6.0",
 		config(opts) {
 			Object.assign(CONFIG, opts || {});
 			return Kumbia;
@@ -533,47 +405,42 @@
 		rescan() {
 			if (!events) {
 				events = new AbortController();
-				for (const [type, rules] of Object.entries(bindings)) {
-					const routes = Object.entries(rules).map(([pattern, verbs]) => {
-						const name = pattern.match(/data-[a-z]+/)[0];
-						return [pattern.includes("[") ? pattern : "[" + name + "]", name, verbs];
-					});
-					Utils.on(type, routes.map(([selector]) => selector).join(", "), function (ev) {
-						const matches = ([selector]) => this.matches(selector);
-						const guard = routes.find(entry => entry[1] === "data-guard");
-						const action = routes.find(entry => entry !== guard && matches(entry));
-						const invoke = ([, name, verbs]) => {
-							const [verb, ...args] = fields(this.getAttribute(name));
-							// remove-id is processed when trusted HTML is inserted, not on click.
-							if (name === "data-dom" && verb === "remove-id") return;
-							const command = Object.hasOwn(verbs, verb) && verbs[verb];
-							if (!command || args.length < command[0] || args.length > command[1]) {
-								throw new SyntaxError("Invalid " + name + " operation: " + verb);
-							}
-							return command[2].call(this, ev, ...args);
-						};
-						if (ev.defaultPrevented) return;
-						// Run the guard synchronously before native default actions.
-						if (guard && matches(guard)) {
-							try {
-								invoke(guard);
-							} catch (error) {
-								ev.preventDefault();
-								reportError(this, error);
-							}
-							if (ev.defaultPrevented) return;
-						}
-						if (action) {
-							try {
-								Promise.resolve(invoke(action)).catch(error => reportError(this, error));
-							} catch (error) {
-								reportError(this, error);
-							}
-						}
-					}, document, events.signal);
+				const on = (type, sel, handler) => Utils.on(type, sel, handler, document, events.signal);
+				on("click", "[data-confirm]", Handlers.confirm);
+				on("click", "a[data-ajax]", Handlers.ajaxLink);
+				on("submit", "form[data-ajax], form[data-ajax_append], form[data-ajax_prepend]", Handlers.ajaxForm);
+				on("input", "[data-live]", Handlers.liveSearch);
+				on("change", "select[data-ajax]", Handlers.selectAjax);
+				on("change", "select[data-redirect]", Handlers.selectRedirect);
+				on("change", "select[data-change_toggle], select[data-change-toggle]", Handlers.selectToggle);
+				on("click", "[data-active]", Handlers.active);
+				on("click", "[data-alert]", Handlers.alert);
+				on("click", "[data-remove]", Handlers.remove);
+				on("click", "[data-toggle_class], [data-toggle-class]", Handlers.toggleClass);
+				on("click", "[data-clone_append], [data-clone-append]", Handlers.cloneAppend);
+				on("click", "[data-toggle_display], [data-toggle-display]", function () {
+					const selector = Utils.getData(this, "toggleDisplay");
+					if (selector) document.querySelectorAll(selector).forEach(el => FX.toggle(el));
+				});
+				for (const name of ["show", "hide", "toggle", "fadeOut", "slideDown", "click"]) {
+					on("click", "[data-" + name + "]", Handlers.effect(name));
 				}
 			}
-			observeAdded();
+			AutoScroll.scan();
+			DeferredRemove.apply();
+			if (!observer) {
+				observer = new MutationObserver(records => {
+					for (const record of records) {
+						for (const node of record.addedNodes) {
+							if (!(node instanceof Element) || !node.isConnected) continue;
+							AutoScroll.scan(node);
+							DeferredRemove.apply(node);
+						}
+					}
+					AutoScroll.prune(false);
+				});
+				observer.observe(document.documentElement, { childList: true, subtree: true });
+			}
 			return Kumbia;
 		},
 		destroy() {
@@ -582,10 +449,10 @@
 			events = observer = null;
 			AutoScroll.prune(true);
 		},
-		attr,
 		utils: Utils,
 		fx: FX,
-		scroll: AutoScroll
+		scroll: AutoScroll,
+		remove: DeferredRemove
 	};
 
 	global.Kumbia = Kumbia;

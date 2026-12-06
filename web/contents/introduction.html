@@ -7,7 +7,7 @@
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
 	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
-	<script src="/javascript/kumbia.js?v=3000" defer></script>
+	<script src="/javascript/kumbia-3.0.0.js" defer></script>
 </head>
 <body>
 	<nav aria-label="Site">
@@ -31,9 +31,10 @@
 			<section>
 				<h1>Introduction</h1>
 				<p>Declare browser behavior with HTML attributes. KumbiaJS has no dependencies. KumbiaCSS styles this site, but the JavaScript library also works without it.</p>
-<p><a role="button" download href="/javascript/kumbia.js">Download KumbiaJS</a> <a href="/contents/ajax.html">Explore the reference</a></p>
+<p><a role="button" download href="/javascript/kumbia-3.0.0.js">Download KumbiaJS 3.0.0</a> <a href="/contents/ajax.html">Explore the reference</a></p>
+<p>Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>
 <hr><h2>Install</h2><p>Download the bundle and serve it from your own site. Load it once with defer. Use native HTML as the starting point; interactive examples on this site load the same bundle.</p>
-<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">script</span> <span data-token="attribute">src</span><span data-token="punctuation">=</span><span data-token="string">"/javascript/kumbia.js"</span> <span data-token="attribute">defer</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">script</span><span data-token="punctuation">&gt;</span></code></pre></details>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">script</span> <span data-token="attribute">src</span><span data-token="punctuation">=</span><span data-token="string">"/javascript/kumbia-3.0.0.js"</span> <span data-token="attribute">defer</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">script</span><span data-token="punctuation">&gt;</span></code></pre></details>
 <hr><h2>One grammar, small families</h2><p>Put the operation first, then its arguments. The selector may be omitted where the action targets its own element. If an argument contains a comma, double-quote that field and use single quotes around the HTML attribute. Double a quote inside a quoted field.</p>
 <fieldset data-live-example><legend>Live example</legend>
 <button type="button" data-effect="toggle, #hello">Toggle message</button>

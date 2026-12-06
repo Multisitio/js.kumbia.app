@@ -22,7 +22,7 @@ A declaration uses one family and a stable command shape: operation, target, arg
 
 An argument with commas can use double quotes inside a single-quoted HTML attribute. A literal double quote inside that argument is doubled. URLs and form methods stay in native attributes when available. Loading trusted same-origin server fragments does not make the library an HTML sanitizer.
 
-Version 3 does not read 2.x declarations. Update the markup and bundle together; the Migration page gives the family mapping. Clipboard and share require a secure context; the automated checks double the browser APIs.
+The 3.0 download is /javascript/kumbia-3.0.0.js. The unversioned /javascript/kumbia.js stays on 2.6.0 for existing consumers. Version 3 does not read 2.x declarations. Update the markup and bundle together; the Migration page gives the family mapping. Clipboard and share require a secure context; the automated checks double the browser APIs.
 
 ## Source and compatibility
 
