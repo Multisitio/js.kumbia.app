@@ -13,3 +13,5 @@
 - Treat fetched fragments as trusted, server-rendered, same-origin content. Removing scripts and inline handlers does not safely turn arbitrary user-supplied HTML into a template.
 
 - KumbiaCSS gives fieldsets zero padding by default. In the docs, follow the spacing of the KumbiaCSS Dialog examples without changing the shared framework. Highlight the original snippets at build time; keep the copied text intact and the browser free of highlighting dependencies.
+
+- Use Pygments during the Python build, and data-token for colored code. Keep browser checks separate from the build and deploy no highlighting dependency.

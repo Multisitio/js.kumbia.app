@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Introduction | KumbiaJS</title>
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
-	<link rel="stylesheet" href="/css/docs.css?v=2600-examples">
+	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/kumbia.js?v=2600" defer></script>
 </head>
@@ -33,14 +33,14 @@
 				<p>Declare browser behavior with HTML attributes. KumbiaJS has no dependencies. KumbiaCSS styles this site, but the JavaScript library also works without it.</p>
 <p><a role="button" download href="/javascript/kumbia.js">Download KumbiaJS</a> <a href="/contents/ajax.html">Explore the reference</a></p>
 <hr><h2>Install</h2><p>Download the bundle and serve it from your own site. Load it once with defer. Use native HTML as the starting point; interactive examples on this site load the same bundle.</p>
-<details><summary>View HTML</summary><pre><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/javascript/kumbia.js<span class="token punctuation">"</span></span> <span class="token attr-name">defer</span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span></code></pre></details>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">script</span> <span data-token="attribute">src</span><span data-token="punctuation">=</span><span data-token="string">"/javascript/kumbia.js"</span> <span data-token="attribute">defer</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">script</span><span data-token="punctuation">&gt;</span></code></pre></details>
 <hr><h2>Start with one attribute</h2><p>The button reveals or hides the paragraph without an inline event handler.</p>
 <fieldset data-live-example><legend>Live example</legend>
 <button type="button" data-toggle="#hello">Toggle message</button>
 <p id="hello" hidden>Hello, KumbiaJS!</p>
 </fieldset>
-<details><summary>View HTML</summary><pre><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>button<span class="token punctuation">"</span></span> <span class="token attr-name">data-toggle</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#hello<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>Toggle message<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
-<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>hello<span class="token punctuation">"</span></span> <span class="token attr-name">hidden</span><span class="token punctuation">></span></span>Hello, KumbiaJS!<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre></details>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-toggle</span><span data-token="punctuation">=</span><span data-token="string">"#hello"</span><span data-token="punctuation">&gt;</span>Toggle message<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
+<span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"hello"</span> <span data-token="attribute">hidden</span><span data-token="punctuation">&gt;</span>Hello, KumbiaJS!<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></pre></details>
 <hr><h2>Requirements</h2><p>Use a modern browser over HTTP or HTTPS. AJAX expects trusted, same-origin HTML fragments. For writes, handle authentication, authorization and CSRF on the server. KumbiaJS is not a sanitizer or a router.</p>
 			</section>
 		</section>
