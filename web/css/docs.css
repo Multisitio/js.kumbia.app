@@ -13,16 +13,10 @@
 	background: var(--background);
 }
 
-[data-doc-brand] strong {
-	font-size: clamp(1.65rem, 5vw, 2.5rem);
-	letter-spacing: -.06em;
-	line-height: 1;
+[data-doc-brand] img {
+	width: clamp(146px, 52vw, 300px);
+	height: auto;
 }
-
-[data-doc-brand] strong span {
-	color: var(--primary);
-}
-
 [data-doc-brand] i {
 	font-size: .9rem;
 }
