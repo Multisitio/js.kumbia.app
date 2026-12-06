@@ -7,7 +7,7 @@
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
 	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
-	<script src="/javascript/kumbia.js?v=2600" defer></script>
+	<script src="/javascript/kumbia.js?v=2700" defer></script>
 </head>
 <body>
 	<nav aria-label="Site">
@@ -30,13 +30,14 @@
 			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
 			<section>
 				<h1>Migration</h1>
-				<p>KumbiaJS 2.6.0 is a standalone release derived from the ROLEplus Componentes v2.5 baseline. It is not a drop-in update for every application fork. ROLEplus and MTGsearch keep their current scripts.</p>
+				<p>KumbiaJS 2.7.0 is a standalone release derived from the ROLEplus Componentes v2.5 baseline. It is not a drop-in update for every application fork. ROLEplus and MTGsearch keep their current scripts.</p>
 <hr><h2>What was carried over</h2><p>HTML-driven effects and actions, AJAX replacement and insertion, live search, select behaviors, auto-scroll and deferred removal. Added fetch cancellation and raw responses from Fichas. MTGsearch&#x27;s jQuery bindings and Editor&#x27;s autosave hook remain application-specific.</p>
 <hr><h2>What changed</h2><p>Forms listen for native submit and respect validation. Hidden inputs are excluded from submission without being removed from the form, except type=hidden and data-keep. Group switching keeps input values. Confirm runs before click actions. Visibility follows hidden and reduced motion rather than writing inline CSS.</p>
 <hr><h2>What to migrate explicitly</h2><p>Replace data-style with CSS plus data-toggle_class, or native hidden when appropriate. For dialogs prefer native dialog controls instead of relying on the old scroll lock. Redirecting AJAX endpoints should return a fragment instead. Only same-origin HTTP(S) requests are supported. See the release source for standalone behavior before replacing an application fork.</p>
+<hr><h2>Check legacy AJAX forms</h2><p>KumbiaJS 2.6 always used POST. In 2.7, a missing method means GET, just as in HTML. Declare method=&quot;post&quot; for older forms that modify data, and enctype=&quot;multipart/form-data&quot; if they upload files.</p>
 			</section>
 		</section>
-		<footer><p>KumbiaJS 2.6.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+		<footer><p>KumbiaJS 2.7.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
 	</main>
 </body>
 </html>

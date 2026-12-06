@@ -7,7 +7,7 @@
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
 	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
-	<script src="/javascript/kumbia.js?v=2600" defer></script>
+	<script src="/javascript/kumbia.js?v=2700" defer></script>
 </head>
 <body>
 	<nav aria-label="Site">
@@ -38,7 +38,7 @@ Kumbia<span data-token="punctuation">.</span>use<span data-token="punctuation">(
 <span data-token="punctuation">}</span><span data-token="punctuation">)</span><span data-token="punctuation">;</span></code></pre></details>
 <hr><h2>Helpers</h2><p>utils exposes getData, requireSelector, selectorOf, toQuery, fetch, buildUrlWithSegment, parseHTML and on. fetch returns HTML text unless response: true is set; it accepts signal. on returns an unsubscribe function. parseHTML expects trusted server templates.</p>
 <details><summary>View JavaScript</summary><pre><code><span data-token="keyword">const</span> controller <span data-token="punctuation">=</span> <span data-token="punctuation">new</span> AbortController<span data-token="punctuation">(</span><span data-token="punctuation">)</span><span data-token="punctuation">;</span>
-<span data-token="keyword">const</span> response <span data-token="punctuation">=</span> <span data-token="keyword">await</span> Kumbia<span data-token="punctuation">.</span>utils<span data-token="punctuation">.</span>fetch<span data-token="punctuation">(</span><span data-token="string">"/examples/fragment.php?kind=link"</span><span data-token="punctuation">,</span> <span data-token="punctuation">{</span>
+<span data-token="keyword">const</span> response <span data-token="punctuation">=</span> <span data-token="keyword">await</span> Kumbia<span data-token="punctuation">.</span>utils<span data-token="punctuation">.</span>fetch<span data-token="punctuation">(</span><span data-token="string">"/demos/fragment.php?kind=link"</span><span data-token="punctuation">,</span> <span data-token="punctuation">{</span>
 	response<span data-token="punctuation">:</span> <span data-token="keyword">true</span><span data-token="punctuation">,</span>
 	signal<span data-token="punctuation">:</span> controller<span data-token="punctuation">.</span>signal
 <span data-token="punctuation">}</span><span data-token="punctuation">)</span><span data-token="punctuation">;</span></code></pre></details>
@@ -48,7 +48,7 @@ Kumbia<span data-token="punctuation">.</span>use<span data-token="punctuation">(
 <span data-token="punctuation">}</span><span data-token="punctuation">)</span><span data-token="punctuation">;</span></code></pre></details>
 			</section>
 		</section>
-		<footer><p>KumbiaJS 2.6.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+		<footer><p>KumbiaJS 2.7.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
 	</main>
 </body>
 </html>

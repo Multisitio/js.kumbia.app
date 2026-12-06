@@ -10,7 +10,20 @@ function escape(string $value): string
 	return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+$requestMethod = $_SERVER['REQUEST_METHOD'];
+$input = $requestMethod === 'POST' ? $_POST : $_GET;
+if (($input['kind'] ?? '') === 'method') {
+	$message = $input['message'] ?? '';
+	$mode = $input['mode'] ?? '';
+	if (!is_string($message) || strlen($message) > 320 || !is_string($mode) || strlen($mode) > 20) {
+		http_response_code(400);
+		exit;
+	}
+	echo '<span>', escape($requestMethod), ': ', escape($mode), ' / ', escape($message), '</span>';
+	exit;
+}
+
+if ($requestMethod === 'POST') {
 	$message = $_POST['message'] ?? '';
 	if (!is_string($message) || strlen($message) > 320) {
 		http_response_code(400);

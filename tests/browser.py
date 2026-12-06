@@ -61,7 +61,7 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 
 		def nav(path):
 			cdp('Page.navigate', url=origin + path)
-			waitFor(path, f"location.pathname==={json.dumps(path)} && document.readyState==='complete' && window.Kumbia && Kumbia.version==='2.6.0'")
+			waitFor(path, f"location.pathname==={json.dumps(path)} && document.readyState==='complete' && window.Kumbia && Kumbia.version==='2.7.0'")
 
 		def viewport(width, height, mobile):
 			cdp('Emulation.setDeviceMetricsOverride', width=width, height=height, deviceScaleFactor=1, mobile=mobile)
@@ -100,6 +100,57 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		waitFor("prepend", "document.querySelector('#prepend-result').textContent.startsWith('Prepended')")
 		click('form[data-ajax="#keep-result"] button')
 		waitFor("data-keep", "document.querySelector('#keep-result').textContent.includes('Kept')")
+
+		run("""(() => {
+			const form = document.querySelector('form[data-ajax="#method-result"]');
+			form.message.value = 'a+b & ñ';
+			window.formRequests = [];
+			window.formErrors = 0;
+			document.querySelector('#method-result').addEventListener('kumbia:error', () => ++window.formErrors);
+			const fetch = window.fetch;
+			window.fetch = (url, options) => {
+				window.formRequests.push({ url, method: options.method, body: options.body, headers: options.headers });
+				if (new URL(url).pathname === '/does-not-exist') return Promise.resolve(new Response(null, {status:503}));
+				return fetch(url, options);
+			};
+			form.removeAttribute('method');
+			form.requestSubmit(form.querySelector('[value=search]'));
+			form.requestSubmit(form.querySelector('[value=search]'));
+		})()""")
+		waitFor("native GET encoding and submitter value", """(() => {
+			const request = window.formRequests[0];
+			const query = new URL(request.url).searchParams;
+			return document.querySelector('#method-result').textContent.trim() === 'GET: search / a+b & ñ'
+				&& query.getAll('kind').join() === 'method' && query.get('message') === 'a+b & ñ'
+				&& request.method === 'GET' && request.body === undefined;
+		})()""")
+		waitFor("busy state prevents a second submission and clears", "window.formRequests.length===1 && !document.querySelector('#method-result').hasAttribute('aria-busy')")
+		click('form[data-ajax="#method-result"] [value=save]')
+		waitFor("formmethod uses POST and its native encoding", """document.querySelector('#method-result').textContent.trim() === 'POST: save / a+b & ñ' && window.formRequests[1].method === 'POST' && window.formRequests[1].body instanceof URLSearchParams""")
+		run("""(() => {
+			const form = document.querySelector('form[data-ajax="#method-result"]');
+			const button = form.querySelector('[value=save]');
+			button.setAttribute('formaction', '/does-not-exist');
+			form.requestSubmit(button);
+		})()""")
+		waitFor("failed action restores controls and keeps input", """window.formErrors===1 && !document.querySelector('form[data-ajax="#method-result"] [value=save]').disabled && document.querySelector('form[data-ajax="#method-result"]').message.value === 'a+b & ñ' && !document.querySelector('#method-result').hasAttribute('aria-busy')""")
+		run("""(() => {
+			const form = document.querySelector('form[data-ajax="#method-result"]');
+			const button = form.querySelector('[value=save]');
+			button.removeAttribute('formaction');
+			button.setAttribute('formenctype', 'multipart/form-data');
+			form.message.value = 'retry';
+			form.requestSubmit(button);
+		})()""")
+		waitFor("retry succeeds with multipart override", """document.querySelector('#method-result').textContent.trim() === 'POST: save / retry' && window.formRequests[3].body instanceof FormData""")
+		run("""(() => {
+			const dialog = document.createElement('dialog');
+			dialog.innerHTML = '<form method="dialog" data-ajax="#method-result"><button type="submit" value="native">Close</button></form>';
+			document.body.append(dialog);
+			dialog.showModal();
+			dialog.querySelector('form').requestSubmit(dialog.querySelector('button'));
+		})()""")
+		waitFor("method dialog stays native", """!document.querySelector('dialog').open && document.querySelector('dialog').returnValue === 'native' && window.formRequests.length===4""")
 
 		nav("/contents/live-search.html")
 		click("details > summary")
@@ -157,6 +208,36 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		waitFor("delegated remove works for new controls", "document.querySelectorAll('#clone-list li').length===1")
 		click("[data-toggle_class]")
 		waitFor("legacy class", "getComputedStyle(document.querySelector('#class-target')).display==='none'")
+		run("""(() => {
+			window.behavior = { copies: [], shares: [], copied: 0, shared: 0, errors: 0, rejectCopy: false, cancelShare: false };
+			const state = window.behavior;
+			Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+				writeText: async text => {
+					if (state.rejectCopy) throw new DOMException('Denied', 'NotAllowedError');
+					state.copies.push(text);
+				}
+			} });
+			Object.defineProperty(navigator, 'share', { configurable: true, value: async data => {
+				if (state.cancelShare) throw new DOMException('Cancelled', 'AbortError');
+				state.shares.push(data.url);
+			} });
+			document.addEventListener('kumbia:copy', () => ++state.copied);
+			document.addEventListener('kumbia:share', () => ++state.shared);
+			document.addEventListener('kumbia:error', () => ++state.errors);
+		})()""")
+		click('[data-copy]')
+		waitFor("copy success without opening a share sheet", "behavior.copied===1 && behavior.copies[0]==='https://js.kumbia.app/' && behavior.shares.length===0")
+		click('[data-share]')
+		waitFor("native share success, without copying", "behavior.shared===1 && behavior.shares[0]==='https://js.kumbia.app/' && behavior.copies.length===1")
+		run("behavior.cancelShare=true")
+		click('[data-share]')
+		waitFor("cancelling share is silent", "behavior.shared===1 && behavior.copies.length===1 && behavior.errors===0")
+		run("behavior.rejectCopy=true")
+		click('[data-copy]')
+		waitFor("denied clipboard never emits success", "behavior.errors===1 && behavior.copied===1")
+		run("Object.defineProperty(navigator, 'share', { value: undefined })")
+		click('[data-share]')
+		waitFor("unsupported share reports failure, never copies", "behavior.errors===2 && behavior.copies.length===1 && behavior.shared===1")
 		nav("/contents/scroll.html")
 		for _ in range(8):
 			click("[data-clone_append]")

@@ -7,7 +7,7 @@
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
 	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
-	<script src="/javascript/kumbia.js?v=2600" defer></script>
+	<script src="/javascript/kumbia.js?v=2700" defer></script>
 </head>
 <body>
 	<nav aria-label="Site">
@@ -74,9 +74,19 @@
 </fieldset>
 <details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-toggle_class</span><span data-token="punctuation">=</span><span data-token="string">"hide, #class-target"</span><span data-token="punctuation">&gt;</span>Toggle the hide class<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"class-target"</span><span data-token="punctuation">&gt;</span>Only a class changes.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></pre></details>
+<hr><h2>data-copy</h2><p>Copy literal text, or the href of a link with an empty data-copy attribute. In a secure context, kumbia:copy fires after success; kumbia:error reports a failure. The project decides whether to show a notice.</p>
+<fieldset data-live-example><legend>Live example</legend>
+<button type="button" data-copy="https://js.kumbia.app/">Copy KumbiaJS link</button>
+</fieldset>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-copy</span><span data-token="punctuation">=</span><span data-token="string">"https://js.kumbia.app/"</span><span data-token="punctuation">&gt;</span>Copy KumbiaJS link<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span></code></pre></details>
+<hr><h2>data-share</h2><p>Open the native share sheet on supported browsers in a secure context. kumbia:share fires when the browser reports success. Cancellation does not trigger a fallback action, and an unavailable share sheet reports kumbia:error.</p>
+<fieldset data-live-example><legend>Live example</legend>
+<button type="button" data-share="https://js.kumbia.app/">Share KumbiaJS link</button>
+</fieldset>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-share</span><span data-token="punctuation">=</span><span data-token="string">"https://js.kumbia.app/"</span><span data-token="punctuation">&gt;</span>Share KumbiaJS link<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span></code></pre></details>
 			</section>
 		</section>
-		<footer><p>KumbiaJS 2.6.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+		<footer><p>KumbiaJS 2.7.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
 	</main>
 </body>
 </html>

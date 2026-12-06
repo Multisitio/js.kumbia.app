@@ -10,6 +10,29 @@
 		return selector ? document.querySelectorAll(selector) : [fallback];
 	}
 
+	function formRequest(url, method, encoding, data) {
+		const options = { method };
+		if (method === "POST" && encoding === "multipart/form-data") {
+			options.body = data;
+		} else {
+			const normalize = value => value.replace(/\r\n|\r|\n/g, "\r\n");
+			const entries = Array.from(data, ([key, value]) => [
+				normalize(key), normalize(typeof value === "string" ? value : value.name)
+			]);
+			const params = new URLSearchParams(entries);
+			if (method === "GET") {
+				// A GET form replaces the action query with its successful controls.
+				url.search = params;
+			} else if (encoding === "text/plain") {
+				options.body = entries.map(([key, value]) => key + "=" + value + "\r\n").join("");
+				options.headers = { "Content-Type": "text/plain;charset=UTF-8" };
+			} else {
+				options.body = params;
+			}
+		}
+		return Utils.fetch(url.href, options);
+	}
+
 	const Handlers = {
 		ajaxLink(ev) {
 			if (ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || this.hasAttribute("download")
@@ -24,10 +47,17 @@
 			const prepend = this.hasAttribute("data-ajax_prepend");
 			const mode = append ? "append" : prepend ? "prepend" : "replace";
 			const target = targetFor(this.getAttribute("data-ajax_append") || this.getAttribute("data-ajax_prepend") || this.getAttribute("data-ajax"));
-			if (!target) return;
+			if (!target || ev.defaultPrevented) return;
+			const submitter = ev.submitter;
+			const setting = (attribute, property) => submitter && submitter.hasAttribute(attribute)
+				? submitter[property] : this[attribute.slice(4)];
+			const method = setting("formmethod", "formMethod").toUpperCase();
+			const frame = setting("formtarget", "formTarget");
+			const url = new URL(setting("formaction", "formAction"), global.location.href);
+			if ((method !== "GET" && method !== "POST") || (frame && frame.toLowerCase() !== "_self")
+				|| url.origin !== global.location.origin || !/^https?:$/.test(url.protocol)) return;
 			ev.preventDefault();
 			if (submissions.has(this)) return;
-			const submitter = ev.submitter;
 			const scoped = Array.from(this.elements).filter(el => !el.disabled && el.matches("input:not([type=hidden]), textarea, select")
 				&& !el.hasAttribute("data-keep") && el.closest("[hidden], .hide"));
 			let data;
@@ -42,8 +72,7 @@
 			buttons.forEach(el => { el.disabled = true; });
 			target.setAttribute("aria-busy", "true");
 			try {
-				const url = submitter && submitter.hasAttribute("formaction") ? submitter.formAction : this.action;
-				const html = await Utils.fetch(url, { method: "POST", body: data });
+				const html = await formRequest(url, method, setting("formenctype", "formEnctype"), data);
 				insertFragment(target, html, mode);
 			} catch (error) {
 				reportError(target, error);
@@ -85,6 +114,34 @@
 					clicks.delete(this);
 				}
 			};
+		},
+		async copy(ev) {
+			if (ev.defaultPrevented) return;
+			ev.preventDefault();
+			try {
+				const text = this.getAttribute("data-copy") || this.href;
+				if (!text) throw new TypeError("Copy requires text or a link");
+				if (!global.navigator.clipboard) throw new Error("Clipboard unavailable");
+				await global.navigator.clipboard.writeText(text);
+				this.dispatchEvent(new CustomEvent("kumbia:copy", { bubbles: true }));
+			} catch (error) {
+				reportError(this, error);
+			}
+		},
+		async share(ev) {
+			if (ev.defaultPrevented) return;
+			ev.preventDefault();
+			try {
+				const value = this.getAttribute("data-share") || this.href;
+				if (!value) throw new TypeError("Share requires a link");
+				const url = new URL(value, global.location.href);
+				if (!/^https?:$/.test(url.protocol)) throw new TypeError("HTTP link required");
+				if (typeof global.navigator.share !== "function") throw new Error("Native share unavailable");
+				await global.navigator.share({ url: url.href });
+				this.dispatchEvent(new CustomEvent("kumbia:share", { bubbles: true }));
+			} catch (error) {
+				if (error.name !== "AbortError") reportError(this, error);
+			}
 		},
 		active() {
 			const selector = Utils.getData(this, "active");

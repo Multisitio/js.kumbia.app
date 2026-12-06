@@ -3,7 +3,7 @@
 	let observer;
 
 	const Kumbia = {
-		version: "2.6.0",
+		version: "2.7.0",
 		config(opts) {
 			Object.assign(CONFIG, opts || {});
 			return Kumbia;
@@ -23,6 +23,8 @@
 				on("change", "select[data-ajax]", Handlers.selectAjax);
 				on("change", "select[data-redirect]", Handlers.selectRedirect);
 				on("change", "select[data-change_toggle], select[data-change-toggle]", Handlers.selectToggle);
+				on("click", "[data-copy]", Handlers.copy);
+				on("click", "[data-share]", Handlers.share);
 				on("click", "[data-active]", Handlers.active);
 				on("click", "[data-alert]", Handlers.alert);
 				on("click", "[data-remove]", Handlers.remove);

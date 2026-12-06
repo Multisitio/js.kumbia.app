@@ -31,27 +31,32 @@
       [
         "Link: data-ajax",
         "An ordinary link requests a fragment on a regular click. Opening in a new tab retains native behavior.",
-        "<a href=\"/examples/fragment.php?kind=link\" data-ajax=\"#ajax-result\">Load fragment</a>\n<p id=\"ajax-result\" aria-live=\"polite\">Waiting for the fragment.</p>"
+        "<a href=\"/demos/fragment.php?kind=link\" data-ajax=\"#ajax-result\">Load fragment</a>\n<p id=\"ajax-result\" aria-live=\"polite\">Waiting for the fragment.</p>"
       ],
       [
         "Form: data-ajax",
         "A valid form submits with POST. The demo only echoes a value; it stores nothing. Try with the field empty, then submit by pressing Enter.",
-        "<form action=\"/examples/fragment.php\" method=\"post\" data-ajax=\"#replace-result\">\n\t<label>Message <input name=\"message\" maxlength=\"80\" required></label>\n\t<button type=\"submit\">Replace result</button>\n</form>\n<p id=\"replace-result\" aria-live=\"polite\">Nothing submitted yet.</p>"
+        "<form action=\"/demos/fragment.php\" method=\"post\" data-ajax=\"#replace-result\">\n\t<label>Message <input name=\"message\" maxlength=\"80\" required></label>\n\t<button type=\"submit\">Replace result</button>\n</form>\n<p id=\"replace-result\" aria-live=\"polite\">Nothing submitted yet.</p>"
+      ],
+      [
+        "Form: native GET and POST",
+        "The same form can query with GET or submit with POST. The pressed button can override method, action and encoding. Links and forms sent to another window keep their native behavior.",
+        "<form action=\"/demos/fragment.php?kind=link\" method=\"get\" data-ajax=\"#method-result\">\n\t<label>Message <input name=\"message\" required></label>\n\t<input type=\"hidden\" name=\"kind\" value=\"method\">\n\t<button type=\"submit\" name=\"mode\" value=\"search\">Send GET</button>\n\t<button type=\"submit\" formmethod=\"post\" name=\"mode\" value=\"save\">Send POST</button>\n</form>\n<p id=\"method-result\" aria-live=\"polite\">Waiting for the form.</p>"
       ],
       [
         "Form: data-ajax_append",
         "Append the returned fragment after the existing content. Multiple submissions can add multiple entries.",
-        "<form action=\"/examples/fragment.php\" method=\"post\" data-ajax_append=\"#append-result\">\n\t<button type=\"submit\" name=\"message\" value=\"Appended\">Append item</button>\n</form>\n<p id=\"append-result\" aria-live=\"polite\"><span>First · </span></p>"
+        "<form action=\"/demos/fragment.php\" method=\"post\" data-ajax_append=\"#append-result\">\n\t<button type=\"submit\" name=\"message\" value=\"Appended\">Append item</button>\n</form>\n<p id=\"append-result\" aria-live=\"polite\"><span>First · </span></p>"
       ],
       [
         "Form: data-ajax_prepend",
         "Place the returned fragment before the existing content.",
-        "<form action=\"/examples/fragment.php\" method=\"post\" data-ajax_prepend=\"#prepend-result\">\n\t<button type=\"submit\" name=\"message\" value=\"Prepended\">Prepend item</button>\n</form>\n<p id=\"prepend-result\" aria-live=\"polite\"><span>Last</span></p>"
+        "<form action=\"/demos/fragment.php\" method=\"post\" data-ajax_prepend=\"#prepend-result\">\n\t<button type=\"submit\" name=\"message\" value=\"Prepended\">Prepend item</button>\n</form>\n<p id=\"prepend-result\" aria-live=\"polite\"><span>Last</span></p>"
       ],
       [
         "Form: data-keep",
         "Controls hidden by [hidden] or .hide are omitted without erasing their values. Keep a named control with data-keep. Native type=hidden inputs are still submitted.",
-        "<form action=\"/examples/fragment.php\" method=\"post\" data-ajax=\"#keep-result\">\n\t<label hidden><input name=\"message\" value=\"Kept\" data-keep></label>\n\t<button type=\"submit\">Send the kept value</button>\n</form>\n<p id=\"keep-result\" aria-live=\"polite\">Waiting.</p>"
+        "<form action=\"/demos/fragment.php\" method=\"post\" data-ajax=\"#keep-result\">\n\t<label hidden><input name=\"message\" value=\"Kept\" data-keep></label>\n\t<button type=\"submit\">Send the kept value</button>\n</form>\n<p id=\"keep-result\" aria-live=\"polite\">Waiting.</p>"
       ]
     ]
   ],
@@ -63,7 +68,7 @@
       [
         "data-live and data-href",
         "Try dragon, goblin, or wolf. A paste or mobile input change works as well as a keystroke.",
-        "<label>Search creatures\n\t<input type=\"search\" data-live=\"#live-result\" data-href=\"/examples/fragment.php?kind=search\" autocomplete=\"off\">\n</label>\n<ul id=\"live-result\" aria-live=\"polite\"><li>Enter a creature name.</li></ul>"
+        "<label>Search creatures\n\t<input type=\"search\" data-live=\"#live-result\" data-href=\"/demos/fragment.php?kind=search\" autocomplete=\"off\">\n</label>\n<ul id=\"live-result\" aria-live=\"polite\"><li>Enter a creature name.</li></ul>"
       ]
     ]
   ],
@@ -75,7 +80,7 @@
       [
         "Load: data-ajax and data-href",
         "The selected value is appended as one path segment to data-href. Empty options do nothing.",
-        "<label>Choose a color\n\t<select data-ajax=\"#select-result\" data-href=\"/examples/choice\">\n\t\t<option value=\"\">Choose…</option>\n\t\t<option value=\"green.html\">Green</option>\n\t\t<option value=\"blue.html\">Blue</option>\n\t</select>\n</label>\n<p id=\"select-result\" aria-live=\"polite\">No color selected.</p>"
+        "<label>Choose a color\n\t<select data-ajax=\"#select-result\" data-href=\"/demos/choice\">\n\t\t<option value=\"\">Choose…</option>\n\t\t<option value=\"green.html\">Green</option>\n\t\t<option value=\"blue.html\">Blue</option>\n\t</select>\n</label>\n<p id=\"select-result\" aria-live=\"polite\">No color selected.</p>"
       ],
       [
         "Navigate: data-redirect",
@@ -140,6 +145,16 @@
         "data-toggle_class",
         "Toggle a class on the trigger or on matches for a CSS selector, using class, selector. This example uses a class already supplied by KumbiaCSS.",
         "<button type=\"button\" data-toggle_class=\"hide, #class-target\">Toggle the hide class</button>\n<p id=\"class-target\">Only a class changes.</p>"
+      ],
+      [
+        "data-copy",
+        "Copy literal text, or the href of a link with an empty data-copy attribute. In a secure context, kumbia:copy fires after success; kumbia:error reports a failure. The project decides whether to show a notice.",
+        "<button type=\"button\" data-copy=\"https://js.kumbia.app/\">Copy KumbiaJS link</button>"
+      ],
+      [
+        "data-share",
+        "Open the native share sheet on supported browsers in a secure context. kumbia:share fires when the browser reports success. Cancellation does not trigger a fallback action, and an unavailable share sheet reports kumbia:error.",
+        "<button type=\"button\" data-share=\"https://js.kumbia.app/\">Share KumbiaJS link</button>"
       ]
     ]
   ],
@@ -156,7 +171,7 @@
       [
         "data-remove_id and data-id",
         "A dynamically inserted marker removes the first matching data-id and then removes itself. The demo inserts its marker through AJAX.",
-        "<a href=\"/examples/fragment.php?kind=remove\" data-ajax=\"#remove-mount\">Load a removal marker</a>\n<p data-id=\"demo-row\">This row will be removed.</p>\n<p id=\"remove-mount\" aria-live=\"polite\">Waiting for the fragment.</p>"
+        "<a href=\"/demos/fragment.php?kind=remove\" data-ajax=\"#remove-mount\">Load a removal marker</a>\n<p data-id=\"demo-row\">This row will be removed.</p>\n<p id=\"remove-mount\" aria-live=\"polite\">Waiting for the fragment.</p>"
       ]
     ]
   ],
@@ -174,7 +189,7 @@
       [
         "Helpers",
         "utils exposes getData, requireSelector, selectorOf, toQuery, fetch, buildUrlWithSegment, parseHTML and on. fetch returns HTML text unless response: true is set; it accepts signal. on returns an unsubscribe function. parseHTML expects trusted server templates.",
-        "const controller = new AbortController();\nconst response = await Kumbia.utils.fetch(\"/examples/fragment.php?kind=link\", {\n\tresponse: true,\n\tsignal: controller.signal\n});",
+        "const controller = new AbortController();\nconst response = await Kumbia.utils.fetch(\"/demos/fragment.php?kind=link\", {\n\tresponse: true,\n\tsignal: controller.signal\n});",
         false
       ],
       [
@@ -188,7 +203,7 @@
   [
     "Migration",
     "migration",
-    "KumbiaJS 2.6.0 is a standalone release derived from the ROLEplus Componentes v2.5 baseline. It is not a drop-in update for every application fork. ROLEplus and MTGsearch keep their current scripts.",
+    "KumbiaJS 2.7.0 is a standalone release derived from the ROLEplus Componentes v2.5 baseline. It is not a drop-in update for every application fork. ROLEplus and MTGsearch keep their current scripts.",
     [
       [
         "What was carried over",
@@ -205,6 +220,12 @@
       [
         "What to migrate explicitly",
         "Replace data-style with CSS plus data-toggle_class, or native hidden when appropriate. For dialogs prefer native dialog controls instead of relying on the old scroll lock. Redirecting AJAX endpoints should return a fragment instead. Only same-origin HTTP(S) requests are supported. See the release source for standalone behavior before replacing an application fork.",
+        "",
+        false
+      ],
+      [
+        "Check legacy AJAX forms",
+        "KumbiaJS 2.6 always used POST. In 2.7, a missing method means GET, just as in HTML. Declare method=\"post\" for older forms that modify data, and enctype=\"multipart/form-data\" if they upload files.",
         "",
         false
       ]
