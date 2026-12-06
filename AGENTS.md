@@ -1,0 +1,13 @@
+# KumbiaJS
+
+- Use the existing KumbiaCSS navigation, visual tokens and native controls; verify the rendered docs at phone and desktop widths.
+- Use semantic HTML. Do not add `div` wrappers, authored inline styles, inline scripts or event attributes. Demo behavior comes from the same external distribution offered to readers.
+- Keep this vanilla and declarative: no jQuery, third-party client libraries, optional chaining or nullish coalescing. Keep the public attribute spellings documented and test working examples.
+- Keep app-only integrations in their apps. Never deploy from a working directory containing unrelated files. Review the exact release and verify the site and download after publishing.
+- Do not add the password-visibility feature until the existing library has been broken down and documented.
+
+## Lessons
+
+- ROLEplus Componentes is the shared v2.5 baseline. Fichas contains useful native visibility and fetch changes. Editor's autosave and MTGsearch's jQuery bindings are app-specific, not requirements for this library.
+- Exercise form validation, retries, keyboard submission and dynamically inserted controls. A shorter example does not count if the reader cannot try it.
+- Treat fetched fragments as trusted, server-rendered, same-origin content. Removing scripts and inline handlers does not safely turn arbitrary user-supplied HTML into a template.

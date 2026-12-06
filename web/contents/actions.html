@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-color="green" data-theme="dark">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Actions | KumbiaJS</title>
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
+	<link rel="stylesheet" href="/css/docs.css?v=2600">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<script src="/javascript/kumbia.js?v=2600" defer></script>
+</head>
+<body>
+	<nav aria-label="Site">
+		<a href="#aside-reference" data-doc-menu><img alt="" src="/img/icons/md/menu.svg" width="24" height="24">Menu</a>
+		<a href="/" data-doc-brand><strong>Kumbia<span>JS</span></strong><i>Declarative JavaScript framework</i></a>
+	</nav>
+	<main>
+		<section data-doc-layout aria-label="Documentation">
+			<aside id="aside-reference" aria-label="Reference">
+				<ul><li><a href="/contents/introduction.html">Introduction</a></li>
+<li><a href="/contents/ajax.html">AJAX</a></li>
+<li><a href="/contents/live-search.html">Live search</a></li>
+<li><a href="/contents/select.html">Select</a></li>
+<li><a href="/contents/effects.html">Effects</a></li>
+<li><a href="/contents/actions.html" aria-current="page">Actions</a></li>
+<li><a href="/contents/scroll.html">Auto-scroll</a></li>
+<li><a href="/contents/api.html">JavaScript API</a></li>
+<li><a href="/contents/migration.html">Migration</a></li></ul>
+			</aside>
+			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
+			<section>
+				<h1>Actions</h1>
+				<p>Attach small interactions with data attributes. Prefer a native HTML feature when it already does the job.</p>
+<hr><h2>data-active</h2><p>Move aria-current and the legacy active class between matching controls.</p>
+<fieldset><legend>Live example</legend>
+<p><button type="button" data-nav-option aria-current="true" data-active="[data-nav-option]">First</button>
+<button type="button" data-nav-option data-active="[data-nav-option]">Second</button></p>
+</fieldset>
+<details><summary>View HTML</summary><pre><code>&lt;p&gt;&lt;button type=&quot;button&quot; data-nav-option aria-current=&quot;true&quot; data-active=&quot;[data-nav-option]&quot;&gt;First&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-nav-option data-active=&quot;[data-nav-option]&quot;&gt;Second&lt;/button&gt;&lt;/p&gt;</code></pre></details>
+<hr><h2>data-alert and data-confirm</h2><p>These use browser prompts. Cancel leaves the target untouched. The example uses fictional content only.</p>
+<fieldset><legend>Live example</legend>
+<p><button type="button" data-alert="A native browser alert.">Show an alert</button>
+<button type="button" data-confirm="Hide the example?" data-hide="#confirm-target">Confirm hiding</button>
+<button type="button" data-show="#confirm-target">Reset</button></p>
+<p id="confirm-target">I stay visible if you cancel.</p>
+</fieldset>
+<details><summary>View HTML</summary><pre><code>&lt;p&gt;&lt;button type=&quot;button&quot; data-alert=&quot;A native browser alert.&quot;&gt;Show an alert&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-confirm=&quot;Hide the example?&quot; data-hide=&quot;#confirm-target&quot;&gt;Confirm hiding&lt;/button&gt;
+&lt;button type=&quot;button&quot; data-show=&quot;#confirm-target&quot;&gt;Reset&lt;/button&gt;&lt;/p&gt;
+&lt;p id=&quot;confirm-target&quot;&gt;I stay visible if you cancel.&lt;/p&gt;</code></pre></details>
+<hr><h2>data-click</h2><p>Activate another control. Use a selector that names a genuine, accessible control.</p>
+<fieldset><legend>Live example</legend>
+<p><button type="button" data-click="#proxy-target">Proxy button</button>
+<button type="button" id="proxy-target" data-toggle="#proxy-result">Original button</button></p>
+<p id="proxy-result" hidden>Both buttons reach the original action.</p>
+</fieldset>
+<details><summary>View HTML</summary><pre><code>&lt;p&gt;&lt;button type=&quot;button&quot; data-click=&quot;#proxy-target&quot;&gt;Proxy button&lt;/button&gt;
+&lt;button type=&quot;button&quot; id=&quot;proxy-target&quot; data-toggle=&quot;#proxy-result&quot;&gt;Original button&lt;/button&gt;&lt;/p&gt;
+&lt;p id=&quot;proxy-result&quot; hidden&gt;Both buttons reach the original action.&lt;/p&gt;</code></pre></details>
+<hr><h2>data-clone_append and data-remove</h2><p>The clone syntax is source, destination. The source should not contain unique IDs. To remove an item, use parent, parent parent, a selector, or no value to remove the trigger.</p>
+<fieldset><legend>Live example</legend>
+<button type="button" data-clone_append="#clone-source li, #clone-list">Clone an item</button>
+<ul id="clone-source" hidden><li>New item <button type="button" data-remove="parent">Remove</button></li></ul>
+<ul id="clone-list"><li>Original list entry</li></ul>
+</fieldset>
+<details><summary>View HTML</summary><pre><code>&lt;button type=&quot;button&quot; data-clone_append=&quot;#clone-source li, #clone-list&quot;&gt;Clone an item&lt;/button&gt;
+&lt;ul id=&quot;clone-source&quot; hidden&gt;&lt;li&gt;New item &lt;button type=&quot;button&quot; data-remove=&quot;parent&quot;&gt;Remove&lt;/button&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;ul id=&quot;clone-list&quot;&gt;&lt;li&gt;Original list entry&lt;/li&gt;&lt;/ul&gt;</code></pre></details>
+<hr><h2>data-toggle_class</h2><p>Toggle a class on the trigger or on matches for a CSS selector, using class, selector. This example uses a class already supplied by KumbiaCSS.</p>
+<fieldset><legend>Live example</legend>
+<button type="button" data-toggle_class="hide, #class-target">Toggle the hide class</button>
+<p id="class-target">Only a class changes.</p>
+</fieldset>
+<details><summary>View HTML</summary><pre><code>&lt;button type=&quot;button&quot; data-toggle_class=&quot;hide, #class-target&quot;&gt;Toggle the hide class&lt;/button&gt;
+&lt;p id=&quot;class-target&quot;&gt;Only a class changes.&lt;/p&gt;</code></pre></details>
+			</section>
+		</section>
+		<footer><p>KumbiaJS 2.6.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+	</main>
+</body>
+</html>

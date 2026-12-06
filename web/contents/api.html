@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-color="green" data-theme="dark">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>JavaScript API | KumbiaJS</title>
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
+	<link rel="stylesheet" href="/css/docs.css?v=2600">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<script src="/javascript/kumbia.js?v=2600" defer></script>
+</head>
+<body>
+	<nav aria-label="Site">
+		<a href="#aside-reference" data-doc-menu><img alt="" src="/img/icons/md/menu.svg" width="24" height="24">Menu</a>
+		<a href="/" data-doc-brand><strong>Kumbia<span>JS</span></strong><i>Declarative JavaScript framework</i></a>
+	</nav>
+	<main>
+		<section data-doc-layout aria-label="Documentation">
+			<aside id="aside-reference" aria-label="Reference">
+				<ul><li><a href="/contents/introduction.html">Introduction</a></li>
+<li><a href="/contents/ajax.html">AJAX</a></li>
+<li><a href="/contents/live-search.html">Live search</a></li>
+<li><a href="/contents/select.html">Select</a></li>
+<li><a href="/contents/effects.html">Effects</a></li>
+<li><a href="/contents/actions.html">Actions</a></li>
+<li><a href="/contents/scroll.html">Auto-scroll</a></li>
+<li><a href="/contents/api.html" aria-current="page">JavaScript API</a></li>
+<li><a href="/contents/migration.html">Migration</a></li></ul>
+			</aside>
+			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
+			<section>
+				<h1>JavaScript API</h1>
+				<p>The bundle also exposes window.Kumbia for use in external scripts.</p>
+<hr><h2>Lifecycle and plugins</h2><p>Kumbia.version identifies the bundle. config(options) updates debug, headers, credentials and cache; use(plugin) calls the plugin with Kumbia, utils and fx. rescan() starts or reuses delegated listeners and looks for auto-scroll and removal markers. destroy() removes those listeners and observers; rescan() can start them again.</p>
+<details><summary>View JavaScript</summary><pre><code>Kumbia.config({ debug: true });
+Kumbia.use(function (kumbia, utils, effects) {
+	console.log(kumbia.version, utils.toQuery({ page: 1 }), effects);
+});</code></pre></details>
+<hr><h2>Helpers</h2><p>utils exposes getData, requireSelector, selectorOf, toQuery, fetch, buildUrlWithSegment, parseHTML and on. fetch returns HTML text unless response: true is set; it accepts signal. on returns an unsubscribe function. parseHTML expects trusted server templates.</p>
+<details><summary>View JavaScript</summary><pre><code>const controller = new AbortController();
+const response = await Kumbia.utils.fetch(&quot;/examples/fragment.php?kind=link&quot;, {
+	response: true,
+	signal: controller.signal
+});</code></pre></details>
+<hr><h2>Effects, observers and errors</h2><p>fx exposes saveState, restoreState, show, hide, toggle, fadeOut and slideDown. scroll exposes setup, scan, force and disconnect. remove.apply processes deferred markers. Listen for kumbia:error on the AJAX destination or an ancestor to display an error without replacing existing content.</p>
+<details><summary>View JavaScript</summary><pre><code>document.addEventListener(&quot;kumbia:error&quot;, function (event) {
+	console.error(event.detail);
+});</code></pre></details>
+			</section>
+		</section>
+		<footer><p>KumbiaJS 2.6.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+	</main>
+</body>
+</html>

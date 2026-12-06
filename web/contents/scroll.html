@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-color="green" data-theme="dark">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Auto-scroll | KumbiaJS</title>
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
+	<link rel="stylesheet" href="/css/docs.css?v=2600">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<script src="/javascript/kumbia.js?v=2600" defer></script>
+</head>
+<body>
+	<nav aria-label="Site">
+		<a href="#aside-reference" data-doc-menu><img alt="" src="/img/icons/md/menu.svg" width="24" height="24">Menu</a>
+		<a href="/" data-doc-brand><strong>Kumbia<span>JS</span></strong><i>Declarative JavaScript framework</i></a>
+	</nav>
+	<main>
+		<section data-doc-layout aria-label="Documentation">
+			<aside id="aside-reference" aria-label="Reference">
+				<ul><li><a href="/contents/introduction.html">Introduction</a></li>
+<li><a href="/contents/ajax.html">AJAX</a></li>
+<li><a href="/contents/live-search.html">Live search</a></li>
+<li><a href="/contents/select.html">Select</a></li>
+<li><a href="/contents/effects.html">Effects</a></li>
+<li><a href="/contents/actions.html">Actions</a></li>
+<li><a href="/contents/scroll.html" aria-current="page">Auto-scroll</a></li>
+<li><a href="/contents/api.html">JavaScript API</a></li>
+<li><a href="/contents/migration.html">Migration</a></li></ul>
+			</aside>
+			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
+			<section>
+				<h1>Auto-scroll</h1>
+				<p>Put data-autoscroll on the element that scrolls, not its parent. Newly added content takes it to the end. Use it where following the latest item is the expected behavior.</p>
+<hr><h2>data-autoscroll</h2><p>Watch the log position when messages are added. This demo uses the same cloning action as the Actions page.</p>
+<fieldset><legend>Live example</legend>
+<button type="button" data-clone_append="#log-source li, #example-log">Add a log entry</button>
+<ul id="log-source" hidden><li>A new message arrived.</li></ul>
+<ol id="example-log" data-demo-scroll data-autoscroll tabindex="0" aria-label="Example log">
+	<li>First entry</li>
+	<li>Another entry</li>
+	<li>Latest entry</li>
+</ol>
+</fieldset>
+<details><summary>View HTML</summary><pre><code>&lt;button type=&quot;button&quot; data-clone_append=&quot;#log-source li, #example-log&quot;&gt;Add a log entry&lt;/button&gt;
+&lt;ul id=&quot;log-source&quot; hidden&gt;&lt;li&gt;A new message arrived.&lt;/li&gt;&lt;/ul&gt;
+&lt;ol id=&quot;example-log&quot; data-demo-scroll data-autoscroll tabindex=&quot;0&quot; aria-label=&quot;Example log&quot;&gt;
+	&lt;li&gt;First entry&lt;/li&gt;
+	&lt;li&gt;Another entry&lt;/li&gt;
+	&lt;li&gt;Latest entry&lt;/li&gt;
+&lt;/ol&gt;</code></pre></details>
+<hr><h2>data-remove_id and data-id</h2><p>A dynamically inserted marker removes the first matching data-id and then removes itself. The demo inserts its marker through AJAX.</p>
+<fieldset><legend>Live example</legend>
+<a href="/examples/fragment.php?kind=remove" data-ajax="#remove-mount">Load a removal marker</a>
+<p data-id="demo-row">This row will be removed.</p>
+<p id="remove-mount" aria-live="polite">Waiting for the fragment.</p>
+</fieldset>
+<details><summary>View HTML</summary><pre><code>&lt;a href=&quot;/examples/fragment.php?kind=remove&quot; data-ajax=&quot;#remove-mount&quot;&gt;Load a removal marker&lt;/a&gt;
+&lt;p data-id=&quot;demo-row&quot;&gt;This row will be removed.&lt;/p&gt;
+&lt;p id=&quot;remove-mount&quot; aria-live=&quot;polite&quot;&gt;Waiting for the fragment.&lt;/p&gt;</code></pre></details>
+			</section>
+		</section>
+		<footer><p>KumbiaJS 2.6.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+	</main>
+</body>
+</html>

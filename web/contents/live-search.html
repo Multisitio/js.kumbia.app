@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-color="green" data-theme="dark">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Live search | KumbiaJS</title>
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
+	<link rel="stylesheet" href="/css/docs.css?v=2600">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<script src="/javascript/kumbia.js?v=2600" defer></script>
+</head>
+<body>
+	<nav aria-label="Site">
+		<a href="#aside-reference" data-doc-menu><img alt="" src="/img/icons/md/menu.svg" width="24" height="24">Menu</a>
+		<a href="/" data-doc-brand><strong>Kumbia<span>JS</span></strong><i>Declarative JavaScript framework</i></a>
+	</nav>
+	<main>
+		<section data-doc-layout aria-label="Documentation">
+			<aside id="aside-reference" aria-label="Reference">
+				<ul><li><a href="/contents/introduction.html">Introduction</a></li>
+<li><a href="/contents/ajax.html">AJAX</a></li>
+<li><a href="/contents/live-search.html" aria-current="page">Live search</a></li>
+<li><a href="/contents/select.html">Select</a></li>
+<li><a href="/contents/effects.html">Effects</a></li>
+<li><a href="/contents/actions.html">Actions</a></li>
+<li><a href="/contents/scroll.html">Auto-scroll</a></li>
+<li><a href="/contents/api.html">JavaScript API</a></li>
+<li><a href="/contents/migration.html">Migration</a></li></ul>
+			</aside>
+			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
+			<section>
+				<h1>Live search</h1>
+				<p>Send input changes to a local endpoint. The current value arrives as keywords, and only the latest request for the result target can update it.</p>
+<hr><h2>data-live and data-href</h2><p>Try dragon, goblin, or wolf. A paste or mobile input change works as well as a keystroke.</p>
+<fieldset><legend>Live example</legend>
+<label>Search creatures
+	<input type="search" data-live="#live-result" data-href="/examples/fragment.php?kind=search" autocomplete="off">
+</label>
+<ul id="live-result" aria-live="polite"><li>Enter a creature name.</li></ul>
+</fieldset>
+<details><summary>View HTML</summary><pre><code>&lt;label&gt;Search creatures
+	&lt;input type=&quot;search&quot; data-live=&quot;#live-result&quot; data-href=&quot;/examples/fragment.php?kind=search&quot; autocomplete=&quot;off&quot;&gt;
+&lt;/label&gt;
+&lt;ul id=&quot;live-result&quot; aria-live=&quot;polite&quot;&gt;&lt;li&gt;Enter a creature name.&lt;/li&gt;&lt;/ul&gt;</code></pre></details>
+			</section>
+		</section>
+		<footer><p>KumbiaJS 2.6.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+	</main>
+</body>
+</html>

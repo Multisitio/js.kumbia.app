@@ -1,0 +1,75 @@
+[data-doc-layout] {
+	display: flex;
+	flex-direction: row;
+	align-items: start;
+	gap: 16px;
+}
+
+[data-doc-layout] > section {
+	min-inline-size: 0;
+}
+
+[data-doc-layout] > aside [aria-current="page"] {
+	background: var(--background);
+}
+
+[data-doc-brand] strong {
+	font-size: clamp(1.65rem, 5vw, 2.5rem);
+	letter-spacing: -.06em;
+	line-height: 1;
+}
+
+[data-doc-brand] strong span {
+	color: var(--primary);
+}
+
+[data-doc-brand] i {
+	font-size: .9rem;
+}
+
+[data-doc-menu] img {
+	width: 24px;
+	height: 24px;
+}
+
+[data-doc-layout] fieldset {
+	min-inline-size: 0;
+}
+
+[data-doc-layout] :is(pre, code) {
+	overflow-wrap: anywhere;
+}
+
+[data-doc-layout] pre {
+	max-inline-size: 100%;
+	overflow: auto;
+}
+
+[data-doc-layout] pre code {
+	white-space: pre;
+	overflow-wrap: normal;
+}
+
+[data-doc-layout] hr {
+	margin-block: 10px;
+}
+
+[data-demo-scroll] {
+	max-block-size: 7rem;
+	overflow: auto;
+}
+
+[hidden]:not([hidden="until-found"]) {
+	display: none !important;
+}
+
+[data-nav-option][aria-current="true"] {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+	[data-doc-brand], [data-doc-menu] {
+		padding-inline: 12px;
+	}
+}
