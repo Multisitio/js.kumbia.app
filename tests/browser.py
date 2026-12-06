@@ -233,8 +233,16 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		viewport(390, 844, True)
 
 
+		cdp("Page.bringToFront")
 		cdp("Emulation.setFocusEmulationEnabled", enabled=True)
-		run("window.caption = document.querySelector('label[for=passphrase] span'); document.querySelector('#passphrase').focus({preventScroll:true})")
+		run("document.querySelector('#passphrase').scrollIntoView({block:'center', behavior:'instant'})")
+		x, y = run("""(() => {
+			window.caption = document.querySelector('label[for=passphrase] span');
+			const box = document.querySelector('#passphrase').getBoundingClientRect();
+			return [box.left + box.width / 2, box.top + box.height / 2];
+		})()""")
+		cdp("Input.dispatchMouseEvent", type="mousePressed", x=x, y=y, button="left", clickCount=1)
+		cdp("Input.dispatchMouseEvent", type="mouseReleased", x=x, y=y, button="left", clickCount=1)
 		waitFor("KumbiaCSS floats the label on focus", "parseFloat(getComputedStyle(window.caption).top) < 0 && document.activeElement.id === 'passphrase'")
 		run("document.querySelector('#passphrase').blur()")
 		run("""(() => {
