@@ -61,7 +61,7 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 
 		def nav(path):
 			cdp('Page.navigate', url=origin + path)
-			waitFor(path, f"location.pathname==={json.dumps(path)} && document.readyState==='complete' && window.Kumbia && Kumbia.version==='2.7.0'")
+			waitFor(path, f"location.pathname==={json.dumps(path)} && document.readyState==='complete' && window.Kumbia && Kumbia.version==='3.0.0'")
 
 		def viewport(width, height, mobile):
 			cdp('Emulation.setDeviceMetricsOverride', width=width, height=height, deviceScaleFactor=1, mobile=mobile)
@@ -78,7 +78,7 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		viewport(1100, 900, False)
 		nav("/")
 		waitFor("desktop navigation", "getComputedStyle(document.querySelector('aside')).display!=='none' && document.querySelectorAll('aside li').length===9")
-		click("[data-toggle]")
+		click("[data-effect^=toggle]")
 		waitFor("intro reveals one real element", "!document.querySelector('#hello').hidden")
 		viewport(390, 844, True)
 		waitFor("mobile no horizontal overflow", "document.documentElement.scrollWidth <= 391 && getComputedStyle(document.querySelector('aside')).display==='none'")
@@ -94,15 +94,15 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		waitFor("native validation", "document.querySelector('#replace-result').textContent.includes('Nothing') && !document.querySelector('input[required]').validity.valid")
 		run("document.querySelector('input[required]').value='An editable value'; document.querySelector('form[data-ajax]').requestSubmit()")
 		waitFor("AJAX POST via form submit", "document.querySelector('#replace-result').textContent.includes('An editable value')")
-		click("form[data-ajax_append] button")
+		click("form[data-ajax^=append] button")
 		waitFor("append", "document.querySelector('#append-result').textContent.startsWith('First') && document.querySelector('#append-result').textContent.includes('Appended')")
-		click("form[data-ajax_prepend] button")
+		click("form[data-ajax^=prepend] button")
 		waitFor("prepend", "document.querySelector('#prepend-result').textContent.startsWith('Prepended')")
-		click('form[data-ajax="#keep-result"] button')
-		waitFor("data-keep", "document.querySelector('#keep-result').textContent.includes('Kept')")
+		click('form[data-ajax="replace, #keep-result"] button')
+		waitFor("keep policy", "document.querySelector('#keep-result').textContent.includes('Kept')")
 
 		run("""(() => {
-			const form = document.querySelector('form[data-ajax="#method-result"]');
+			const form = document.querySelector('form[data-ajax="replace, #method-result"]');
 			form.message.value = 'a+b & ñ';
 			window.formRequests = [];
 			window.formErrors = 0;
@@ -125,17 +125,17 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 				&& request.method === 'GET' && request.body === undefined;
 		})()""")
 		waitFor("busy state prevents a second submission and clears", "window.formRequests.length===1 && !document.querySelector('#method-result').hasAttribute('aria-busy')")
-		click('form[data-ajax="#method-result"] [value=save]')
+		click('form[data-ajax="replace, #method-result"] [value=save]')
 		waitFor("formmethod uses POST and its native encoding", """document.querySelector('#method-result').textContent.trim() === 'POST: save / a+b & ñ' && window.formRequests[1].method === 'POST' && window.formRequests[1].body instanceof URLSearchParams""")
 		run("""(() => {
-			const form = document.querySelector('form[data-ajax="#method-result"]');
+			const form = document.querySelector('form[data-ajax="replace, #method-result"]');
 			const button = form.querySelector('[value=save]');
 			button.setAttribute('formaction', '/does-not-exist');
 			form.requestSubmit(button);
 		})()""")
-		waitFor("failed action restores controls and keeps input", """window.formErrors===1 && !document.querySelector('form[data-ajax="#method-result"] [value=save]').disabled && document.querySelector('form[data-ajax="#method-result"]').message.value === 'a+b & ñ' && !document.querySelector('#method-result').hasAttribute('aria-busy')""")
+		waitFor("failed action restores controls and keeps input", """window.formErrors===1 && !document.querySelector('form[data-ajax="replace, #method-result"] [value=save]').disabled && document.querySelector('form[data-ajax="replace, #method-result"]').message.value === 'a+b & ñ' && !document.querySelector('#method-result').hasAttribute('aria-busy')""")
 		run("""(() => {
-			const form = document.querySelector('form[data-ajax="#method-result"]');
+			const form = document.querySelector('form[data-ajax="replace, #method-result"]');
 			const button = form.querySelector('[value=save]');
 			button.removeAttribute('formaction');
 			button.setAttribute('formenctype', 'multipart/form-data');
@@ -145,7 +145,7 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		waitFor("retry succeeds with multipart override", """document.querySelector('#method-result').textContent.trim() === 'POST: save / retry' && window.formRequests[3].body instanceof FormData""")
 		run("""(() => {
 			const dialog = document.createElement('dialog');
-			dialog.innerHTML = '<form method="dialog" data-ajax="#method-result"><button type="submit" value="native">Close</button></form>';
+			dialog.innerHTML = '<form method="dialog" data-ajax="replace, #method-result"><button type="submit" value="native">Close</button></form>';
 			document.body.append(dialog);
 			dialog.showModal();
 			dialog.querySelector('form').requestSubmit(dialog.querySelector('button'));
@@ -164,50 +164,113 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		})()""")
 		waitFor("HTML source is colored without a browser highlighter", r"""(() => {
 			const code = document.querySelector('details[open] pre code')
-			return code.textContent.includes('<input type="search" data-live="#live-result"')
+			return code.textContent.includes('<input type="search" data-ajax="search, #live-result, /demos/fragment.php?kind=search"')
 				&& new Set(Array.from(code.querySelectorAll('[data-token]'), el => getComputedStyle(el).color)).size > 2
 				&& !code.querySelector('[style], [class]')
 		})()""")
 		viewport(1100, 900, False)
 		waitFor("live example keeps its desktop inset", "getComputedStyle(document.querySelector('[data-live-example]')).paddingInlineStart === '20px'")
 		viewport(390, 844, True)
-		change("[data-live]", "dra", "input")
-		change("[data-live]", "wolf", "input")
+		change("input[data-ajax]", "dra", "input")
+		change("input[data-ajax]", "wolf", "input")
 		waitFor("latest search wins", "document.querySelector('#live-result').textContent.trim()==='Wolf'")
+		run("""(() => {
+			window.delayed = {};
+			window.fetch = (url, opts) => new Promise(resolve => {
+				const key = new URL(url).searchParams.get('keywords');
+				delayed[key] = { resolve, signal: opts.signal };
+			});
+		})()""")
+		change("input[data-ajax]", "old", "input")
+		change("input[data-ajax]", "new", "input")
+		waitFor("new search aborts the old request", "delayed.old.signal.aborted && !delayed.new.signal.aborted")
+		run("delayed.new.resolve(new Response('<li>New result</li>'))")
+		waitFor("latest result renders first", "document.querySelector('#live-result').textContent === 'New result'")
+		run("delayed.old.resolve(new Response('<li>Old result</li>'))")
+		run("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+		waitFor("stale response cannot replace the latest result", "document.querySelector('#live-result').textContent === 'New result' && !document.querySelector('#live-result').hasAttribute('aria-busy')")
 		nav("/contents/select.html")
 		change("select[data-ajax]", "blue.html")
 		waitFor("select fragment", "document.querySelector('#select-result').textContent.includes('Blue selected')")
-		run("document.querySelector('[data-grp=table] input').value='Keep me'")
-		change("select[data-change_toggle]", "role")
-		waitFor("group switch", "document.querySelector('[data-grp=table]').hidden && !document.querySelector('[data-grp=role]').hidden")
-		change("select[data-change_toggle]", "table")
-		waitFor("group retains values", "document.querySelector('[data-grp=table] input').value==='Keep me'")
-		change("select[data-redirect]", "effects.html")
+		run("document.querySelector('[data-group=table] input').value='Keep me'")
+		change("select[data-select^=group]", "role")
+		waitFor("group switch", "document.querySelector('[data-group=table]').hidden && !document.querySelector('[data-group=role]').hidden")
+		change("select[data-select^=group]", "table")
+		waitFor("group retains values", "document.querySelector('[data-group=table] input').value==='Keep me'")
+		change("select[data-select^=navigate]", "effects.html")
 		waitFor("select navigates", "location.pathname==='/contents/effects.html' && window.Kumbia")
-		click("[data-fadeOut]")
+		click("[data-effect^=fade-out]")
 		waitFor("fade respects reduced motion", "document.querySelector('#animation-target').hidden")
-		click("[data-slideDown]")
+		click("[data-effect^=slide-down]")
 		waitFor("slide restores", "!document.querySelector('#animation-target').hidden")
-		click("[data-toggle_display]")
-		waitFor("legacy toggle", "document.querySelector('#display-target').hidden")
+		click("[data-effect^=toggle]")
+		waitFor("toggle hides an existing target", "document.querySelector('#effect-target').hidden")
 
 		nav("/contents/actions.html")
+
+		run("""(() => {
+			const field = document.querySelector('#passphrase');
+			field.value = 'a real editable field';
+			field.setSelectionRange(2, 8);
+			window.originalField = field;
+		})()""")
+		run("document.querySelector('[data-attr^=toggle]').focus()")
+		cdp('Input.dispatchKeyEvent', type='rawKeyDown', key=' ', code='Space', windowsVirtualKeyCode=32)
+		cdp('Input.dispatchKeyEvent', type='keyUp', key=' ', code='Space', windowsVirtualKeyCode=32)
+		waitFor("eye reveals the same input and keeps selection", """(() => {
+			const field = window.originalField;
+			return field === document.querySelector('#passphrase') && field.type === 'text'
+				&& field.value === 'a real editable field' && field.selectionStart === 2 && field.selectionEnd === 8
+				&& document.querySelector('[data-attr^=toggle]').getAttribute('aria-pressed') === 'true';
+		})()""")
+		run("""(() => {
+			const field = window.originalField;
+			field.focus();
+			field.setSelectionRange(2, 7);
+		})()""")
+		cdp('Input.dispatchKeyEvent', type='keyDown', key='Backspace', code='Backspace', windowsVirtualKeyCode=8)
+		cdp('Input.dispatchKeyEvent', type='keyUp', key='Backspace', code='Backspace', windowsVirtualKeyCode=8)
+		waitFor("password remains editable while visible", "originalField.value === 'a editable field'")
+		click("[data-attr^=toggle]")
+		waitFor("eye hides the same field again", "originalField.type === 'password' && originalField.value === 'a editable field' && document.querySelector('[data-attr^=toggle]').getAttribute('aria-pressed') === 'false'")
+		click("[data-attr^=set]")
+		waitFor("set updates an allowed attribute", "Kumbia.attr.get(originalField, 'title') === 'Passphrase field'")
+		run("""(() => {
+			const btn = document.createElement('button');
+			btn.type = 'button';
+			btn.setAttribute('data-attr', 'set, #passphrase, title, "quoted, with ' + String.fromCharCode(34, 34) + 'quotes' + String.fromCharCode(34, 34, 34));
+			document.body.append(btn);
+			btn.click();
+			btn.remove();
+		})()""")
+		waitFor("quoted fields accept commas", """originalField.title === 'quoted, with "quotes"'""")
+
+		run("""(() => {
+			const btn = document.createElement('button');
+			btn.type = 'button';
+			btn.setAttribute('data-attr', 'set, #passphrase, type, email');
+			btn.addEventListener('kumbia:error', () => { window.attributeRejected = true; });
+			document.body.append(btn);
+			btn.click();
+			btn.remove();
+		})()""")
+		waitFor("unsupported input type is rejected with a clear event", "attributeRejected && originalField.type === 'password'")
 		click("[data-nav-option]:last-child")
 		waitFor("active marks only one", "document.querySelectorAll('[data-nav-option][aria-current]').length===1 && document.querySelector('[data-nav-option]:last-child').hasAttribute('aria-current')")
 		run("window.confirm=()=>false")
-		click("[data-confirm]")
+		click("[data-guard]")
 		waitFor("cancel preserves target", "!document.querySelector('#confirm-target').hidden")
 		run("window.confirm=()=>true")
-		click("[data-confirm]")
+		click("[data-guard]")
 		waitFor("confirm runs action", "document.querySelector('#confirm-target').hidden")
-		click("[data-click]")
+		click("[data-action^=click]")
 		waitFor("proxy click", "!document.querySelector('#proxy-result').hidden")
-		click("[data-clone_append]")
+		click("[data-dom^=clone-append]")
 		waitFor("clone", "document.querySelectorAll('#clone-list li').length===2")
-		click("#clone-list [data-remove]")
+		click("#clone-list [data-dom^=remove]")
 		waitFor("delegated remove works for new controls", "document.querySelectorAll('#clone-list li').length===1")
-		click("[data-toggle_class]")
-		waitFor("legacy class", "getComputedStyle(document.querySelector('#class-target')).display==='none'")
+		click("[data-class^=toggle]")
+		waitFor("class toggle", "getComputedStyle(document.querySelector('#class-target')).display==='none'")
 		run("""(() => {
 			window.behavior = { copies: [], shares: [], copied: 0, shared: 0, errors: 0, rejectCopy: false, cancelShare: false };
 			const state = window.behavior;
@@ -225,25 +288,25 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 			document.addEventListener('kumbia:share', () => ++state.shared);
 			document.addEventListener('kumbia:error', () => ++state.errors);
 		})()""")
-		click('[data-copy]')
+		click('[data-action^=copy]')
 		waitFor("copy success without opening a share sheet", "behavior.copied===1 && behavior.copies[0]==='https://js.kumbia.app/' && behavior.shares.length===0")
-		click('[data-share]')
+		click('[data-action^=share]')
 		waitFor("native share success, without copying", "behavior.shared===1 && behavior.shares[0]==='https://js.kumbia.app/' && behavior.copies.length===1")
 		run("behavior.cancelShare=true")
-		click('[data-share]')
+		click('[data-action^=share]')
 		waitFor("cancelling share is silent", "behavior.shared===1 && behavior.copies.length===1 && behavior.errors===0")
 		run("behavior.rejectCopy=true")
-		click('[data-copy]')
+		click('[data-action^=copy]')
 		waitFor("denied clipboard never emits success", "behavior.errors===1 && behavior.copied===1")
 		run("Object.defineProperty(navigator, 'share', { value: undefined })")
-		click('[data-share]')
+		click('[data-action^=share]')
 		waitFor("unsupported share reports failure, never copies", "behavior.errors===2 && behavior.copies.length===1 && behavior.shared===1")
 		nav("/contents/scroll.html")
 		for _ in range(8):
-			click("[data-clone_append]")
+			click("[data-dom^=clone-append]")
 		waitFor("scroll follows new entries", "document.querySelector('#example-log').scrollTop > 0")
 		click('a[data-ajax]')
-		waitFor("removal marker", "document.querySelector('[data-id=demo-row]')===null")
+		waitFor("removal marker", "document.querySelector('#demo-row')===null")
 		nav("/contents/api.html")
 		click("details > summary")
 		waitFor("JavaScript source uses the same classless highlighting", "!!document.querySelector('details[open] [data-token=keyword]') && !document.querySelector('details[open] code [class]')")

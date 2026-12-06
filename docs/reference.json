@@ -11,9 +11,9 @@
         false
       ],
       [
-        "Start with one attribute",
-        "The button reveals or hides the paragraph without an inline event handler.",
-        "<button type=\"button\" data-toggle=\"#hello\">Toggle message</button>\n<p id=\"hello\" hidden>Hello, KumbiaJS!</p>"
+        "One grammar, small families",
+        "Put the operation first, then its arguments. The selector may be omitted where the action targets its own element. If an argument contains a comma, double-quote that field and use single quotes around the HTML attribute. Double a quote inside a quoted field.",
+        "<button type=\"button\" data-effect=\"toggle, #hello\">Toggle message</button>\n<p id=\"hello\" hidden>Hello, KumbiaJS!</p>"
       ],
       [
         "Requirements",
@@ -26,37 +26,37 @@
   [
     "AJAX",
     "ajax",
-    "Replace, append or prepend a trusted HTML fragment without reloading. The selector goes in the attribute; the URL stays in native href or action.",
+    "Use replace, append or prepend for trusted server-rendered HTML. The destination goes in data-ajax; the URL stays in native href or action.",
     [
       [
-        "Link: data-ajax",
-        "An ordinary link requests a fragment on a regular click. Opening in a new tab retains native behavior.",
-        "<a href=\"/demos/fragment.php?kind=link\" data-ajax=\"#ajax-result\">Load fragment</a>\n<p id=\"ajax-result\" aria-live=\"polite\">Waiting for the fragment.</p>"
+        "Link: replace",
+        "A regular click loads a trusted fragment; modifier clicks and links targeting a new window remain native.",
+        "<a href=\"/demos/fragment.php?kind=link\" data-ajax=\"replace, #ajax-result\">Load fragment</a>\n<p id=\"ajax-result\" aria-live=\"polite\">Waiting for the fragment.</p>"
       ],
       [
-        "Form: data-ajax",
-        "A valid form submits with POST. The demo only echoes a value; it stores nothing. Try with the field empty, then submit by pressing Enter.",
-        "<form action=\"/demos/fragment.php\" method=\"post\" data-ajax=\"#replace-result\">\n\t<label>Message <input name=\"message\" maxlength=\"80\" required></label>\n\t<button type=\"submit\">Replace result</button>\n</form>\n<p id=\"replace-result\" aria-live=\"polite\">Nothing submitted yet.</p>"
+        "Form: replace",
+        "A valid form submits with POST. The demo only echoes a value; it stores nothing. Try with the field empty, then press Enter.",
+        "<form action=\"/demos/fragment.php\" method=\"post\" data-ajax=\"replace, #replace-result\">\n\t<label>Message <input name=\"message\" maxlength=\"80\" required></label>\n\t<button type=\"submit\">Replace result</button>\n</form>\n<p id=\"replace-result\" aria-live=\"polite\">Nothing submitted yet.</p>"
       ],
       [
         "Form: native GET and POST",
         "The same form can query with GET or submit with POST. The pressed button can override method, action and encoding. Links and forms sent to another window keep their native behavior.",
-        "<form action=\"/demos/fragment.php?kind=link\" method=\"get\" data-ajax=\"#method-result\">\n\t<label>Message <input name=\"message\" required></label>\n\t<input type=\"hidden\" name=\"kind\" value=\"method\">\n\t<button type=\"submit\" name=\"mode\" value=\"search\">Send GET</button>\n\t<button type=\"submit\" formmethod=\"post\" name=\"mode\" value=\"save\">Send POST</button>\n</form>\n<p id=\"method-result\" aria-live=\"polite\">Waiting for the form.</p>"
+        "<form action=\"/demos/fragment.php?kind=link\" method=\"get\" data-ajax=\"replace, #method-result\">\n\t<label>Message <input name=\"message\" required></label>\n\t<input type=\"hidden\" name=\"kind\" value=\"method\">\n\t<button type=\"submit\" name=\"mode\" value=\"search\">Send GET</button>\n\t<button type=\"submit\" formmethod=\"post\" name=\"mode\" value=\"save\">Send POST</button>\n</form>\n<p id=\"method-result\" aria-live=\"polite\">Waiting for the form.</p>"
       ],
       [
-        "Form: data-ajax_append",
-        "Append the returned fragment after the existing content. Multiple submissions can add multiple entries.",
-        "<form action=\"/demos/fragment.php\" method=\"post\" data-ajax_append=\"#append-result\">\n\t<button type=\"submit\" name=\"message\" value=\"Appended\">Append item</button>\n</form>\n<p id=\"append-result\" aria-live=\"polite\"><span>First · </span></p>"
+        "Form: append",
+        "Append the response after the existing content.",
+        "<form action=\"/demos/fragment.php\" method=\"post\" data-ajax=\"append, #append-result\">\n\t<button type=\"submit\" name=\"message\" value=\"Appended\">Append item</button>\n</form>\n<p id=\"append-result\" aria-live=\"polite\"><span>First · </span></p>"
       ],
       [
-        "Form: data-ajax_prepend",
-        "Place the returned fragment before the existing content.",
-        "<form action=\"/demos/fragment.php\" method=\"post\" data-ajax_prepend=\"#prepend-result\">\n\t<button type=\"submit\" name=\"message\" value=\"Prepended\">Prepend item</button>\n</form>\n<p id=\"prepend-result\" aria-live=\"polite\"><span>Last</span></p>"
+        "Form: prepend",
+        "Insert the response before the existing content.",
+        "<form action=\"/demos/fragment.php\" method=\"post\" data-ajax=\"prepend, #prepend-result\">\n\t<button type=\"submit\" name=\"message\" value=\"Prepended\">Prepend item</button>\n</form>\n<p id=\"prepend-result\" aria-live=\"polite\"><span>Last</span></p>"
       ],
       [
-        "Form: data-keep",
-        "Controls hidden by [hidden] or .hide are omitted without erasing their values. Keep a named control with data-keep. Native type=hidden inputs are still submitted.",
-        "<form action=\"/demos/fragment.php\" method=\"post\" data-ajax=\"#keep-result\">\n\t<label hidden><input name=\"message\" value=\"Kept\" data-keep></label>\n\t<button type=\"submit\">Send the kept value</button>\n</form>\n<p id=\"keep-result\" aria-live=\"polite\">Waiting.</p>"
+        "Keep a hidden field",
+        "Controls hidden by [hidden] or .hide are omitted without erasing their values. Use data-field=\"keep\" for exceptions. Native type=hidden inputs are still submitted.",
+        "<form action=\"/demos/fragment.php\" method=\"post\" data-ajax=\"replace, #keep-result\">\n\t<label hidden><input name=\"message\" value=\"Kept\" data-field=\"keep\"></label>\n\t<button type=\"submit\">Send the kept value</button>\n</form>\n<p id=\"keep-result\" aria-live=\"polite\">Waiting.</p>"
       ]
     ]
   ],
@@ -66,9 +66,9 @@
     "Send input changes to a local endpoint. The current value arrives as keywords, and only the latest request for the result target can update it.",
     [
       [
-        "data-live and data-href",
-        "Try dragon, goblin, or wolf. A paste or mobile input change works as well as a keystroke.",
-        "<label>Search creatures\n\t<input type=\"search\" data-live=\"#live-result\" data-href=\"/demos/fragment.php?kind=search\" autocomplete=\"off\">\n</label>\n<ul id=\"live-result\" aria-live=\"polite\"><li>Enter a creature name.</li></ul>"
+        "Search with AJAX",
+        "Try dragon, goblin, or wolf. Paste and mobile input also work. The endpoint receives keywords; a late response cannot overwrite the newest query.",
+        "<label>Search creatures\n\t<input type=\"search\" data-ajax=\"search, #live-result, /demos/fragment.php?kind=search\" autocomplete=\"off\">\n</label>\n<ul id=\"live-result\" aria-live=\"polite\"><li>Enter a creature name.</li></ul>"
       ]
     ]
   ],
@@ -78,41 +78,36 @@
     "Use a select to load a fragment, navigate to a page or display an existing group.",
     [
       [
-        "Load: data-ajax and data-href",
-        "The selected value is appended as one path segment to data-href. Empty options do nothing.",
-        "<label>Choose a color\n\t<select data-ajax=\"#select-result\" data-href=\"/demos/choice\">\n\t\t<option value=\"\">Choose…</option>\n\t\t<option value=\"green.html\">Green</option>\n\t\t<option value=\"blue.html\">Blue</option>\n\t</select>\n</label>\n<p id=\"select-result\" aria-live=\"polite\">No color selected.</p>"
+        "Load a fragment",
+        "Append the selected value as one path segment to the endpoint. Empty options do nothing.",
+        "<label>Choose a color\n\t<select data-ajax=\"load, #select-result, /demos/choice\">\n\t\t<option value=\"\">Choose…</option>\n\t\t<option value=\"green.html\">Green</option>\n\t\t<option value=\"blue.html\">Blue</option>\n\t</select>\n</label>\n<p id=\"select-result\" aria-live=\"polite\">No color selected.</p>"
       ],
       [
-        "Navigate: data-redirect",
-        "The selected value is appended as one path segment to the base URL. This performs normal same-origin navigation.",
-        "<label>Go to a reference page\n\t<select data-redirect=\"/contents\">\n\t\t<option value=\"\">Choose…</option>\n\t\t<option value=\"effects.html\">Effects</option>\n\t\t<option value=\"scroll.html\">Auto-scroll</option>\n\t</select>\n</label>"
+        "Navigate to a page",
+        "Append the selected value as one path segment to the base URL. Navigation remains same-origin.",
+        "<label>Go to a reference page\n\t<select data-select=\"navigate, /contents\">\n\t\t<option value=\"\">Choose…</option>\n\t\t<option value=\"effects.html\">Effects</option>\n\t\t<option value=\"scroll.html\">Auto-scroll</option>\n\t</select>\n</label>"
       ],
       [
-        "Switch groups: data-change_toggle and data-grp",
-        "The selector identifies the groups. Only the group whose data-grp matches the chosen value is shown. Switching keeps any values you typed.",
-        "<label>Choose a format\n\t<select data-change_toggle=\"[data-format-example]\">\n\t\t<option value=\"table\">Board game</option>\n\t\t<option value=\"role\">Roleplaying</option>\n\t</select>\n</label>\n<label data-format-example data-grp=\"table\">Board game <input></label>\n<label data-format-example data-grp=\"role\" hidden>Roleplaying game <input></label>"
+        "Switch visible groups",
+        "The selector locates the groups. Only the data-group matching the selected value is shown. Switching keeps any values you typed.",
+        "<label>Choose a format\n\t<select data-select=\"group, [data-format-example]\">\n\t\t<option value=\"table\">Board game</option>\n\t\t<option value=\"role\">Roleplaying</option>\n\t</select>\n</label>\n<label data-format-example data-group=\"table\">Board game <input></label>\n<label data-format-example data-group=\"role\" hidden>Roleplaying game <input></label>"
       ]
     ]
   ],
   [
     "Effects",
     "effects",
-    "Give the attribute a CSS selector to act on matching elements. An empty attribute targets the trigger itself, except where noted. Keep layout and styling in CSS; the library uses native hidden and Web Animations.",
+    "Use a CSS selector to choose the target, or omit it to act on the trigger. Visibility uses hidden; animations do not write inline styles.",
     [
       [
-        "data-show, data-hide, data-toggle",
-        "All three act on the same paragraph. Use a button for actions that do not navigate.",
-        "<p><button type=\"button\" data-show=\"#effect-target\">Show</button>\n<button type=\"button\" data-hide=\"#effect-target\">Hide</button>\n<button type=\"button\" data-toggle=\"#effect-target\">Toggle</button></p>\n<p id=\"effect-target\">The same target for all three buttons.</p>"
+        "Show, hide and toggle",
+        "A button controls visibility through the same family.",
+        "<p><button type=\"button\" data-effect=\"show, #effect-target\">Show</button>\n<button type=\"button\" data-effect=\"hide, #effect-target\">Hide</button>\n<button type=\"button\" data-effect=\"toggle, #effect-target\">Toggle</button></p>\n<p id=\"effect-target\">The same target for all three buttons.</p>"
       ],
       [
-        "data-fadeOut and data-slideDown",
+        "Fade out and slide down",
         "Fade hides the item after the transition. Slide reveals it. Both respect your reduced-motion setting.",
-        "<p><button type=\"button\" data-fadeOut=\"#animation-target\">Fade out</button>\n<button type=\"button\" data-slideDown=\"#animation-target\">Slide down</button></p>\n<p id=\"animation-target\">A short animation, on the same element.</p>"
-      ],
-      [
-        "data-toggle_display",
-        "Legacy shortcut for toggling a matching target. It requires a selector. New markup can just use data-toggle.",
-        "<button type=\"button\" data-toggle_display=\"#display-target\">Toggle display</button>\n<p id=\"display-target\">This paragraph can be hidden and brought back.</p>"
+        "<p><button type=\"button\" data-effect=\"fade-out, #animation-target\">Fade out</button>\n<button type=\"button\" data-effect=\"slide-down, #animation-target\">Slide down</button></p>\n<p id=\"animation-target\">A short animation, on the same element.</p>"
       ]
     ]
   ],
@@ -122,56 +117,61 @@
     "Attach small interactions with data attributes. Prefer a native HTML feature when it already does the job.",
     [
       [
-        "data-active",
-        "Move aria-current and the legacy active class between matching controls.",
-        "<p><button type=\"button\" data-nav-option aria-current=\"true\" data-active=\"[data-nav-option]\">First</button>\n<button type=\"button\" data-nav-option data-active=\"[data-nav-option]\">Second</button></p>"
+        "Set and toggle attributes",
+        "The same editable field changes visibility without copying its value. This toggle also updates aria-pressed on its button. The framework limits writable attributes; type only switches between password and text on inputs.",
+        "<label>Passphrase <input id=\"passphrase\" type=\"password\" autocomplete=\"current-password\"></label>\n<button type=\"button\" data-attr=\"toggle, #passphrase, type, password, text\" aria-label=\"Show or hide passphrase\" aria-pressed=\"false\"><img src=\"/img/icons/md/eye.svg\" width=\"24\" height=\"24\" alt=\"\"></button>\n<button type=\"button\" data-attr=\"set, #passphrase, title, Passphrase field\">Set field title</button>"
       ],
       [
-        "data-alert and data-confirm",
-        "These use browser prompts. Cancel leaves the target untouched. The example uses fictional content only.",
-        "<p><button type=\"button\" data-alert=\"A native browser alert.\">Show an alert</button>\n<button type=\"button\" data-confirm=\"Hide the example?\" data-hide=\"#confirm-target\">Confirm hiding</button>\n<button type=\"button\" data-show=\"#confirm-target\">Reset</button></p>\n<p id=\"confirm-target\">I stay visible if you cancel.</p>"
+        "Mark the active control",
+        "Move aria-current and the active class between matching controls.",
+        "<p><button type=\"button\" data-nav-option aria-current=\"true\" data-action=\"active, [data-nav-option]\">First</button>\n<button type=\"button\" data-nav-option data-action=\"active, [data-nav-option]\">Second</button></p>"
       ],
       [
-        "data-click",
-        "Activate another control. Use a selector that names a genuine, accessible control.",
-        "<p><button type=\"button\" data-click=\"#proxy-target\">Proxy button</button>\n<button type=\"button\" id=\"proxy-target\" data-toggle=\"#proxy-result\">Original button</button></p>\n<p id=\"proxy-result\" hidden>Both buttons reach the original action.</p>"
+        "Alert and confirmation",
+        "The browser provides the prompts. The confirm guard runs before the action; cancelling leaves the target untouched. This example uses fictional content only.",
+        "<p><button type=\"button\" data-action=\"alert, A native browser alert.\">Show an alert</button>\n<button type=\"button\" data-guard=\"confirm, Hide the example?\" data-effect=\"hide, #confirm-target\">Confirm hiding</button>\n<button type=\"button\" data-effect=\"show, #confirm-target\">Reset</button></p>\n<p id=\"confirm-target\">I stay visible if you cancel.</p>"
       ],
       [
-        "data-clone_append and data-remove",
-        "The clone syntax is source, destination. The source should not contain unique IDs. To remove an item, use parent, parent parent, a selector, or no value to remove the trigger.",
-        "<button type=\"button\" data-clone_append=\"#clone-source li, #clone-list\">Clone an item</button>\n<ul id=\"clone-source\" hidden><li>New item <button type=\"button\" data-remove=\"parent\">Remove</button></li></ul>\n<ul id=\"clone-list\"><li>Original list entry</li></ul>"
+        "Activate another control",
+        "Use a selector that names a genuine, accessible control.",
+        "<p><button type=\"button\" data-action=\"click, #proxy-target\">Proxy button</button>\n<button type=\"button\" id=\"proxy-target\" data-effect=\"toggle, #proxy-result\">Original button</button></p>\n<p id=\"proxy-result\" hidden>Both buttons reach the original action.</p>"
       ],
       [
-        "data-toggle_class",
-        "Toggle a class on the trigger or on matches for a CSS selector, using class, selector. This example uses a class already supplied by KumbiaCSS.",
-        "<button type=\"button\" data-toggle_class=\"hide, #class-target\">Toggle the hide class</button>\n<p id=\"class-target\">Only a class changes.</p>"
+        "Clone and remove",
+        "Cloning takes the source selector and the destination, in that order. Do not duplicate unique IDs. Remove accepts a selector, parent, parent parent, or no argument to remove the trigger.",
+        "<button type=\"button\" data-dom=\"clone-append, #clone-source li, #clone-list\">Clone an item</button>\n<ul id=\"clone-source\" hidden><li>New item <button type=\"button\" data-dom=\"remove, parent\">Remove</button></li></ul>\n<ul id=\"clone-list\"><li>Original list entry</li></ul>"
       ],
       [
-        "data-copy",
-        "Copy literal text, or the href of a link with an empty data-copy attribute. In a secure context, kumbia:copy fires after success; kumbia:error reports a failure. The project decides whether to show a notice.",
-        "<button type=\"button\" data-copy=\"https://js.kumbia.app/\">Copy KumbiaJS link</button>"
+        "Toggle a class",
+        "Give the selector first and the class name second. This example uses a class supplied by KumbiaCSS. To target the trigger itself, leave the selector field empty.",
+        "<button type=\"button\" data-class=\"toggle, #class-target, hide\">Toggle the hide class</button>\n<p id=\"class-target\">Only a class changes.</p>"
       ],
       [
-        "data-share",
-        "Open the native share sheet on supported browsers in a secure context. kumbia:share fires when the browser reports success. Cancellation does not trigger a fallback action, and an unavailable share sheet reports kumbia:error.",
-        "<button type=\"button\" data-share=\"https://js.kumbia.app/\">Share KumbiaJS link</button>"
+        "Copy",
+        "Copy literal text, or the href of a link when no value is supplied. After success, kumbia:copy fires. On failure, kumbia:error fires. The project decides whether to show a notice. A secure context is required.",
+        "<button type=\"button\" data-action=\"copy, https://js.kumbia.app/\">Copy KumbiaJS link</button>"
+      ],
+      [
+        "Share",
+        "Open the native share sheet where supported in a secure context. On success kumbia:share fires. Cancellation stays silent; an unsupported share sheet emits kumbia:error without copying.",
+        "<button type=\"button\" data-action=\"share, https://js.kumbia.app/\">Share KumbiaJS link</button>"
       ]
     ]
   ],
   [
     "Auto-scroll",
     "scroll",
-    "Put data-autoscroll on the element that scrolls, not its parent. Newly added content takes it to the end. Use it where following the latest item is the expected behavior.",
+    "Attach data-scroll=\"follow\" to the element that scrolls, not its parent. When entries arrive, the element scrolls to the end.",
     [
       [
         "data-autoscroll",
         "Watch the log position when messages are added. This demo uses the same cloning action as the Actions page.",
-        "<button type=\"button\" data-clone_append=\"#log-source li, #example-log\">Add a log entry</button>\n<ul id=\"log-source\" hidden><li>A new message arrived.</li></ul>\n<ol id=\"example-log\" data-demo-scroll data-autoscroll tabindex=\"0\" aria-label=\"Example log\">\n\t<li>First entry</li>\n\t<li>Another entry</li>\n\t<li>Latest entry</li>\n</ol>"
+        "<button type=\"button\" data-dom=\"clone-append, #log-source li, #example-log\">Add a log entry</button>\n<ul id=\"log-source\" hidden><li>A new message arrived.</li></ul>\n<ol id=\"example-log\" data-demo-scroll data-scroll=\"follow\" tabindex=\"0\" aria-label=\"Example log\">\n\t<li>First entry</li>\n\t<li>Another entry</li>\n\t<li>Latest entry</li>\n</ol>"
       ],
       [
-        "data-remove_id and data-id",
-        "A dynamically inserted marker removes the first matching data-id and then removes itself. The demo inserts its marker through AJAX.",
-        "<a href=\"/demos/fragment.php?kind=remove\" data-ajax=\"#remove-mount\">Load a removal marker</a>\n<p data-id=\"demo-row\">This row will be removed.</p>\n<p id=\"remove-mount\" aria-live=\"polite\">Waiting for the fragment.</p>"
+        "Remove an element by ID",
+        "Trusted server HTML can include a removal marker. It removes the target by its native id, then removes itself.",
+        "<a href=\"/demos/fragment.php?kind=remove\" data-ajax=\"replace, #remove-mount\">Load a removal marker</a>\n<p id=\"demo-row\">This row will be removed.</p>\n<p id=\"remove-mount\" aria-live=\"polite\">Waiting for the fragment.</p>"
       ]
     ]
   ],
@@ -188,14 +188,20 @@
       ],
       [
         "Helpers",
-        "utils exposes getData, requireSelector, selectorOf, toQuery, fetch, buildUrlWithSegment, parseHTML and on. fetch returns HTML text unless response: true is set; it accepts signal. on returns an unsubscribe function. parseHTML expects trusted server templates.",
+        "utils exposes toQuery, fetch, buildUrlWithSegment, parseHTML and on. fetch returns HTML unless response: true is set; it accepts signal. on returns an unsubscribe function. parseHTML expects trusted same-origin server templates.",
         "const controller = new AbortController();\nconst response = await Kumbia.utils.fetch(\"/demos/fragment.php?kind=link\", {\n\tresponse: true,\n\tsignal: controller.signal\n});",
         false
       ],
       [
         "Effects, observers and errors",
-        "fx exposes saveState, restoreState, show, hide, toggle, fadeOut and slideDown. scroll exposes setup, scan, force and disconnect. remove.apply processes deferred markers. Listen for kumbia:error on the AJAX destination or an ancestor to display an error without replacing existing content.",
+        "fx exposes show, hide, toggle, fadeOut and slideDown. scroll exposes setup, scan, force and disconnect. Listen for kumbia:error on the destination or an ancestor.",
         "document.addEventListener(\"kumbia:error\", function (event) {\n\tconsole.error(event.detail);\n});",
+        false
+      ],
+      [
+        "Attribute API",
+        "The same attribute operations are available in external JavaScript. get reads, set writes, toggle alternates. The write restrictions are the same as in HTML.",
+        "const field = document.querySelector(\"#passphrase\");\nKumbia.attr.get(field, \"type\");\nKumbia.attr.set(field, \"type\", \"password\");\nKumbia.attr.toggle(field, \"type\", \"password\", \"text\");",
         false
       ]
     ]
@@ -203,29 +209,23 @@
   [
     "Migration",
     "migration",
-    "KumbiaJS 2.7.0 is a standalone release derived from the ROLEplus Componentes v2.5 baseline. It is not a drop-in update for every application fork. ROLEplus and MTGsearch keep their current scripts.",
+    "KumbiaJS 3.0 consolidates the behavior of 2.7.0 into shared attribute families. It does not interpret 2.x declarations. Keep existing projects on 2.x until you update both markup and script.",
     [
       [
-        "What was carried over",
-        "HTML-driven effects and actions, AJAX replacement and insertion, live search, select behaviors, auto-scroll and deferred removal. Added fetch cancellation and raw responses from Fichas. MTGsearch's jQuery bindings and Editor's autosave hook remain application-specific.",
+        "AJAX and fields",
+        "Use data-ajax with replace, append or prepend on links and forms (links use replace); search on input, load on select. Keep GET and POST native. Use data-field=\"keep\" to keep an otherwise omitted control.",
         "",
         false
       ],
       [
-        "What changed",
-        "Forms listen for native submit and respect validation. Hidden inputs are excluded from submission without being removed from the form, except type=hidden and data-keep. Group switching keeps input values. Confirm runs before click actions. Visibility follows hidden and reduced motion rather than writing inline CSS.",
+        "Effects and actions",
+        "Show, hide, toggle and animations now use data-effect. Active, alert, click, copy and share use data-action. Confirm first with data-guard. Classes use data-class; clone and remove use data-dom.",
         "",
         false
       ],
       [
-        "What to migrate explicitly",
-        "Replace data-style with CSS plus data-toggle_class, or native hidden when appropriate. For dialogs prefer native dialog controls instead of relying on the old scroll lock. Redirecting AJAX endpoints should return a fragment instead. Only same-origin HTTP(S) requests are supported. See the release source for standalone behavior before replacing an application fork.",
-        "",
-        false
-      ],
-      [
-        "Check legacy AJAX forms",
-        "KumbiaJS 2.6 always used POST. In 2.7, a missing method means GET, just as in HTML. Declare method=\"post\" for older forms that modify data, and enctype=\"multipart/form-data\" if they upload files.",
+        "Selects and dynamic content",
+        "Use group or navigate with data-select. Groups use data-group. Auto-scroll uses data-scroll=\"follow\". Deferred removal uses data-dom=\"remove-id, native-id\". No old spellings or aliases are interpreted.",
         "",
         false
       ]

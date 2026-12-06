@@ -1,4 +1,4 @@
-/* KumbiaJS 2.7.0 | Derived from ROLEplus Componentes and Fichas */
+/* KumbiaJS 3.0.0 | Derived from ROLEplus Componentes and Fichas */
 ((global) => {
 	"use strict";
 
@@ -15,19 +15,6 @@
 	}
 
 	const Utils = {
-		getData(el, key) {
-			if (!el || !el.getAttribute) return null;
-			const name = key.replace(/[A-Z]/g, c => "-" + c.toLowerCase());
-			return el.getAttribute("data-" + key) || el.getAttribute("data-" + name) || el.getAttribute("data-" + name.replace(/-/g, "_"));
-		},
-		requireSelector(raw, label) {
-			const selector = String(raw || "").trim();
-			if (!selector) log(label + ": missing selector");
-			return selector;
-		},
-		selectorOf(el, fallback) {
-			return fallback || (el && (el.id ? "#" + el.id : el.localName)) || "";
-		},
 		toQuery(params) {
 			const query = new URLSearchParams(params || {}).toString();
 			return query ? "?" + query : "";
@@ -97,7 +84,7 @@
 		else if (mode === "prepend") target.prepend(fragment);
 		else target.replaceChildren(fragment);
 		target.hidden = false;
-		if (target.hasAttribute("data-autoscroll")) AutoScroll.force(target);
+		if (target.matches('[data-scroll="follow"]')) AutoScroll.force(target);
 	}
 
 	async function getFragment(target, url, params) {

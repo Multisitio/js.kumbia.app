@@ -17,3 +17,6 @@
 - Use Pygments during the Python build, and data-token for colored code. Keep browser checks separate from the build and deploy no highlighting dependency.
 
 - Keep documentation demos under /demos: XAMPP reserves /examples for its Tomcat proxy. Do not change global Apache routing just to run these examples.
+
+- KumbiaJS 3 uses one attribute per family. The operation comes first; fields with commas use a quoted argument. Do not add a per-operation alias or interpret 2.x syntax in 3.x.
+- Keep the 2.x release separate. Verify links, native form semantics, stale searches, controls added by AJAX and a real editable password field through the local documentation before committing. Do not treat clipboard or share mocks as operating system verification.

@@ -26,7 +26,7 @@ def layout(title, slug, body):
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
 	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
-	<script src="/javascript/kumbia.js?v=2700" defer></script>
+	<script src="/javascript/kumbia.js?v=3000" defer></script>
 </head>
 <body>
 	<nav aria-label="Site">
@@ -44,7 +44,7 @@ def layout(title, slug, body):
 				{body}
 			</section>
 		</section>
-		<footer><p>KumbiaJS 2.7.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+		<footer><p>KumbiaJS 3.0.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
 	</main>
 </body>
 </html>

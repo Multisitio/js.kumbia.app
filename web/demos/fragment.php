@@ -58,7 +58,7 @@ switch ($kind) {
 		}
 		break;
 	case 'remove':
-		echo '<span data-remove_id="demo-row" hidden></span><span>Removal marker processed.</span>';
+		echo '<span data-dom="remove-id, demo-row" hidden></span><span>Removal marker processed.</span>';
 		break;
 	default:
 		http_response_code(404);

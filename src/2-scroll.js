@@ -29,8 +29,8 @@
 		}
 
 		function scan(root = document) {
-			if (root.matches && root.matches("[data-autoscroll]")) setup(root);
-			root.querySelectorAll("[data-autoscroll]").forEach(setup);
+			if (root.matches && root.matches("[data-scroll=\"follow\"]")) setup(root);
+			root.querySelectorAll("[data-scroll=\"follow\"]").forEach(setup);
 		}
 
 		function prune(all) {
@@ -42,17 +42,22 @@
 		return { setup, scan, force, disconnect, prune };
 	})();
 
+
 	const DeferredRemove = {
 		apply(root = document) {
-			const markers = Array.from(root.querySelectorAll("[data-remove_id]"));
-			if (root.matches && root.matches("[data-remove_id]")) markers.unshift(root);
+			const selector = '[data-dom^="remove-id,"]';
+			const markers = Array.from(root.querySelectorAll(selector));
+			if (root.matches && root.matches(selector)) markers.unshift(root);
 			for (const marker of markers) {
-				const id = marker.getAttribute("data-remove_id");
-				if (id) {
-					const target = document.querySelector('[data-id="' + CSS.escape(id) + '"]');
-					if (target) target.remove();
+				try {
+					const [, id, ...extra] = fields(marker.getAttribute("data-dom"));
+					if (!id || extra.length) throw new SyntaxError("remove-id needs an element ID");
+					const target = document.getElementById(id);
+					if (target && !target.contains(marker)) target.remove();
+					marker.remove();
+				} catch (error) {
+					reportError(marker, error);
 				}
-				marker.remove();
 			}
 		}
 	};

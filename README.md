@@ -12,6 +12,18 @@ php -S 127.0.0.1:8080 -t web
 
 Open http://127.0.0.1:8080/. Pygments highlights HTML and JavaScript when generating the static pages. The browser does not load a highlighter; PHP is only used for the stateless AJAX examples. No application database is involved.
 
+## KumbiaJS 3.0
+
+A declaration uses one family and a stable command shape: operation, target, arguments.
+
+    data-attr="toggle, #passphrase, type, password, text"
+    data-ajax="replace, #results"
+    data-action="copy"
+
+An argument with commas can use double quotes inside a single-quoted HTML attribute. A literal double quote inside that argument is doubled. URLs and form methods stay in native attributes when available. Loading trusted same-origin server fragments does not make the library an HTML sanitizer.
+
+Version 3 does not read 2.x declarations. Update the markup and bundle together; the Migration page gives the family mapping. Clipboard and share require a secure context; the automated checks double the browser APIs.
+
 ## Source and compatibility
 
 The portable surface comes from ROLEplus Componentes v2.5, with fetch cancellation/raw response support and native visibility from Fichas. The source is split by responsibility under `src/`: requests, effects, scrolling, actions and boot/API. MTGsearch's jQuery adapter and ROLEplus Editor's autosave are not included. See Migration in the docs for the explicit changes from the project forks.

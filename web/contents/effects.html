@@ -7,7 +7,7 @@
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
 	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
-	<script src="/javascript/kumbia.js?v=2700" defer></script>
+	<script src="/javascript/kumbia.js?v=3000" defer></script>
 </head>
 <body>
 	<nav aria-label="Site">
@@ -30,37 +30,30 @@
 			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
 			<section>
 				<h1>Effects</h1>
-				<p>Give the attribute a CSS selector to act on matching elements. An empty attribute targets the trigger itself, except where noted. Keep layout and styling in CSS; the library uses native hidden and Web Animations.</p>
-<hr><h2>data-show, data-hide, data-toggle</h2><p>All three act on the same paragraph. Use a button for actions that do not navigate.</p>
+				<p>Use a CSS selector to choose the target, or omit it to act on the trigger. Visibility uses hidden; animations do not write inline styles.</p>
+<hr><h2>Show, hide and toggle</h2><p>A button controls visibility through the same family.</p>
 <fieldset data-live-example><legend>Live example</legend>
-<p><button type="button" data-show="#effect-target">Show</button>
-<button type="button" data-hide="#effect-target">Hide</button>
-<button type="button" data-toggle="#effect-target">Toggle</button></p>
+<p><button type="button" data-effect="show, #effect-target">Show</button>
+<button type="button" data-effect="hide, #effect-target">Hide</button>
+<button type="button" data-effect="toggle, #effect-target">Toggle</button></p>
 <p id="effect-target">The same target for all three buttons.</p>
 </fieldset>
-<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-show</span><span data-token="punctuation">=</span><span data-token="string">"#effect-target"</span><span data-token="punctuation">&gt;</span>Show<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
-<span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-hide</span><span data-token="punctuation">=</span><span data-token="string">"#effect-target"</span><span data-token="punctuation">&gt;</span>Hide<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
-<span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-toggle</span><span data-token="punctuation">=</span><span data-token="string">"#effect-target"</span><span data-token="punctuation">&gt;</span>Toggle<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-effect</span><span data-token="punctuation">=</span><span data-token="string">"show, #effect-target"</span><span data-token="punctuation">&gt;</span>Show<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
+<span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-effect</span><span data-token="punctuation">=</span><span data-token="string">"hide, #effect-target"</span><span data-token="punctuation">&gt;</span>Hide<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
+<span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-effect</span><span data-token="punctuation">=</span><span data-token="string">"toggle, #effect-target"</span><span data-token="punctuation">&gt;</span>Toggle<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"effect-target"</span><span data-token="punctuation">&gt;</span>The same target for all three buttons.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></pre></details>
-<hr><h2>data-fadeOut and data-slideDown</h2><p>Fade hides the item after the transition. Slide reveals it. Both respect your reduced-motion setting.</p>
+<hr><h2>Fade out and slide down</h2><p>Fade hides the item after the transition. Slide reveals it. Both respect your reduced-motion setting.</p>
 <fieldset data-live-example><legend>Live example</legend>
-<p><button type="button" data-fadeOut="#animation-target">Fade out</button>
-<button type="button" data-slideDown="#animation-target">Slide down</button></p>
+<p><button type="button" data-effect="fade-out, #animation-target">Fade out</button>
+<button type="button" data-effect="slide-down, #animation-target">Slide down</button></p>
 <p id="animation-target">A short animation, on the same element.</p>
 </fieldset>
-<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-fadeOut</span><span data-token="punctuation">=</span><span data-token="string">"#animation-target"</span><span data-token="punctuation">&gt;</span>Fade out<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
-<span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-slideDown</span><span data-token="punctuation">=</span><span data-token="string">"#animation-target"</span><span data-token="punctuation">&gt;</span>Slide down<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-effect</span><span data-token="punctuation">=</span><span data-token="string">"fade-out, #animation-target"</span><span data-token="punctuation">&gt;</span>Fade out<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
+<span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-effect</span><span data-token="punctuation">=</span><span data-token="string">"slide-down, #animation-target"</span><span data-token="punctuation">&gt;</span>Slide down<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"animation-target"</span><span data-token="punctuation">&gt;</span>A short animation, on the same element.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></pre></details>
-<hr><h2>data-toggle_display</h2><p>Legacy shortcut for toggling a matching target. It requires a selector. New markup can just use data-toggle.</p>
-<fieldset data-live-example><legend>Live example</legend>
-<button type="button" data-toggle_display="#display-target">Toggle display</button>
-<p id="display-target">This paragraph can be hidden and brought back.</p>
-</fieldset>
-<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-toggle_display</span><span data-token="punctuation">=</span><span data-token="string">"#display-target"</span><span data-token="punctuation">&gt;</span>Toggle display<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
-<span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"display-target"</span><span data-token="punctuation">&gt;</span>This paragraph can be hidden and brought back.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></pre></details>
 			</section>
 		</section>
-		<footer><p>KumbiaJS 2.7.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+		<footer><p>KumbiaJS 3.0.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
 	</main>
 </body>
 </html>

@@ -7,7 +7,7 @@
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
 	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
-	<script src="/javascript/kumbia.js?v=2700" defer></script>
+	<script src="/javascript/kumbia.js?v=3000" defer></script>
 </head>
 <body>
 	<nav aria-label="Site">
@@ -34,17 +34,17 @@
 <p><a role="button" download href="/javascript/kumbia.js">Download KumbiaJS</a> <a href="/contents/ajax.html">Explore the reference</a></p>
 <hr><h2>Install</h2><p>Download the bundle and serve it from your own site. Load it once with defer. Use native HTML as the starting point; interactive examples on this site load the same bundle.</p>
 <details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">script</span> <span data-token="attribute">src</span><span data-token="punctuation">=</span><span data-token="string">"/javascript/kumbia.js"</span> <span data-token="attribute">defer</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">script</span><span data-token="punctuation">&gt;</span></code></pre></details>
-<hr><h2>Start with one attribute</h2><p>The button reveals or hides the paragraph without an inline event handler.</p>
+<hr><h2>One grammar, small families</h2><p>Put the operation first, then its arguments. The selector may be omitted where the action targets its own element. If an argument contains a comma, double-quote that field and use single quotes around the HTML attribute. Double a quote inside a quoted field.</p>
 <fieldset data-live-example><legend>Live example</legend>
-<button type="button" data-toggle="#hello">Toggle message</button>
+<button type="button" data-effect="toggle, #hello">Toggle message</button>
 <p id="hello" hidden>Hello, KumbiaJS!</p>
 </fieldset>
-<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-toggle</span><span data-token="punctuation">=</span><span data-token="string">"#hello"</span><span data-token="punctuation">&gt;</span>Toggle message<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-effect</span><span data-token="punctuation">=</span><span data-token="string">"toggle, #hello"</span><span data-token="punctuation">&gt;</span>Toggle message<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"hello"</span> <span data-token="attribute">hidden</span><span data-token="punctuation">&gt;</span>Hello, KumbiaJS!<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></pre></details>
 <hr><h2>Requirements</h2><p>Use a modern browser over HTTP or HTTPS. AJAX expects trusted, same-origin HTML fragments. For writes, handle authentication, authorization and CSRF on the server. KumbiaJS is not a sanitizer or a router.</p>
 			</section>
 		</section>
-		<footer><p>KumbiaJS 2.7.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+		<footer><p>KumbiaJS 3.0.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
 	</main>
 </body>
 </html>

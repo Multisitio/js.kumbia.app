@@ -34,19 +34,18 @@
 	}
 
 	const Handlers = {
-		ajaxLink(ev) {
+		ajaxLink(ev, selector) {
 			if (ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || this.hasAttribute("download")
 				|| (this.target && this.target !== "_self")) return;
-			const target = targetFor(Utils.getData(this, "ajax"));
+			const target = targetFor(selector);
 			if (!target || !this.hasAttribute("href")) return;
+			const url = new URL(this.href);
+			if (url.origin !== global.location.origin || !/^https?:$/.test(url.protocol)) return;
 			ev.preventDefault();
-			return getFragment(target, this.href);
+			return getFragment(target, url.href);
 		},
-		async ajaxForm(ev) {
-			const append = this.hasAttribute("data-ajax_append");
-			const prepend = this.hasAttribute("data-ajax_prepend");
-			const mode = append ? "append" : prepend ? "prepend" : "replace";
-			const target = targetFor(this.getAttribute("data-ajax_append") || this.getAttribute("data-ajax_prepend") || this.getAttribute("data-ajax"));
+		async ajaxForm(ev, selector, mode) {
+			const target = targetFor(selector);
 			if (!target || ev.defaultPrevented) return;
 			const submitter = ev.submitter;
 			const setting = (attribute, property) => submitter && submitter.hasAttribute(attribute)
@@ -59,7 +58,7 @@
 			ev.preventDefault();
 			if (submissions.has(this)) return;
 			const scoped = Array.from(this.elements).filter(el => !el.disabled && el.matches("input:not([type=hidden]), textarea, select")
-				&& !el.hasAttribute("data-keep") && el.closest("[hidden], .hide"));
+				&& !el.matches('[data-field="keep"]') && el.closest("[hidden], .hide"));
 			let data;
 			try {
 				scoped.forEach(el => { el.disabled = true; });
@@ -82,26 +81,23 @@
 				target.removeAttribute("aria-busy");
 			}
 		},
-		liveSearch() {
-			const url = Utils.getData(this, "href");
-			const target = targetFor(Utils.getData(this, "live"));
+		liveSearch(ev, selector, url) {
+			const target = targetFor(selector);
 			if (url && target) return getFragment(target, url, { keywords: this.value });
 		},
-		selectAjax() {
-			const base = Utils.getData(this, "href");
-			const target = targetFor(Utils.getData(this, "ajax"));
+		selectAjax(ev, selector, base) {
+			const target = targetFor(selector);
 			const url = base && Utils.buildUrlWithSegment(base, this.value);
 			if (url && target) return getFragment(target, url);
 		},
-		selectRedirect() {
-			const base = Utils.getData(this, "redirect");
+		selectRedirect(ev, base) {
 			const url = base && Utils.buildUrlWithSegment(base, this.value);
 			if (url && new URL(url).origin === global.location.origin) global.location.assign(url);
 		},
 		effect(name) {
-			return function (ev) {
+			return function (ev, selector) {
 				if (name === "click" && clicks.has(this)) return;
-				const targets = targetsFor(Utils.getData(this, name), this);
+				const targets = targetsFor(selector, this);
 				if (name !== "click") {
 					for (const el of targets) FX[name](el);
 					return;
@@ -115,11 +111,11 @@
 				}
 			};
 		},
-		async copy(ev) {
+		async copy(ev, value) {
 			if (ev.defaultPrevented) return;
 			ev.preventDefault();
 			try {
-				const text = this.getAttribute("data-copy") || this.href;
+				const text = value || this.href;
 				if (!text) throw new TypeError("Copy requires text or a link");
 				if (!global.navigator.clipboard) throw new Error("Clipboard unavailable");
 				await global.navigator.clipboard.writeText(text);
@@ -128,11 +124,10 @@
 				reportError(this, error);
 			}
 		},
-		async share(ev) {
+		async share(ev, value = this.href) {
 			if (ev.defaultPrevented) return;
 			ev.preventDefault();
 			try {
-				const value = this.getAttribute("data-share") || this.href;
 				if (!value) throw new TypeError("Share requires a link");
 				const url = new URL(value, global.location.href);
 				if (!/^https?:$/.test(url.protocol)) throw new TypeError("HTTP link required");
@@ -143,8 +138,7 @@
 				if (error.name !== "AbortError") reportError(this, error);
 			}
 		},
-		active() {
-			const selector = Utils.getData(this, "active");
+		active(ev, selector) {
 			const group = this.closest("nav, ul, ol, section");
 			const nodes = selector ? document.querySelectorAll(selector) : group ? group.querySelectorAll("a, button") : [];
 			for (const node of nodes) {
@@ -154,49 +148,33 @@
 			this.setAttribute("aria-current", "true");
 			this.classList.add("active");
 		},
-		alert() {
-			global.alert(Utils.getData(this, "alert") || "");
+		alert(ev, message) {
+			global.alert(message);
 		},
-		confirm(ev) {
+		confirm(ev, message) {
 			if (ev.defaultPrevented) return;
-			if (!global.confirm(Utils.getData(this, "confirm") || "")) {
+			if (!global.confirm(message)) {
 				ev.preventDefault();
 				ev.stopImmediatePropagation();
 			}
 		},
-		remove() {
-			const raw = Utils.getData(this, "remove");
+
+		remove(ev, selector) {
 			const relative = { parent: this.parentElement, "parent parent": this.parentElement && this.parentElement.parentElement };
-			const parts = raw ? raw.split(/,(?![^()]*\))/).map(value => value.trim()).filter(Boolean) : [];
-			if (!parts.length) this.remove();
-			for (const part of parts) {
-				if (Object.hasOwn(relative, part)) {
-					if (relative[part]) relative[part].remove();
-				} else {
-					document.querySelectorAll(part).forEach(el => el.remove());
-				}
-			}
+			const targets = Object.hasOwn(relative, selector) ? [relative[selector]] : targetsFor(selector, this);
+			for (const el of targets) if (el) el.remove();
 		},
-		toggleClass() {
-			const value = Utils.getData(this, "toggleClass") || "";
-			const split = value.indexOf(",");
-			const name = (split < 0 ? value : value.slice(0, split)).trim();
-			const selector = split < 0 ? "" : value.slice(split + 1).trim();
+		toggleClass(ev, selector, name) {
 			if (name) for (const el of targetsFor(selector, this)) el.classList.toggle(name);
 		},
-		cloneAppend() {
-			const raw = Utils.getData(this, "cloneAppend") || "";
-			const split = raw.indexOf(",");
-			if (split < 0) return;
-			const from = targetFor(raw.slice(0, split).trim());
-			const to = targetFor(raw.slice(split + 1).trim());
+		cloneAppend(ev, source, selector) {
+			const from = targetFor(source);
+			const to = targetFor(selector);
 			if (from && to && !from.contains(to)) to.append(from.cloneNode(true));
 		},
-		selectToggle() {
-			const scope = Utils.getData(this, "changeToggle");
-			if (!scope) return;
+		selectToggle(ev, scope) {
 			const groups = Array.from(document.querySelectorAll(scope));
-			const target = groups.find(group => group.getAttribute("data-grp") === this.value);
+			const target = groups.find(group => group.getAttribute("data-group") === this.value);
 			if (!target) return;
 			for (const group of groups) FX[group === target ? "show" : "hide"](group);
 		}

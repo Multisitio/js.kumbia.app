@@ -7,7 +7,7 @@
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
 	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
-	<script src="/javascript/kumbia.js?v=2700" defer></script>
+	<script src="/javascript/kumbia.js?v=3000" defer></script>
 </head>
 <body>
 	<nav aria-label="Site">
@@ -30,36 +30,36 @@
 			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
 			<section>
 				<h1>Auto-scroll</h1>
-				<p>Put data-autoscroll on the element that scrolls, not its parent. Newly added content takes it to the end. Use it where following the latest item is the expected behavior.</p>
+				<p>Attach data-scroll=&quot;follow&quot; to the element that scrolls, not its parent. When entries arrive, the element scrolls to the end.</p>
 <hr><h2>data-autoscroll</h2><p>Watch the log position when messages are added. This demo uses the same cloning action as the Actions page.</p>
 <fieldset data-live-example><legend>Live example</legend>
-<button type="button" data-clone_append="#log-source li, #example-log">Add a log entry</button>
+<button type="button" data-dom="clone-append, #log-source li, #example-log">Add a log entry</button>
 <ul id="log-source" hidden><li>A new message arrived.</li></ul>
-<ol id="example-log" data-demo-scroll data-autoscroll tabindex="0" aria-label="Example log">
+<ol id="example-log" data-demo-scroll data-scroll="follow" tabindex="0" aria-label="Example log">
 	<li>First entry</li>
 	<li>Another entry</li>
 	<li>Latest entry</li>
 </ol>
 </fieldset>
-<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-clone_append</span><span data-token="punctuation">=</span><span data-token="string">"#log-source li, #example-log"</span><span data-token="punctuation">&gt;</span>Add a log entry<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-dom</span><span data-token="punctuation">=</span><span data-token="string">"clone-append, #log-source li, #example-log"</span><span data-token="punctuation">&gt;</span>Add a log entry<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="tag">ul</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"log-source"</span> <span data-token="attribute">hidden</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span>A new message arrived.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">ul</span><span data-token="punctuation">&gt;</span>
-<span data-token="punctuation">&lt;</span><span data-token="tag">ol</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"example-log"</span> <span data-token="attribute">data-demo-scroll</span> <span data-token="attribute">data-autoscroll</span> <span data-token="attribute">tabindex</span><span data-token="punctuation">=</span><span data-token="string">"0"</span> <span data-token="attribute">aria-label</span><span data-token="punctuation">=</span><span data-token="string">"Example log"</span><span data-token="punctuation">&gt;</span>
+<span data-token="punctuation">&lt;</span><span data-token="tag">ol</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"example-log"</span> <span data-token="attribute">data-demo-scroll</span> <span data-token="attribute">data-scroll</span><span data-token="punctuation">=</span><span data-token="string">"follow"</span> <span data-token="attribute">tabindex</span><span data-token="punctuation">=</span><span data-token="string">"0"</span> <span data-token="attribute">aria-label</span><span data-token="punctuation">=</span><span data-token="string">"Example log"</span><span data-token="punctuation">&gt;</span>
 	<span data-token="punctuation">&lt;</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span>First entry<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span>
 	<span data-token="punctuation">&lt;</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span>Another entry<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span>
 	<span data-token="punctuation">&lt;</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span>Latest entry<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">ol</span><span data-token="punctuation">&gt;</span></code></pre></details>
-<hr><h2>data-remove_id and data-id</h2><p>A dynamically inserted marker removes the first matching data-id and then removes itself. The demo inserts its marker through AJAX.</p>
+<hr><h2>Remove an element by ID</h2><p>Trusted server HTML can include a removal marker. It removes the target by its native id, then removes itself.</p>
 <fieldset data-live-example><legend>Live example</legend>
-<a href="/demos/fragment.php?kind=remove" data-ajax="#remove-mount">Load a removal marker</a>
-<p data-id="demo-row">This row will be removed.</p>
+<a href="/demos/fragment.php?kind=remove" data-ajax="replace, #remove-mount">Load a removal marker</a>
+<p id="demo-row">This row will be removed.</p>
 <p id="remove-mount" aria-live="polite">Waiting for the fragment.</p>
 </fieldset>
-<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">a</span> <span data-token="attribute">href</span><span data-token="punctuation">=</span><span data-token="string">"/demos/fragment.php?kind=remove"</span> <span data-token="attribute">data-ajax</span><span data-token="punctuation">=</span><span data-token="string">"#remove-mount"</span><span data-token="punctuation">&gt;</span>Load a removal marker<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">a</span><span data-token="punctuation">&gt;</span>
-<span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">data-id</span><span data-token="punctuation">=</span><span data-token="string">"demo-row"</span><span data-token="punctuation">&gt;</span>This row will be removed.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">a</span> <span data-token="attribute">href</span><span data-token="punctuation">=</span><span data-token="string">"/demos/fragment.php?kind=remove"</span> <span data-token="attribute">data-ajax</span><span data-token="punctuation">=</span><span data-token="string">"replace, #remove-mount"</span><span data-token="punctuation">&gt;</span>Load a removal marker<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">a</span><span data-token="punctuation">&gt;</span>
+<span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"demo-row"</span><span data-token="punctuation">&gt;</span>This row will be removed.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"remove-mount"</span> <span data-token="attribute">aria-live</span><span data-token="punctuation">=</span><span data-token="string">"polite"</span><span data-token="punctuation">&gt;</span>Waiting for the fragment.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></pre></details>
 			</section>
 		</section>
-		<footer><p>KumbiaJS 2.7.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+		<footer><p>KumbiaJS 3.0.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
 	</main>
 </body>
 </html>

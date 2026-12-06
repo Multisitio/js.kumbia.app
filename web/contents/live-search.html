@@ -7,7 +7,7 @@
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120605">
 	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
-	<script src="/javascript/kumbia.js?v=2700" defer></script>
+	<script src="/javascript/kumbia.js?v=3000" defer></script>
 </head>
 <body>
 	<nav aria-label="Site">
@@ -31,20 +31,20 @@
 			<section>
 				<h1>Live search</h1>
 				<p>Send input changes to a local endpoint. The current value arrives as keywords, and only the latest request for the result target can update it.</p>
-<hr><h2>data-live and data-href</h2><p>Try dragon, goblin, or wolf. A paste or mobile input change works as well as a keystroke.</p>
+<hr><h2>Search with AJAX</h2><p>Try dragon, goblin, or wolf. Paste and mobile input also work. The endpoint receives keywords; a late response cannot overwrite the newest query.</p>
 <fieldset data-live-example><legend>Live example</legend>
 <label>Search creatures
-	<input type="search" data-live="#live-result" data-href="/demos/fragment.php?kind=search" autocomplete="off">
+	<input type="search" data-ajax="search, #live-result, /demos/fragment.php?kind=search" autocomplete="off">
 </label>
 <ul id="live-result" aria-live="polite"><li>Enter a creature name.</li></ul>
 </fieldset>
 <details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>Search creatures
-	<span data-token="punctuation">&lt;</span><span data-token="tag">input</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"search"</span> <span data-token="attribute">data-live</span><span data-token="punctuation">=</span><span data-token="string">"#live-result"</span> <span data-token="attribute">data-href</span><span data-token="punctuation">=</span><span data-token="string">"/demos/fragment.php?kind=search"</span> <span data-token="attribute">autocomplete</span><span data-token="punctuation">=</span><span data-token="string">"off"</span><span data-token="punctuation">&gt;</span>
+	<span data-token="punctuation">&lt;</span><span data-token="tag">input</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"search"</span> <span data-token="attribute">data-ajax</span><span data-token="punctuation">=</span><span data-token="string">"search, #live-result, /demos/fragment.php?kind=search"</span> <span data-token="attribute">autocomplete</span><span data-token="punctuation">=</span><span data-token="string">"off"</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="tag">ul</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"live-result"</span> <span data-token="attribute">aria-live</span><span data-token="punctuation">=</span><span data-token="string">"polite"</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span>Enter a creature name.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">ul</span><span data-token="punctuation">&gt;</span></code></pre></details>
 			</section>
 		</section>
-		<footer><p>KumbiaJS 2.7.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+		<footer><p>KumbiaJS 3.0.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
 	</main>
 </body>
 </html>
