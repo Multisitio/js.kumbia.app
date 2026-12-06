@@ -219,9 +219,9 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 			const eye = label.nextElementSibling;
 			const a = field.getBoundingClientRect();
 			const b = eye.getBoundingClientRect();
-			const image = eye.querySelector('img');
+			const icon = getComputedStyle(eye, '::before');
 			return caption.matches('span') && caption.textContent === 'Passphrase' && label.contains(field)
-				&& eye.matches('button[data-attr]') && field.labels.length === 1 && image.complete && image.naturalWidth > 0
+				&& eye.matches('button[data-attr]') && field.labels.length === 1 && icon.maskImage.includes('/img/icons/md/eye.svg')
 				&& Math.abs(a.right - b.left) < 1 && Math.abs(a.top + a.bottom - b.top - b.bottom) < 2
 				&& b.right <= document.documentElement.clientWidth
 				&& getComputedStyle(field).borderTopRightRadius === '0px'
@@ -232,6 +232,17 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 			waitFor(f"eye sits flush with its field at {width}px", joined)
 		viewport(390, 844, True)
 
+
+		eye_color = """(() => {
+			const eye = document.querySelector('button[aria-controls=passphrase]');
+			const field = document.querySelector('#passphrase');
+			const icon = getComputedStyle(eye, '::before');
+			return icon.backgroundColor === getComputedStyle(field).color;
+		})()"""
+		waitFor("eye matches the text color in dark mode", eye_color)
+		run("window.eyeDark = getComputedStyle(document.querySelector('button[aria-controls=passphrase]'), '::before').backgroundColor; document.documentElement.dataset.theme = 'light'")
+		waitFor("eye follows the text color in light mode", eye_color + """ && getComputedStyle(document.querySelector('button[aria-controls=passphrase]'), '::before').backgroundColor !== eyeDark""")
+		run("document.documentElement.dataset.theme = 'dark'")
 
 		cdp("Page.bringToFront")
 		cdp("Emulation.setFocusEmulationEnabled", enabled=True)

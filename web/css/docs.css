@@ -50,6 +50,15 @@
 	margin-inline-start: 0;
 }
 
+[data-live-example] button[aria-controls="passphrase"]::before {
+	content: "";
+	display: block;
+	inline-size: 24px;
+	block-size: 24px;
+	background-color: var(--on-surface);
+	mask: url("/img/icons/md/eye.svg") center / contain no-repeat;
+}
+
 [data-live-example] > legend {
 	margin: 0;
 }
