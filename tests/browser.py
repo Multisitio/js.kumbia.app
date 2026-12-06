@@ -214,11 +214,14 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		nav("/contents/actions.html")
 		joined = """(() => {
 			const field = document.querySelector('#passphrase');
-			const eye = field.nextElementSibling;
+			const label = field.labels[0];
+			const caption = label.firstElementChild;
+			const eye = label.nextElementSibling;
 			const a = field.getBoundingClientRect();
 			const b = eye.getBoundingClientRect();
 			const image = eye.querySelector('img');
-			return eye.matches('button[data-attr]') && field.labels.length === 1 && image.complete && image.naturalWidth > 0
+			return caption.matches('span') && caption.textContent === 'Passphrase' && label.contains(field)
+				&& eye.matches('button[data-attr]') && field.labels.length === 1 && image.complete && image.naturalWidth > 0
 				&& Math.abs(a.right - b.left) < 1 && Math.abs(a.top + a.bottom - b.top - b.bottom) < 2
 				&& b.right <= document.documentElement.clientWidth
 				&& getComputedStyle(field).borderTopRightRadius === '0px'
@@ -230,12 +233,17 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		viewport(390, 844, True)
 
 
+		cdp("Emulation.setFocusEmulationEnabled", enabled=True)
+		run("window.caption = document.querySelector('label[for=passphrase] span'); document.querySelector('#passphrase').focus({preventScroll:true})")
+		waitFor("KumbiaCSS floats the label on focus", "parseFloat(getComputedStyle(window.caption).top) < 0 && document.activeElement.id === 'passphrase'")
+		run("document.querySelector('#passphrase').blur()")
 		run("""(() => {
 			const field = document.querySelector('#passphrase');
 			field.value = 'a real editable field';
 			field.setSelectionRange(2, 8);
 			window.originalField = field;
 		})()""")
+		waitFor("KumbiaCSS keeps a filled field label above the value", "parseFloat(getComputedStyle(window.caption).top) < 0")
 		run("document.querySelector('[data-attr^=toggle]').focus()")
 		cdp('Input.dispatchKeyEvent', type='rawKeyDown', key=' ', code='Space', windowsVirtualKeyCode=32)
 		cdp('Input.dispatchKeyEvent', type='keyUp', key=' ', code='Space', windowsVirtualKeyCode=32)

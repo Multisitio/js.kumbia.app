@@ -24,3 +24,5 @@
 - Publish the versioned download before matching docs; the unversioned public script and old demo URLs still belong to 2.6.0. Do not overwrite them when publishing a major version.
 
 - For a field with a trailing icon, use adjacent controls in KumbiaCSS data-field-group and check the seam at phone and desktop sizes. Do not isolate the button in another row or restyle either control.
+
+- Use the KumbiaCSS floating label pattern for text fields: span first, editable input with a placeholder in the label, and any separate button outside the label. Verify empty, focused and populated states.

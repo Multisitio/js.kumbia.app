@@ -33,6 +33,23 @@
 	display: flex;
 }
 
+[data-live-example] > p[data-field-group] > label {
+	margin: 0;
+	min-inline-size: 0;
+}
+
+[data-live-example] > p[data-field-group] > label > input {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+
+[data-live-example] > p[data-field-group] > label + button {
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+	flex: none;
+	margin-inline-start: 0;
+}
+
 [data-live-example] > legend {
 	margin: 0;
 }
