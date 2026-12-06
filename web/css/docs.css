@@ -13,10 +13,6 @@
 	background: var(--background);
 }
 
-[data-doc-brand] img {
-	width: clamp(146px, 52vw, 300px);
-	height: auto;
-}
 [data-doc-brand] i {
 	font-size: .9rem;
 }
@@ -63,7 +59,7 @@
 }
 
 @media (max-width: 575.98px) {
-	[data-doc-brand], [data-doc-menu] {
+	[data-doc-menu] {
 		padding-inline: 12px;
 	}
 }
