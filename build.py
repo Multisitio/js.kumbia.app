@@ -26,14 +26,14 @@ def layout(title, slug, body):
 		f'<li><a href="/contents/{key}.html"' + (' aria-current="page"' if key == slug else '') + f'>{escape(label)}</a></li>'
 		for label, key, *_ in sections
 	)
-	style_version = "2600-pygments-headings"
+	style_version = "26120708-wrap"
 	return f'''<!doctype html>
 <html lang="en" data-color="yellow" data-theme="dark">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{escape(title)} | KumbiaJS</title>
-	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120702">
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120708">
 	<link rel="stylesheet" href="/css/docs.css?v={style_version}">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/{filename}" defer></script>

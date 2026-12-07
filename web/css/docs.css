@@ -79,20 +79,6 @@
 	color: #b7c1ce;
 }
 
-[data-doc-layout] :is(pre, code) {
-	overflow-wrap: anywhere;
-}
-
-[data-doc-layout] pre {
-	max-inline-size: 100%;
-	overflow: auto;
-}
-
-[data-doc-layout] pre code {
-	white-space: pre;
-	overflow-wrap: normal;
-}
-
 [data-doc-layout] hr {
 	margin-block: 10px;
 }

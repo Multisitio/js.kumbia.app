@@ -41,3 +41,5 @@
 - The downloadable channel demo and its displayed PHP come from the same source. Publish the ZIP as a static download, never the PHP demo as a public write endpoint.
 
 - Generate the sitemap and Markdown reference from the same public documentation records and published version. A guide-only update must not change any runtime download.
+
+- Display example source as pre > code, including in accordions. Rely on KumbiaCSS for wrapping; no local white-space or overflow override.
