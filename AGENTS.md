@@ -29,4 +29,5 @@
 
 - Monochrome decorative icons match the field's theme text token. Check both light and dark themes; do not hardcode gray in visible icon paint.
 
-- For the joined Passphrase demo, use the existing border for input focus, not a second outline over its shadow. Keep keyboard focus on the eye visible. Verify both controls in the rendered page.
+
+- Put shared control styling in KumbiaCSS first. Do not copy its focus rule into documentation or projects.
