@@ -112,6 +112,9 @@
 }
 
 @media (max-width: 575.98px) {
+	[data-doc-layout] h1 { font-size: clamp(24px, 8vw, 32px); }
+	[data-doc-layout] h2 { font-size: clamp(20px, 6.5vw, 28px); }
+
 	[data-doc-menu] {
 		padding-inline: 12px;
 	}

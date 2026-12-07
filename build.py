@@ -20,7 +20,7 @@ def layout(title, slug, body):
 		f'<li><a href="/contents/{key}.html"' + (' aria-current="page"' if key == slug else '') + f'>{escape(label)}</a></li>'
 		for label, key, *_ in sections
 	)
-	style_version = "2600-pygments-eye-shared" if slug == "actions" else "2600-pygments"
+	style_version = "2600-pygments-headings"
 	return f'''<!doctype html>
 <html lang="en" data-color="yellow" data-theme="dark">
 <head>
@@ -44,7 +44,7 @@ def layout(title, slug, body):
 			</aside>
 			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
 			<section>
-				<h1>{escape(title)}</h1>
+				<h1><span aria-hidden="true">👉</span> {escape(title)}</h1>
 				{body}
 			</section>
 		</section>
@@ -61,7 +61,10 @@ for title, slug, intro, examples in sections:
 		body.append('<p>Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>')
 	for heading, description, code, *flags in examples:
 		demo = not flags or flags[0]
-		body.append(f'<hr><h2>{escape(heading)}</h2><p>{escape(description)}</p>')
+		label = escape(heading)
+		if slug == 'introduction' and heading == 'Install':
+			label += ' <span aria-hidden="true">👇</span>'
+		body.append(f'<hr><h2>{label}</h2><p>{escape(description)}</p>')
 		if not code:
 			continue
 		if demo:

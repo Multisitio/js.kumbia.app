@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Live search | KumbiaJS</title>
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120702">
-	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments">
+	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments-headings">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/kumbia-3.0.0.js" defer></script>
 </head>
@@ -29,7 +29,7 @@
 			</aside>
 			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
 			<section>
-				<h1>Live search</h1>
+				<h1><span aria-hidden="true">👉</span> Live search</h1>
 				<p>Send input changes to a local endpoint. The current value arrives as keywords, and only the latest request for the result target can update it.</p>
 <hr><h2>Search with AJAX</h2><p>Try dragon, goblin, or wolf. Paste and mobile input also work. The endpoint receives keywords; a late response cannot overwrite the newest query.</p>
 <fieldset data-live-example><legend>Live example</legend>
