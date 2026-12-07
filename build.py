@@ -22,7 +22,7 @@ def layout(title, slug, body):
 	)
 	style_version = "2600-pygments-eye-shared" if slug == "actions" else "2600-pygments"
 	return f'''<!doctype html>
-<html lang="en" data-color="green" data-theme="dark">
+<html lang="en" data-color="yellow" data-theme="dark">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">

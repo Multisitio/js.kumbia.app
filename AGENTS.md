@@ -31,3 +31,5 @@
 
 
 - Put shared control styling in KumbiaCSS first. Do not copy its focus rule into documentation or projects.
+
+- Default the documentation to yellow on the root HTML element. Use the existing KumbiaCSS palette; do not set a color in the library or in consuming projects.
