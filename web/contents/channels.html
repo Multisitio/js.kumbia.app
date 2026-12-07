@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-color="yellow" data-theme="dark">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Channels | KumbiaJS</title>
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120702">
+	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments-headings">
+	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
+	<script src="/javascript/kumbia-3.1.0.js" defer></script>
+</head>
+<body>
+	<nav aria-label="Site">
+		<a href="#aside-reference" data-doc-menu><img alt="" src="/img/icons/md/menu.svg" width="24" height="24">Menu</a>
+		<a href="/" data-doc-brand><img src="/img/kumbiajs.svg?v=261206-family" alt="KumbiaJS"><i>Declarative JavaScript framework</i></a>
+	</nav>
+	<main>
+		<section data-doc-layout aria-label="Documentation">
+			<aside id="aside-reference" aria-label="Reference">
+				<ul><li><a href="/contents/introduction.html">Introduction</a></li>
+<li><a href="/contents/ajax.html">AJAX</a></li>
+<li><a href="/contents/live-search.html">Live search</a></li>
+<li><a href="/contents/select.html">Select</a></li>
+<li><a href="/contents/effects.html">Effects</a></li>
+<li><a href="/contents/actions.html">Actions</a></li>
+<li><a href="/contents/channels.html" aria-current="page">Channels</a></li>
+<li><a href="/contents/scroll.html">Auto-scroll</a></li>
+<li><a href="/contents/api.html">JavaScript API</a></li>
+<li><a href="/contents/migration.html">Migration</a></li></ul>
+			</aside>
+			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
+			<section>
+				<h1><span aria-hidden="true">👉</span> Channels</h1>
+				<p>Receive updates instantly with one connection per stream URL. A message signals that the server fragment changed; the HTML comes from a same-origin GET chosen by the page.</p>
+<hr><h2>Replace a fragment</h2><p>SSE is the default. The fragment is read on connection and reconnection as well as on messages. Choose a read-only container; replace skips editors and emits kumbia:channel-stale. The cancelable kumbia:channel-before-update event lets the app protect other drafts.</p>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">section</span> <span data-token="attribute">data-ch</span><span data-token="punctuation">=</span><span data-token="string">"replace, /chat/sse?ch=sheet_42, /sheets/summary/42"</span><span data-token="punctuation">&gt;</span>Sheet summary<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">section</span><span data-token="punctuation">&gt;</span></code></pre></details>
+<hr><h2>Use WebSocket</h2><p>Pass ws as the last argument. A relative URL uses WebSocket on this host. Both transports reconnect with bounded backoff. If the server publishes heartbeats, set channelIdleMs through Kumbia.config to a timeout longer than the heartbeat interval: SSE uses a named heartbeat event, WebSocket uses a JSON object with type heartbeat. There is no polling.</p>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">section</span> <span data-token="attribute">data-ch</span><span data-token="punctuation">=</span><span data-token="string">"replace, /chat/ws?ch=sheet_42, /sheets/summary/42, ws"</span><span data-token="punctuation">&gt;</span>Sheet summary<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">section</span><span data-token="punctuation">&gt;</span></code></pre></details>
+<hr><h2>Append items</h2><p>Incoming JSON must contain a same-origin url matching the declared path. End the declared path with a slash to allow its descendants. No automatic replay: For a chat log, keep the cursor in the app and recover missed items on kumbia:channel-open (detail.reconnected). The event stream carries change notices, not private records. For private data authorize stream subscriptions as well as requests for the fragment. Keep access checks on the server for both the channel and fragments.</p>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">section</span> <span data-token="attribute">data-ch</span><span data-token="punctuation">=</span><span data-token="string">"append, /chat/sse?ch=room_42, /messages/42/"</span><span data-token="punctuation">&gt;</span>Messages<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">section</span><span data-token="punctuation">&gt;</span></code></pre></details>
+			</section>
+		</section>
+		<footer><p>KumbiaJS 3.1.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+	</main>
+</body>
+</html>

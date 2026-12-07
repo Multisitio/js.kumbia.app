@@ -89,22 +89,26 @@
 	function observeAdded() {
 		AutoScroll.scan();
 		DeferredRemove.apply();
+		Realtime.scan(document);
 		if (observer) return;
 		observer = new MutationObserver(records => {
 			for (const record of records) {
+				if (record.type === "attributes") Realtime.bind(record.target);
 				for (const node of record.addedNodes) {
 					if (!(node instanceof Element) || !node.isConnected) continue;
+					Realtime.scan(node);
 					AutoScroll.scan(node);
 					DeferredRemove.apply(node);
 				}
 			}
 			AutoScroll.prune(false);
+			Realtime.prune();
 		});
-		observer.observe(document.documentElement, { childList: true, subtree: true });
+		observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-ch"] });
 	}
 
 	const Kumbia = {
-		version: "3.0.0",
+		version: "3.1.0",
 		config(opts) {
 			Object.assign(CONFIG, opts || {});
 			return Kumbia;
@@ -116,6 +120,11 @@
 		rescan() {
 			if (!events) {
 				events = new AbortController();
+				const options = { signal: events.signal };
+				global.addEventListener("online", Realtime.resume, options);
+				global.addEventListener("offline", Realtime.offline, options);
+				global.addEventListener("pagehide", Realtime.stop, options);
+				global.addEventListener("pageshow", ev => { if (ev.persisted) Realtime.scan(document); }, options);
 				for (const [type, rules] of Object.entries(bindings)) {
 					const routes = Object.entries(rules).map(([pattern, verbs]) => {
 						const name = pattern.match(/data-[a-z]+/)[0];
@@ -164,6 +173,7 @@
 			if (observer) observer.disconnect();
 			events = observer = null;
 			AutoScroll.prune(true);
+			Realtime.stop();
 		},
 		attr,
 		utils: Utils,

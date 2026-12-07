@@ -1,9 +1,10 @@
-/* KumbiaJS 3.0.0 | Derived from ROLEplus Componentes and Fichas */
+/* KumbiaJS 3.1.0 | Derived from ROLEplus Componentes and Fichas */
 ((global) => {
 	"use strict";
 
 	const CONFIG = {
 		debug: false,
+		channelIdleMs: 0,
 		headers: { "X-Requested-With": "XMLHttpRequest" },
 		credentials: "same-origin",
 		cache: "no-store"

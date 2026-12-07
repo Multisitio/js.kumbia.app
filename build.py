@@ -58,7 +58,7 @@ for title, slug, intro, examples in sections:
 	body = [f'<p>{escape(intro)}</p>']
 	if slug == 'introduction':
 		body.append(f'<p><a role="button" download href="/javascript/{filename}">Download KumbiaJS {version}</a> <a href="/contents/ajax.html">Explore the reference</a></p>')
-		body.append('<p>Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>')
+		body.append('<p>Previous 3.x: <a download href="/javascript/kumbia-3.0.0.js">KumbiaJS 3.0.0</a>. Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>')
 	for heading, description, code, *flags in examples:
 		demo = not flags or flags[0]
 		label = escape(heading)

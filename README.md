@@ -12,7 +12,7 @@ php -S 127.0.0.1:8080 -t web
 
 Open http://127.0.0.1:8080/. Pygments highlights HTML and JavaScript when generating the static pages. The browser does not load a highlighter; PHP is only used for the stateless AJAX examples. No application database is involved.
 
-## KumbiaJS 3.0
+## KumbiaJS 3
 
 A declaration uses one family and a stable command shape: operation, target, arguments.
 
@@ -22,7 +22,13 @@ A declaration uses one family and a stable command shape: operation, target, arg
 
 An argument with commas can use double quotes inside a single-quoted HTML attribute. A literal double quote inside that argument is doubled. URLs and form methods stay in native attributes when available. Loading trusted same-origin server fragments does not make the library an HTML sanitizer.
 
-The 3.0 download is /javascript/kumbia-3.0.0.js. The unversioned /javascript/kumbia.js stays on 2.6.0 for existing consumers. Version 3 does not read 2.x declarations. Update the markup and bundle together; the Migration page gives the family mapping. Clipboard and share require a secure context; the automated checks double the browser APIs.
+The 3.1 download is /javascript/kumbia-3.1.0.js. The 3.0 download remains unchanged. The unversioned /javascript/kumbia.js stays on 2.6.0 for existing consumers. Version 3 does not read 2.x declarations. Update the markup and bundle together; the Migration page gives the family mapping. Clipboard and share require a secure context; the automated checks double the browser APIs.
+
+## Live channels
+    data-ch="replace, /chat/sse?ch=sheet_42, /sheets/summary/42"
+    data-ch="replace, /chat/ws?ch=sheet_42, /sheets/summary/42, ws"
+
+See Channels in the reference for append, reconnect, heartbeats and server authorization.
 
 ## Source and compatibility
 

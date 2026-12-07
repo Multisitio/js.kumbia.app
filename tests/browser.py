@@ -6,6 +6,7 @@ import sys
 import tempfile
 import time
 from websocket import create_connection
+from channel_fixture import ChannelFixture
 
 origin = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8080'
 chrome = sys.argv[2] if len(sys.argv) > 2 else 'chromium'
@@ -61,7 +62,7 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 
 		def nav(path):
 			cdp('Page.navigate', url=origin + path)
-			waitFor(path, f"location.pathname==={json.dumps(path)} && document.readyState==='complete' && window.Kumbia && Kumbia.version==='3.0.0'")
+			waitFor(path, f"location.pathname==={json.dumps(path)} && document.readyState==='complete' && window.Kumbia && Kumbia.version==='3.1.0'")
 
 		def viewport(width, height, mobile):
 			cdp('Emulation.setDeviceMetricsOverride', width=width, height=height, deviceScaleFactor=1, mobile=mobile)
@@ -79,10 +80,10 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		nav("/")
 		waitFor("versioned download and legacy download are separate", """(() => {
 			const downloads = Array.from(document.querySelectorAll('a[download]'), a => a.getAttribute('href'));
-			return downloads.includes('/javascript/kumbia-3.0.0.js') && downloads.includes('/javascript/kumbia.js')
-				&& !!document.querySelector('script[src="/javascript/kumbia-3.0.0.js"]');
+			return downloads.includes('/javascript/kumbia-3.1.0.js') && downloads.includes('/javascript/kumbia-3.0.0.js') && downloads.includes('/javascript/kumbia.js')
+				&& !!document.querySelector('script[src="/javascript/kumbia-3.1.0.js"]');
 		})()""")
-		waitFor("desktop navigation", "getComputedStyle(document.querySelector('aside')).display!=='none' && document.querySelectorAll('aside li').length===9")
+		waitFor("desktop navigation", "getComputedStyle(document.querySelector('aside')).display!=='none' && document.querySelectorAll('aside li').length===10")
 		click("[data-effect^=toggle]")
 		waitFor("intro reveals one real element", "!document.querySelector('#hello').hidden")
 		viewport(390, 844, True)
@@ -368,6 +369,51 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		click("details > summary")
 		waitFor("JavaScript source uses the same classless highlighting", "!!document.querySelector('details[open] [data-token=keyword]') && !document.querySelector('details[open] code [class]')")
 		nav("/contents/migration.html")
+		def channel_checks(fixture):
+			def equal(label, selector, expected):
+				waitFor(label, f"document.querySelector({json.dumps(selector)}).textContent==={json.dumps(expected)}")
+			def attach(id, command, content=""):
+				html = '<section id="{}" data-ch="{}">{}</section>'.format(id, command, content)
+				run(f"document.querySelector('main').insertAdjacentHTML('beforeend', {json.dumps(html)})")
+			sse = "/__channels/sse"
+			attach("real-sse", "replace, " + sse + ", /__channels/snapshot")
+			attach("sse-twin", "replace, " + sse + ", /__channels/snapshot")
+			attach("append", "append, " + sse + ", /__channels/items/")
+			attach("real-ws", "replace, /__channels/ws, /__channels/snapshot, ws")
+			attach("draft", "replace, " + sse + ", /__channels/snapshot", "<textarea>my draft</textarea>")
+			for id in ["real-sse","sse-twin","real-ws"]:
+				equal("first read on "+id, "#"+id, "initial")
+			assert fixture.connections == dict(sse=1, ws=1), fixture.connections
+
+			fixture.value = "live"
+			fixture.emit({"url":"/__channels/items/1"})
+			for id in ["real-sse","sse-twin","real-ws"]:
+				equal("live notification on "+id, "#"+id, "live")
+			equal("append and retain item","#append","new item")
+			waitFor("protect open draft","document.querySelector('#draft textarea').value==='my draft'")
+
+			fixture.value = "safe route"
+			fixture.emit({"url":"/__channels/unexpected"})
+			equal("replace uses declared endpoint","#real-sse","safe route")
+			equal("append rejects different route","#append","new item")
+
+			fixture.value = "while offline"
+			fixture.temporary_failure = True
+			fixture.emit(None)
+			for id in ["real-sse","sse-twin","real-ws"]:
+				equal("reconnected and caught up on "+id, "#"+id, "while offline")
+			assert fixture.connections == dict(sse=2, ws=2), fixture.connections
+			equal("append is not replayed on reconnect","#append","new item")
+
+			run("for (const el of document.querySelectorAll('[data-ch]')) el.remove(); true")
+			fixture.emit(None)
+			time.sleep(1.1)
+			assert fixture.connections == dict(sse=2, ws=2), fixture.connections
+
+		with ChannelFixture() as fixture:
+			origin = fixture.origin
+			nav("/contents/channels.html")
+			channel_checks(fixture)
 		assert not errors, errors
 		print(f'{count} browser checks passed.')
 	finally:

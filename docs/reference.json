@@ -7,7 +7,7 @@
       [
         "Install",
         "Download the bundle and serve it from your own site. Load it once with defer. Use native HTML as the starting point; interactive examples on this site load the same bundle.",
-        "<script src=\"/javascript/kumbia-3.0.0.js\" defer></script>",
+        "<script src=\"/javascript/kumbia-3.1.0.js\" defer></script>",
         false
       ],
       [
@@ -155,6 +155,31 @@
         "Share",
         "Open the native share sheet where supported in a secure context. On success kumbia:share fires. Cancellation stays silent; an unsupported share sheet emits kumbia:error without copying.",
         "<button type=\"button\" data-action=\"share, https://js.kumbia.app/\">Share KumbiaJS link</button>"
+      ]
+    ]
+  ],
+  [
+    "Channels",
+    "channels",
+    "Receive updates instantly with one connection per stream URL. A message signals that the server fragment changed; the HTML comes from a same-origin GET chosen by the page.",
+    [
+      [
+        "Replace a fragment",
+        "SSE is the default. The fragment is read on connection and reconnection as well as on messages. Choose a read-only container; replace skips editors and emits kumbia:channel-stale. The cancelable kumbia:channel-before-update event lets the app protect other drafts.",
+        "<section data-ch=\"replace, /chat/sse?ch=sheet_42, /sheets/summary/42\">Sheet summary</section>",
+        false
+      ],
+      [
+        "Use WebSocket",
+        "Pass ws as the last argument. A relative URL uses WebSocket on this host. Both transports reconnect with bounded backoff. If the server publishes heartbeats, set channelIdleMs through Kumbia.config to a timeout longer than the heartbeat interval: SSE uses a named heartbeat event, WebSocket uses a JSON object with type heartbeat. There is no polling.",
+        "<section data-ch=\"replace, /chat/ws?ch=sheet_42, /sheets/summary/42, ws\">Sheet summary</section>",
+        false
+      ],
+      [
+        "Append items",
+        "Incoming JSON must contain a same-origin url matching the declared path. End the declared path with a slash to allow its descendants. No automatic replay: For a chat log, keep the cursor in the app and recover missed items on kumbia:channel-open (detail.reconnected). The event stream carries change notices, not private records. For private data authorize stream subscriptions as well as requests for the fragment. Keep access checks on the server for both the channel and fragments.",
+        "<section data-ch=\"append, /chat/sse?ch=room_42, /messages/42/\">Messages</section>",
+        false
       ]
     ]
   ],

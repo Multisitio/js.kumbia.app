@@ -7,7 +7,7 @@
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120702">
 	<link rel="stylesheet" href="/css/docs.css?v=2600-pygments-headings">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
-	<script src="/javascript/kumbia-3.0.0.js" defer></script>
+	<script src="/javascript/kumbia-3.1.0.js" defer></script>
 </head>
 <body>
 	<nav aria-label="Site">
@@ -23,6 +23,7 @@
 <li><a href="/contents/select.html">Select</a></li>
 <li><a href="/contents/effects.html">Effects</a></li>
 <li><a href="/contents/actions.html">Actions</a></li>
+<li><a href="/contents/channels.html">Channels</a></li>
 <li><a href="/contents/scroll.html">Auto-scroll</a></li>
 <li><a href="/contents/api.html">JavaScript API</a></li>
 <li><a href="/contents/migration.html">Migration</a></li></ul>
@@ -31,10 +32,10 @@
 			<section>
 				<h1><span aria-hidden="true">👉</span> Introduction</h1>
 				<p>Declare browser behavior with HTML attributes. KumbiaJS has no dependencies. KumbiaCSS styles this site, but the JavaScript library also works without it.</p>
-<p><a role="button" download href="/javascript/kumbia-3.0.0.js">Download KumbiaJS 3.0.0</a> <a href="/contents/ajax.html">Explore the reference</a></p>
-<p>Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>
+<p><a role="button" download href="/javascript/kumbia-3.1.0.js">Download KumbiaJS 3.1.0</a> <a href="/contents/ajax.html">Explore the reference</a></p>
+<p>Previous 3.x: <a download href="/javascript/kumbia-3.0.0.js">KumbiaJS 3.0.0</a>. Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>
 <hr><h2>Install <span aria-hidden="true">👇</span></h2><p>Download the bundle and serve it from your own site. Load it once with defer. Use native HTML as the starting point; interactive examples on this site load the same bundle.</p>
-<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">script</span> <span data-token="attribute">src</span><span data-token="punctuation">=</span><span data-token="string">"/javascript/kumbia-3.0.0.js"</span> <span data-token="attribute">defer</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">script</span><span data-token="punctuation">&gt;</span></code></pre></details>
+<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">script</span> <span data-token="attribute">src</span><span data-token="punctuation">=</span><span data-token="string">"/javascript/kumbia-3.1.0.js"</span> <span data-token="attribute">defer</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">script</span><span data-token="punctuation">&gt;</span></code></pre></details>
 <hr><h2>One grammar, small families</h2><p>Put the operation first, then its arguments. The selector may be omitted where the action targets its own element. If an argument contains a comma, double-quote that field and use single quotes around the HTML attribute. Double a quote inside a quoted field.</p>
 <fieldset data-live-example><legend>Live example</legend>
 <button type="button" data-effect="toggle, #hello">Toggle message</button>
@@ -45,7 +46,7 @@
 <hr><h2>Requirements</h2><p>Use a modern browser over HTTP or HTTPS. AJAX expects trusted, same-origin HTML fragments. For writes, handle authentication, authorization and CSRF on the server. KumbiaJS is not a sanitizer or a router.</p>
 			</section>
 		</section>
-		<footer><p>KumbiaJS 3.0.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+		<footer><p>KumbiaJS 3.1.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
 	</main>
 </body>
 </html>

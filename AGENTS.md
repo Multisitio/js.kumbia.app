@@ -34,4 +34,6 @@
 
 - Default the documentation to yellow on the root HTML element. Use the existing KumbiaCSS palette; do not set a color in the library or in consuming projects.
 
+- Channels share one connection per stream URL. Recover state on reconnect; never assume append can replay without an application cursor. Keep channel and fragment permissions server-side.
+
 - Match the headings in the Kumbia family: Use a decorative pointing hand before page titles and a downward hand only to lead into an example. Check that the mark stays beside the Introduction title on mobile.
