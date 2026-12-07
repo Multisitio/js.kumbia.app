@@ -39,3 +39,5 @@
 - Match the headings in the Kumbia family: Use a decorative pointing hand before page titles and a downward hand only to lead into an example. Check that the mark stays beside the Introduction title on mobile.
 
 - The downloadable channel demo and its displayed PHP come from the same source. Publish the ZIP as a static download, never the PHP demo as a public write endpoint.
+
+- Generate the sitemap and Markdown reference from the same public documentation records and published version. A guide-only update must not change any runtime download.

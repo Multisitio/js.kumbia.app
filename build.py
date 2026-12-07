@@ -1,4 +1,5 @@
 from html import escape
+from xml.etree.ElementTree import Element, SubElement, tostring
 import json
 import re
 from pathlib import Path
@@ -59,33 +60,58 @@ def layout(title, slug, body):
 </html>
 '''
 
+base = 'https://js.kumbia.app'
+reference = [
+	f'# KumbiaJS {version} reference',
+	'',
+	f'Applies to [KumbiaJS {version}]({base}/javascript/{filename}).',
+	f'For older markup, see the [migration guide]({base}/contents/migration.html).',
+	''
+]
+sitemap = Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+
 for title, slug, intro, examples in sections:
+	address = base + ('/' if slug == 'introduction' else f'/contents/{slug}.html')
+	SubElement(SubElement(sitemap, 'url'), 'loc').text = address
+	reference.extend([f'## {title}', '', f'[Web guide]({address})', '', intro, ''])
 	body = [f'<p>{escape(intro)}</p>']
 	if slug == 'introduction':
-		body.append(f'<p><a role="button" download href="/javascript/{filename}">Download KumbiaJS {version}</a> <a href="/contents/ajax.html">Explore the reference</a></p>')
-		body.append('<p>Previous 3.x: <a download href="/javascript/kumbia-3.0.0.js">KumbiaJS 3.0.0</a>. Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>')
+		body.append(f'<p><a role="button" download href="/javascript/{filename}">Download KumbiaJS {version}</a></p><p><a href="#quick-start">Start in 2 minutes</a> · <a href="/reference.md">Reference (Markdown)</a></p>')
 	if slug == 'channels':
 		body.append('<p><a role="button" download href="/kumbia-channel-demo.zip">Download the PHP + KumbiaJS demo</a></p>')
 	for heading, description, code, *flags in examples:
 		demo = not flags or flags[0]
 		label = escape(heading)
-		if slug == 'introduction' and heading == 'Install':
+		quick = slug == 'introduction' and heading == 'Start in 2 minutes'
+		if quick:
 			label += ' <span aria-hidden="true">👇</span>'
-		body.append(f'<hr><h2>{label}</h2><p>{escape(description)}</p>')
+		anchor = ' id="quick-start"' if quick else ''
+		body.append(f'<hr><h2{anchor}>{label}</h2><p>{escape(description)}</p>')
+		reference.extend([f'### {heading}', '', description, ''])
 		if not code:
 			continue
 		if demo:
 			body.append(f'<fieldset data-live-example><legend>Live example</legend>\n{code}\n</fieldset>')
 		if slug == 'channels' and len(flags) > 1:
 			file = flags[1]
-			colored = highlight((demo_dir / file).read_text(encoding='utf-8'), 'php')
+			source = (demo_dir / file).read_text(encoding='utf-8')
+			language = 'php'
 			nav_label = 'View ' + escape(file)
 		else:
-			is_js = slug == 'api'
-			colored = highlight(code, 'javascript' if is_js else 'html')
-			nav_label = 'View JavaScript' if is_js else 'View HTML'
+			source = f'<script src="{filename}" defer></script>\n' + code if quick else code
+			language = 'javascript' if slug == 'api' else 'html'
+			nav_label = 'View JavaScript' if language == 'javascript' else 'View HTML'
+		colored = highlight(source, language)
+		fence = '`' * max([3, *(len(part) + 1 for part in re.findall(r'`+', source))])
+		reference.extend([fence + language, source.rstrip('\n'), fence, ''])
 		body.append(f'<details><summary>{nav_label}</summary><pre><code>{colored}</code></pre></details>')
+	if slug == 'introduction':
+			body.append('<p>Previous 3.x: <a download href="/javascript/kumbia-3.0.0.js">KumbiaJS 3.0.0</a>. Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>')
 	page = layout(title, slug, '\n'.join(body))
 	(web / f'contents/{slug}.html').write_text(page, encoding='utf-8', newline='\n')
 	if slug == 'introduction':
 		(web / 'index.html').write_text(page, encoding='utf-8', newline='\n')
+
+
+(web / 'reference.md').write_text('\n'.join(reference), encoding='utf-8', newline='\n')
+(web / 'sitemap.xml').write_bytes(tostring(sitemap, encoding='utf-8', xml_declaration=True) + b'\n')

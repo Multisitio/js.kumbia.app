@@ -5,15 +5,14 @@
     "Declare browser behavior with HTML attributes. KumbiaJS has no dependencies. KumbiaCSS styles this site, but the JavaScript library also works without it.",
     [
       [
-        "Install",
-        "Download the bundle and serve it from your own site. Load it once with defer. Use native HTML as the starting point; interactive examples on this site load the same bundle.",
-        "<script src=\"/javascript/kumbia-3.1.0.js\" defer></script>",
-        false
+        "Start in 2 minutes",
+        "Use KumbiaJS to add interactive behavior with data attributes. You only need a modern browser and the downloaded script. Save the sample as index.html beside kumbia-3.1.0.js, then open it and press Toggle message. No CSS framework or server is required for this example.",
+        "<button type=\"button\" data-effect=\"toggle, #hello\">Toggle message</button>\n<p id=\"hello\" hidden>Hello, KumbiaJS!</p>"
       ],
       [
         "One grammar, small families",
         "Put the operation first, then its arguments. The selector may be omitted where the action targets its own element. If an argument contains a comma, double-quote that field and use single quotes around the HTML attribute. Double a quote inside a quoted field.",
-        "<button type=\"button\" data-effect=\"toggle, #hello\">Toggle message</button>\n<p id=\"hello\" hidden>Hello, KumbiaJS!</p>"
+        ""
       ],
       [
         "Requirements",
