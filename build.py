@@ -33,7 +33,7 @@ def layout(title, slug, body):
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{escape(title)} | KumbiaJS</title>
-	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120713">
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120714">
 	<link rel="stylesheet" href="/css/docs.css?v={style_version}">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/{filename}" defer></script>
