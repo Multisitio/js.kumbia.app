@@ -37,3 +37,5 @@
 - Channels share one connection per stream URL. Recover state on reconnect; never assume append can replay without an application cursor. Keep channel and fragment permissions server-side.
 
 - Match the headings in the Kumbia family: Use a decorative pointing hand before page titles and a downward hand only to lead into an example. Check that the mark stays beside the Introduction title on mobile.
+
+- The downloadable channel demo and its displayed PHP come from the same source. Publish the ZIP as a static download, never the PHP demo as a public write endpoint.

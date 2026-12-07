@@ -2,6 +2,7 @@ from html import escape
 import json
 import re
 from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from docs.highlight import highlight
 
 root = Path(__file__).resolve().parent
@@ -12,6 +13,10 @@ bundle = ''.join(path.read_text(encoding='utf-8') for path in modules)
 version = re.search(r'/\* KumbiaJS ([0-9.]+) \|', bundle)[1]
 filename = f'kumbia-{version}.js'
 (web / 'javascript' / filename).write_text(bundle, encoding='utf-8', newline='\n')
+demo_dir = root / 'docs/channel-demo'
+with ZipFile(web / 'kumbia-channel-demo.zip', 'w') as archive:
+	for path in sorted([*demo_dir.iterdir(), web / 'javascript/kumbia-3.1.0.js'], key=lambda p: p.name):
+		archive.writestr(ZipInfo('ficha-demo/' + path.name), path.read_bytes().replace(b'\r\n', b'\n'), ZIP_DEFLATED)
 sections = json.loads((root / 'docs/reference.json').read_text(encoding='utf-8'))
 (web / 'contents').mkdir(exist_ok=True)
 
@@ -59,6 +64,8 @@ for title, slug, intro, examples in sections:
 	if slug == 'introduction':
 		body.append(f'<p><a role="button" download href="/javascript/{filename}">Download KumbiaJS {version}</a> <a href="/contents/ajax.html">Explore the reference</a></p>')
 		body.append('<p>Previous 3.x: <a download href="/javascript/kumbia-3.0.0.js">KumbiaJS 3.0.0</a>. Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>')
+	if slug == 'channels':
+		body.append('<p><a role="button" download href="/kumbia-channel-demo.zip">Download the PHP + KumbiaJS demo</a></p>')
 	for heading, description, code, *flags in examples:
 		demo = not flags or flags[0]
 		label = escape(heading)
@@ -69,9 +76,14 @@ for title, slug, intro, examples in sections:
 			continue
 		if demo:
 			body.append(f'<fieldset data-live-example><legend>Live example</legend>\n{code}\n</fieldset>')
-		is_js = slug == 'api'
-		colored = highlight(code, 'javascript' if is_js else 'html')
-		nav_label = 'View JavaScript' if is_js else 'View HTML'
+		if slug == 'channels' and len(flags) > 1:
+			file = flags[1]
+			colored = highlight((demo_dir / file).read_text(encoding='utf-8'), 'php')
+			nav_label = 'View ' + escape(file)
+		else:
+			is_js = slug == 'api'
+			colored = highlight(code, 'javascript' if is_js else 'html')
+			nav_label = 'View JavaScript' if is_js else 'View HTML'
 		body.append(f'<details><summary>{nav_label}</summary><pre><code>{colored}</code></pre></details>')
 	page = layout(title, slug, '\n'.join(body))
 	(web / f'contents/{slug}.html').write_text(page, encoding='utf-8', newline='\n')

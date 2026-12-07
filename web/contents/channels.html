@@ -32,6 +32,157 @@
 			<section>
 				<h1><span aria-hidden="true">👉</span> Channels</h1>
 				<p>Receive updates instantly with one connection per stream URL. A message signals that the server fragment changed; the HTML comes from a same-origin GET chosen by the page.</p>
+<p><a role="button" download href="/kumbia-channel-demo.zip">Download the PHP + KumbiaJS demo</a></p>
+<hr><h2>Run the complete demo</h2><p>Unzip into the document root of a local Apache with PHP 8.1 or later. Open http://localhost/ficha-demo/ in two tabs, change the state and press Save. Both tabs update without reloading. The included JS is 3.1.0. Use a server that can handle concurrent requests and flush SSE; not the single-worker PHP development server.</p>
+<hr><h2>1. Subscribe in index.php</h2><p>The first URL in data-ch is the SSE stream. The second URL is the HTML fragment to refresh. The editor stays outside the live block.</p>
+<details><summary>View index.php</summary><pre><code><span data-token="comment">&lt;?php</span>
+<span data-token="keyword">require</span> __DIR__ <span data-token="punctuation">.</span> <span data-token="string">'/ficha.php'</span><span data-token="punctuation">;</span>
+
+<span data-token="property">session_start</span><span data-token="punctuation">();</span>
+<span data-token="property">$_SESSION</span><span data-token="punctuation">[</span><span data-token="string">'csrf'</span><span data-token="punctuation">]</span> <span data-token="punctuation">?</span><span data-token="punctuation">?</span><span data-token="punctuation">=</span> <span data-token="property">bin2hex</span><span data-token="punctuation">(</span><span data-token="property">random_bytes</span><span data-token="punctuation">(</span><span data-token="number">32</span><span data-token="punctuation">));</span>
+<span data-token="property">$csrf</span> <span data-token="punctuation">=</span> <span data-token="property">$_SESSION</span><span data-token="punctuation">[</span><span data-token="string">'csrf'</span><span data-token="punctuation">];</span>
+<span data-token="property">session_write_close</span><span data-token="punctuation">();</span>
+<span data-token="comment">?&gt;</span>
+&lt;!doctype html&gt;
+&lt;html lang="en" data-color="yellow"&gt;
+&lt;head&gt;
+	&lt;meta charset="utf-8"&gt;
+	&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+	&lt;title&gt;Live character sheet&lt;/title&gt;
+	&lt;link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120706"&gt;
+	&lt;script src="kumbia-3.1.0.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+	&lt;main&gt;
+		&lt;h1&gt;Live character sheet&lt;/h1&gt;
+		&lt;section id="ficha" data-ch="replace, eventos.php?ch=ficha_42, resumen.php"&gt;
+			<span data-token="comment">&lt;?</span><span data-token="punctuation">=</span> resumen<span data-token="punctuation">(</span>ficha<span data-token="punctuation">())</span> <span data-token="comment">?&gt;</span>
+		&lt;/section&gt;
+		&lt;form action="guardar.php" method="post" data-ajax="replace, #ficha"&gt;
+			&lt;input type="hidden" name="csrf" value="<span data-token="comment">&lt;?</span><span data-token="punctuation">=</span> <span data-token="property">htmlspecialchars</span><span data-token="punctuation">(</span><span data-token="property">$csrf</span><span data-token="punctuation">,</span> ENT_QUOTES<span data-token="punctuation">,</span> <span data-token="string">'UTF-8'</span><span data-token="punctuation">)</span> <span data-token="comment">?&gt;</span>"&gt;
+			&lt;label&gt;&lt;span&gt;State&lt;/span&gt;
+				&lt;select name="estado"&gt;
+					&lt;option&gt;Ready&lt;/option&gt;
+					&lt;option&gt;Wounded&lt;/option&gt;
+				&lt;/select&gt;
+			&lt;/label&gt;
+			&lt;button&gt;Save&lt;/button&gt;
+		&lt;/form&gt;
+	&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details>
+<hr><h2>2. Publish from guardar.php</h2><p>The POST validates the request. When the state changes, the shared file commits the new state and revision before returning the fragment. In an existing app, publish only after your database commit.</p>
+<details><summary>View guardar.php</summary><pre><code><span data-token="comment">&lt;?php</span>
+<span data-token="keyword">require</span> __DIR__ <span data-token="punctuation">.</span> <span data-token="string">'/ficha.php'</span><span data-token="punctuation">;</span>
+
+<span data-token="keyword">if</span> <span data-token="punctuation">(</span><span data-token="property">$_SERVER</span><span data-token="punctuation">[</span><span data-token="string">'REQUEST_METHOD'</span><span data-token="punctuation">]</span> <span data-token="punctuation">!==</span> <span data-token="string">'POST'</span><span data-token="punctuation">)</span> <span data-token="punctuation">{</span>
+	<span data-token="property">header</span><span data-token="punctuation">(</span><span data-token="string">'Allow: POST'</span><span data-token="punctuation">);</span>
+	<span data-token="property">http_response_code</span><span data-token="punctuation">(</span><span data-token="number">405</span><span data-token="punctuation">);</span>
+	<span data-token="keyword">exit</span><span data-token="punctuation">;</span>
+<span data-token="punctuation">}</span>
+<span data-token="property">session_start</span><span data-token="punctuation">();</span>
+<span data-token="property">$expected</span> <span data-token="punctuation">=</span> <span data-token="property">$_SESSION</span><span data-token="punctuation">[</span><span data-token="string">'csrf'</span><span data-token="punctuation">]</span> <span data-token="punctuation">?</span><span data-token="punctuation">?</span> <span data-token="string">''</span><span data-token="punctuation">;</span>
+<span data-token="property">session_write_close</span><span data-token="punctuation">();</span>
+<span data-token="property">$token</span> <span data-token="punctuation">=</span> <span data-token="property">$_POST</span><span data-token="punctuation">[</span><span data-token="string">'csrf'</span><span data-token="punctuation">]</span> <span data-token="punctuation">?</span><span data-token="punctuation">?</span> <span data-token="string">''</span><span data-token="punctuation">;</span>
+<span data-token="keyword">if</span> <span data-token="punctuation">(</span><span data-token="punctuation">!</span><span data-token="property">$expected</span> <span data-token="punctuation">||</span> <span data-token="punctuation">!</span><span data-token="property">is_string</span><span data-token="punctuation">(</span><span data-token="property">$token</span><span data-token="punctuation">)</span> <span data-token="punctuation">||</span> <span data-token="punctuation">!</span><span data-token="property">hash_equals</span><span data-token="punctuation">(</span><span data-token="property">$expected</span><span data-token="punctuation">,</span> <span data-token="property">$token</span><span data-token="punctuation">))</span> <span data-token="punctuation">{</span>
+	<span data-token="property">http_response_code</span><span data-token="punctuation">(</span><span data-token="number">403</span><span data-token="punctuation">);</span>
+	<span data-token="keyword">exit</span><span data-token="punctuation">;</span>
+<span data-token="punctuation">}</span>
+<span data-token="property">$estado</span> <span data-token="punctuation">=</span> <span data-token="property">$_POST</span><span data-token="punctuation">[</span><span data-token="string">'estado'</span><span data-token="punctuation">]</span> <span data-token="punctuation">?</span><span data-token="punctuation">?</span> <span data-token="string">''</span><span data-token="punctuation">;</span>
+<span data-token="keyword">if</span> <span data-token="punctuation">(</span><span data-token="punctuation">!</span><span data-token="property">in_array</span><span data-token="punctuation">(</span><span data-token="property">$estado</span><span data-token="punctuation">,</span> <span data-token="punctuation">[</span><span data-token="string">'Ready'</span><span data-token="punctuation">,</span> <span data-token="string">'Wounded'</span><span data-token="punctuation">],</span> <span data-token="keyword">true</span><span data-token="punctuation">))</span> <span data-token="punctuation">{</span>
+	<span data-token="property">http_response_code</span><span data-token="punctuation">(</span><span data-token="number">422</span><span data-token="punctuation">);</span>
+	<span data-token="keyword">exit</span><span data-token="punctuation">;</span>
+<span data-token="punctuation">}</span>
+
+<span data-token="comment">// The newer revision signals a committed change to eventos.php.
+</span><span data-token="keyword">echo</span> resumen<span data-token="punctuation">(</span>ficha<span data-token="punctuation">(</span><span data-token="property">$estado</span><span data-token="punctuation">));</span>
+</code></pre></details>
+<hr><h2>3. Stream from eventos.php</h2><p>The stream sends a revision notice, never the whole record. The demo checks a file on the server; the browser does not poll. It also emits a named heartbeat and closes after 20 seconds, so the receiver can reconnect and read the current state.</p>
+<details><summary>View eventos.php</summary><pre><code><span data-token="comment">&lt;?php</span>
+<span data-token="keyword">require</span> __DIR__ <span data-token="punctuation">.</span> <span data-token="string">'/ficha.php'</span><span data-token="punctuation">;</span>
+
+<span data-token="keyword">if</span> <span data-token="punctuation">((</span><span data-token="property">$_GET</span><span data-token="punctuation">[</span><span data-token="string">'ch'</span><span data-token="punctuation">]</span> <span data-token="punctuation">?</span><span data-token="punctuation">?</span> <span data-token="string">''</span><span data-token="punctuation">)</span> <span data-token="punctuation">!==</span> <span data-token="string">'ficha_42'</span><span data-token="punctuation">)</span> <span data-token="punctuation">{</span>
+	<span data-token="property">http_response_code</span><span data-token="punctuation">(</span><span data-token="number">404</span><span data-token="punctuation">);</span>
+	<span data-token="keyword">exit</span><span data-token="punctuation">;</span>
+<span data-token="punctuation">}</span>
+
+<span data-token="comment">// This local demo needs no session on the stream. If yours does, release
+</span><span data-token="comment">// the session lock after authorizing and before entering the loop.
+</span><span data-token="property">ini_set</span><span data-token="punctuation">(</span><span data-token="string">'zlib.output_compression'</span><span data-token="punctuation">,</span> <span data-token="string">'0'</span><span data-token="punctuation">);</span>
+<span data-token="property">header</span><span data-token="punctuation">(</span><span data-token="string">'Content-Type: text/event-stream; charset=utf-8'</span><span data-token="punctuation">);</span>
+<span data-token="property">header</span><span data-token="punctuation">(</span><span data-token="string">'Cache-Control: no-cache, no-transform'</span><span data-token="punctuation">);</span>
+<span data-token="property">header</span><span data-token="punctuation">(</span><span data-token="string">'X-Accel-Buffering: no'</span><span data-token="punctuation">);</span>
+<span data-token="keyword">while</span> <span data-token="punctuation">(</span><span data-token="property">ob_get_level</span><span data-token="punctuation">()</span> <span data-token="punctuation">&gt;</span> <span data-token="number">0</span><span data-token="punctuation">)</span> <span data-token="punctuation">{</span>
+	<span data-token="keyword">if</span> <span data-token="punctuation">(</span><span data-token="punctuation">!</span><span data-token="property">ob_end_flush</span><span data-token="punctuation">())</span> <span data-token="keyword">break</span><span data-token="punctuation">;</span>
+<span data-token="punctuation">}</span>
+
+<span data-token="property">$last</span> <span data-token="punctuation">=</span> ficha<span data-token="punctuation">()[</span><span data-token="string">'revision'</span><span data-token="punctuation">];</span>
+<span data-token="property">$started</span> <span data-token="punctuation">=</span> <span data-token="property">$heartbeat</span> <span data-token="punctuation">=</span> <span data-token="property">microtime</span><span data-token="punctuation">(</span><span data-token="keyword">true</span><span data-token="punctuation">);</span>
+<span data-token="keyword">echo</span> <span data-token="string">"</span><span data-token="string">event: heartbeat</span><span data-token="string">\n</span><span data-token="string">data: </span><span data-token="string">{</span><span data-token="string">}</span><span data-token="string">\n</span><span data-token="string">\n</span><span data-token="string">"</span><span data-token="punctuation">;</span>
+<span data-token="property">flush</span><span data-token="punctuation">();</span>
+
+<span data-token="keyword">while</span> <span data-token="punctuation">(</span><span data-token="punctuation">!</span><span data-token="property">connection_aborted</span><span data-token="punctuation">()</span> <span data-token="punctuation">&amp;&amp;</span> <span data-token="property">microtime</span><span data-token="punctuation">(</span><span data-token="keyword">true</span><span data-token="punctuation">)</span> <span data-token="punctuation">-</span> <span data-token="property">$started</span> <span data-token="punctuation">&lt;</span> <span data-token="number">20</span><span data-token="punctuation">)</span> <span data-token="punctuation">{</span>
+	<span data-token="property">$revision</span> <span data-token="punctuation">=</span> ficha<span data-token="punctuation">()[</span><span data-token="string">'revision'</span><span data-token="punctuation">];</span>
+	<span data-token="keyword">if</span> <span data-token="punctuation">(</span><span data-token="property">$revision</span> <span data-token="punctuation">!==</span> <span data-token="property">$last</span><span data-token="punctuation">)</span> <span data-token="punctuation">{</span>
+		<span data-token="property">$last</span> <span data-token="punctuation">=</span> <span data-token="property">$revision</span><span data-token="punctuation">;</span>
+		<span data-token="keyword">echo</span> <span data-token="string">'data: '</span> <span data-token="punctuation">.</span> <span data-token="property">json_encode</span><span data-token="punctuation">([</span><span data-token="string">'revision'</span> <span data-token="punctuation">=&gt;</span> <span data-token="property">$revision</span><span data-token="punctuation">],</span> JSON_THROW_ON_ERROR<span data-token="punctuation">)</span> <span data-token="punctuation">.</span> <span data-token="string">"</span><span data-token="string">\n</span><span data-token="string">\n</span><span data-token="string">"</span><span data-token="punctuation">;</span>
+		<span data-token="property">flush</span><span data-token="punctuation">();</span>
+	<span data-token="punctuation">}</span>
+	<span data-token="keyword">if</span> <span data-token="punctuation">(</span><span data-token="property">microtime</span><span data-token="punctuation">(</span><span data-token="keyword">true</span><span data-token="punctuation">)</span> <span data-token="punctuation">-</span> <span data-token="property">$heartbeat</span> <span data-token="punctuation">&gt;=</span> <span data-token="number">5</span><span data-token="punctuation">)</span> <span data-token="punctuation">{</span>
+		<span data-token="keyword">echo</span> <span data-token="string">"</span><span data-token="string">event: heartbeat</span><span data-token="string">\n</span><span data-token="string">data: </span><span data-token="string">{</span><span data-token="string">}</span><span data-token="string">\n</span><span data-token="string">\n</span><span data-token="string">"</span><span data-token="punctuation">;</span>
+		<span data-token="property">flush</span><span data-token="punctuation">();</span>
+		<span data-token="property">$heartbeat</span> <span data-token="punctuation">=</span> <span data-token="property">microtime</span><span data-token="punctuation">(</span><span data-token="keyword">true</span><span data-token="punctuation">);</span>
+	<span data-token="punctuation">}</span>
+	<span data-token="property">usleep</span><span data-token="punctuation">(</span><span data-token="number">200</span>_000<span data-token="punctuation">);</span>
+<span data-token="punctuation">}</span>
+</code></pre></details>
+<hr><h2>4. Read the fragment from resumen.php</h2><p>Return only the HTML that belongs in the live block. In production, enforce authorization both here and when subscribing, and keep the save endpoint protected. This demo accepts loopback only; do not expose it through a public proxy.</p>
+<details><summary>View resumen.php</summary><pre><code><span data-token="comment">&lt;?php</span>
+<span data-token="keyword">require</span> __DIR__ <span data-token="punctuation">.</span> <span data-token="string">'/ficha.php'</span><span data-token="punctuation">;</span>
+
+<span data-token="property">header</span><span data-token="punctuation">(</span><span data-token="string">'Cache-Control: no-store'</span><span data-token="punctuation">);</span>
+<span data-token="keyword">echo</span> resumen<span data-token="punctuation">(</span>ficha<span data-token="punctuation">());</span>
+</code></pre></details>
+<hr><h2>Shared state in ficha.php</h2><p>The demo stores only sample state outside the web root and locks reads and writes. Keep your own data store in an existing app. A PHP-FPM stream holds a worker while connected; check buffering and worker capacity before using this pattern at scale.</p>
+<details><summary>View ficha.php</summary><pre><code><span data-token="comment">&lt;?php</span>
+<span data-token="keyword">declare</span><span data-token="punctuation">(</span>strict_types<span data-token="punctuation">=</span><span data-token="number">1</span><span data-token="punctuation">);</span>
+
+<span data-token="comment">// Allow only the local machine. This is a demo, not application authorization.
+</span><span data-token="keyword">if</span> <span data-token="punctuation">(</span><span data-token="punctuation">!</span><span data-token="property">in_array</span><span data-token="punctuation">(</span><span data-token="property">$_SERVER</span><span data-token="punctuation">[</span><span data-token="string">'REMOTE_ADDR'</span><span data-token="punctuation">]</span> <span data-token="punctuation">?</span><span data-token="punctuation">?</span> <span data-token="string">''</span><span data-token="punctuation">,</span> <span data-token="punctuation">[</span><span data-token="string">'127.0.0.1'</span><span data-token="punctuation">,</span> <span data-token="string">'::1'</span><span data-token="punctuation">],</span> <span data-token="keyword">true</span><span data-token="punctuation">))</span> <span data-token="punctuation">{</span>
+	<span data-token="property">http_response_code</span><span data-token="punctuation">(</span><span data-token="number">403</span><span data-token="punctuation">);</span>
+	<span data-token="keyword">exit</span><span data-token="punctuation">;</span>
+<span data-token="punctuation">}</span>
+
+<span data-token="keyword">function</span> <span data-token="function">ficha</span><span data-token="punctuation">(</span><span data-token="punctuation">?</span>string <span data-token="property">$estado</span> <span data-token="punctuation">=</span> <span data-token="keyword">null</span><span data-token="punctuation">)</span><span data-token="punctuation">:</span> <span data-token="keyword">array</span>
+<span data-token="punctuation">{</span>
+	<span data-token="property">$path</span> <span data-token="punctuation">=</span> <span data-token="property">sys_get_temp_dir</span><span data-token="punctuation">()</span> <span data-token="punctuation">.</span> <span data-token="string">'/kumbia-demo-'</span> <span data-token="punctuation">.</span> <span data-token="property">hash</span><span data-token="punctuation">(</span><span data-token="string">'sha256'</span><span data-token="punctuation">,</span> __DIR__<span data-token="punctuation">)</span> <span data-token="punctuation">.</span> <span data-token="string">'.json'</span><span data-token="punctuation">;</span>
+	<span data-token="property">$f</span> <span data-token="punctuation">=</span> <span data-token="property">fopen</span><span data-token="punctuation">(</span><span data-token="property">$path</span><span data-token="punctuation">,</span> <span data-token="string">'c+b'</span><span data-token="punctuation">);</span>
+	<span data-token="keyword">if</span> <span data-token="punctuation">(</span><span data-token="punctuation">!</span><span data-token="property">$f</span> <span data-token="punctuation">||</span> <span data-token="punctuation">!</span><span data-token="property">flock</span><span data-token="punctuation">(</span><span data-token="property">$f</span><span data-token="punctuation">,</span> <span data-token="property">$estado</span> <span data-token="punctuation">===</span> <span data-token="keyword">null</span> <span data-token="punctuation">?</span> LOCK_SH <span data-token="punctuation">:</span> LOCK_EX<span data-token="punctuation">))</span> <span data-token="punctuation">{</span>
+		<span data-token="keyword">throw</span> <span data-token="keyword">new</span> RuntimeException<span data-token="punctuation">(</span><span data-token="string">'Cannot open demo state'</span><span data-token="punctuation">);</span>
+	<span data-token="punctuation">}</span>
+	<span data-token="keyword">try</span> <span data-token="punctuation">{</span>
+		<span data-token="property">$json</span> <span data-token="punctuation">=</span> <span data-token="property">stream_get_contents</span><span data-token="punctuation">(</span><span data-token="property">$f</span><span data-token="punctuation">);</span>
+		<span data-token="property">$data</span> <span data-token="punctuation">=</span> <span data-token="property">$json</span> <span data-token="punctuation">===</span> <span data-token="string">''</span> <span data-token="punctuation">?</span> <span data-token="punctuation">[</span><span data-token="string">'estado'</span> <span data-token="punctuation">=&gt;</span> <span data-token="string">'Ready'</span><span data-token="punctuation">,</span> <span data-token="string">'revision'</span> <span data-token="punctuation">=&gt;</span> <span data-token="number">0</span><span data-token="punctuation">]</span>
+			<span data-token="punctuation">:</span> <span data-token="property">json_decode</span><span data-token="punctuation">(</span><span data-token="property">$json</span><span data-token="punctuation">,</span> <span data-token="keyword">true</span><span data-token="punctuation">,</span> <span data-token="number">512</span><span data-token="punctuation">,</span> JSON_THROW_ON_ERROR<span data-token="punctuation">);</span>
+		<span data-token="keyword">if</span> <span data-token="punctuation">(</span><span data-token="property">$estado</span> <span data-token="punctuation">!==</span> <span data-token="keyword">null</span> <span data-token="punctuation">&amp;&amp;</span> <span data-token="property">$estado</span> <span data-token="punctuation">!==</span> <span data-token="property">$data</span><span data-token="punctuation">[</span><span data-token="string">'estado'</span><span data-token="punctuation">])</span> <span data-token="punctuation">{</span>
+			<span data-token="property">$data</span> <span data-token="punctuation">=</span> <span data-token="punctuation">[</span><span data-token="string">'estado'</span> <span data-token="punctuation">=&gt;</span> <span data-token="property">$estado</span><span data-token="punctuation">,</span> <span data-token="string">'revision'</span> <span data-token="punctuation">=&gt;</span> <span data-token="property">$data</span><span data-token="punctuation">[</span><span data-token="string">'revision'</span><span data-token="punctuation">]</span> <span data-token="punctuation">+</span> <span data-token="number">1</span><span data-token="punctuation">];</span>
+			<span data-token="property">$json</span> <span data-token="punctuation">=</span> <span data-token="property">json_encode</span><span data-token="punctuation">(</span><span data-token="property">$data</span><span data-token="punctuation">,</span> JSON_THROW_ON_ERROR<span data-token="punctuation">);</span>
+			<span data-token="keyword">if</span> <span data-token="punctuation">(</span><span data-token="punctuation">!</span><span data-token="property">rewind</span><span data-token="punctuation">(</span><span data-token="property">$f</span><span data-token="punctuation">)</span> <span data-token="punctuation">||</span> <span data-token="punctuation">!</span><span data-token="property">ftruncate</span><span data-token="punctuation">(</span><span data-token="property">$f</span><span data-token="punctuation">,</span> <span data-token="number">0</span><span data-token="punctuation">)</span> <span data-token="punctuation">||</span> <span data-token="property">fwrite</span><span data-token="punctuation">(</span><span data-token="property">$f</span><span data-token="punctuation">,</span> <span data-token="property">$json</span><span data-token="punctuation">)</span> <span data-token="punctuation">!==</span> <span data-token="property">strlen</span><span data-token="punctuation">(</span><span data-token="property">$json</span><span data-token="punctuation">)</span> <span data-token="punctuation">||</span> <span data-token="punctuation">!</span><span data-token="property">fflush</span><span data-token="punctuation">(</span><span data-token="property">$f</span><span data-token="punctuation">))</span> <span data-token="punctuation">{</span>
+				<span data-token="keyword">throw</span> <span data-token="keyword">new</span> RuntimeException<span data-token="punctuation">(</span><span data-token="string">'Cannot save demo state'</span><span data-token="punctuation">);</span>
+			<span data-token="punctuation">}</span>
+		<span data-token="punctuation">}</span>
+		<span data-token="keyword">return</span> <span data-token="property">$data</span><span data-token="punctuation">;</span>
+	<span data-token="punctuation">}</span> <span data-token="keyword">finally</span> <span data-token="punctuation">{</span>
+		<span data-token="property">fclose</span><span data-token="punctuation">(</span><span data-token="property">$f</span><span data-token="punctuation">);</span>
+	<span data-token="punctuation">}</span>
+<span data-token="punctuation">}</span>
+
+<span data-token="keyword">function</span> <span data-token="function">resumen</span><span data-token="punctuation">(</span><span data-token="keyword">array</span> <span data-token="property">$data</span><span data-token="punctuation">)</span><span data-token="punctuation">:</span> string
+<span data-token="punctuation">{</span>
+	<span data-token="keyword">return</span> <span data-token="string">'&lt;p&gt;State: &lt;strong&gt;'</span> <span data-token="punctuation">.</span> <span data-token="property">htmlspecialchars</span><span data-token="punctuation">(</span><span data-token="property">$data</span><span data-token="punctuation">[</span><span data-token="string">'estado'</span><span data-token="punctuation">],</span> ENT_QUOTES<span data-token="punctuation">,</span> <span data-token="string">'UTF-8'</span><span data-token="punctuation">)</span> <span data-token="punctuation">.</span> <span data-token="string">'&lt;/strong&gt;&lt;/p&gt;'</span><span data-token="punctuation">;</span>
+<span data-token="punctuation">}</span>
+</code></pre></details>
 <hr><h2>Replace a fragment</h2><p>SSE is the default. The fragment is read on connection and reconnection as well as on messages. Choose a read-only container; replace skips editors and emits kumbia:channel-stale. The cancelable kumbia:channel-before-update event lets the app protect other drafts.</p>
 <details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">section</span> <span data-token="attribute">data-ch</span><span data-token="punctuation">=</span><span data-token="string">"replace, /chat/sse?ch=sheet_42, /sheets/summary/42"</span><span data-token="punctuation">&gt;</span>Sheet summary<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">section</span><span data-token="punctuation">&gt;</span></code></pre></details>
 <hr><h2>Use WebSocket</h2><p>Pass ws as the last argument. A relative URL uses WebSocket on this host. Both transports reconnect with bounded backoff. If the server publishes heartbeats, set channelIdleMs through Kumbia.config to a timeout longer than the heartbeat interval: SSE uses a named heartbeat event, WebSocket uses a JSON object with type heartbeat. There is no polling.</p>

@@ -164,6 +164,47 @@
     "Receive updates instantly with one connection per stream URL. A message signals that the server fragment changed; the HTML comes from a same-origin GET chosen by the page.",
     [
       [
+        "Run the complete demo",
+        "Unzip into the document root of a local Apache with PHP 8.1 or later. Open http://localhost/ficha-demo/ in two tabs, change the state and press Save. Both tabs update without reloading. The included JS is 3.1.0. Use a server that can handle concurrent requests and flush SSE; not the single-worker PHP development server.",
+        "",
+        false
+      ],
+      [
+        "1. Subscribe in index.php",
+        "The first URL in data-ch is the SSE stream. The second URL is the HTML fragment to refresh. The editor stays outside the live block.",
+        "file",
+        false,
+        "index.php"
+      ],
+      [
+        "2. Publish from guardar.php",
+        "The POST validates the request. When the state changes, the shared file commits the new state and revision before returning the fragment. In an existing app, publish only after your database commit.",
+        "file",
+        false,
+        "guardar.php"
+      ],
+      [
+        "3. Stream from eventos.php",
+        "The stream sends a revision notice, never the whole record. The demo checks a file on the server; the browser does not poll. It also emits a named heartbeat and closes after 20 seconds, so the receiver can reconnect and read the current state.",
+        "file",
+        false,
+        "eventos.php"
+      ],
+      [
+        "4. Read the fragment from resumen.php",
+        "Return only the HTML that belongs in the live block. In production, enforce authorization both here and when subscribing, and keep the save endpoint protected. This demo accepts loopback only; do not expose it through a public proxy.",
+        "file",
+        false,
+        "resumen.php"
+      ],
+      [
+        "Shared state in ficha.php",
+        "The demo stores only sample state outside the web root and locks reads and writes. Keep your own data store in an existing app. A PHP-FPM stream holds a worker while connected; check buffering and worker capacity before using this pattern at scale.",
+        "file",
+        false,
+        "ficha.php"
+      ],
+      [
         "Replace a fragment",
         "SSE is the default. The fragment is read on connection and reconnection as well as on messages. Choose a read-only container; replace skips editors and emits kumbia:channel-stale. The cancelable kumbia:channel-before-update event lets the app protect other drafts.",
         "<section data-ch=\"replace, /chat/sse?ch=sheet_42, /sheets/summary/42\">Sheet summary</section>",
