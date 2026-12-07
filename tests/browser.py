@@ -244,6 +244,7 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		waitFor("eye follows the text color in light mode", eye_color + """ && getComputedStyle(document.querySelector('button[aria-controls=passphrase]'), '::before').backgroundColor !== eyeDark""")
 		run("document.documentElement.dataset.theme = 'dark'")
 
+		run("window.fieldFrame = (e) => {const c=getComputedStyle(e); return [c.borderColor,c.borderWidth,c.boxShadow,c.outlineStyle,c.outlineWidth].join('|');}; window.passphraseFrame=fieldFrame(document.querySelector('#passphrase'));")
 		cdp("Page.bringToFront")
 		cdp("Emulation.setFocusEmulationEnabled", enabled=True)
 		run("document.querySelector('#passphrase').scrollIntoView({block:'center', behavior:'instant'})")
@@ -255,11 +256,7 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		cdp("Input.dispatchMouseEvent", type="mousePressed", x=x, y=y, button="left", clickCount=1)
 		cdp("Input.dispatchMouseEvent", type="mouseReleased", x=x, y=y, button="left", clickCount=1)
 		waitFor("KumbiaCSS floats the label on focus", "parseFloat(getComputedStyle(window.caption).top) < 0 && document.activeElement.id === 'passphrase'")
-		waitFor("focused passphrase has one visible border", """(() => {
-			const style = getComputedStyle(document.activeElement);
-			return style.outlineStyle === 'none' && style.boxShadow === 'none'
-				&& style.borderTopWidth === '1px' && style.borderTopColor !== 'rgba(0, 0, 0, 0)';
-		})()""")
+		waitFor("passphrase keeps its border and shadow on focus", "document.activeElement.id === 'passphrase' && fieldFrame(document.activeElement) === passphraseFrame")
 		cdp('Input.dispatchKeyEvent', type='rawKeyDown', key='Tab', code='Tab', windowsVirtualKeyCode=9)
 		cdp('Input.dispatchKeyEvent', type='keyUp', key='Tab', code='Tab', windowsVirtualKeyCode=9)
 		waitFor("the eye retains its own visible keyboard focus", """(() => {
