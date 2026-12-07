@@ -63,19 +63,19 @@
 	margin: 0;
 }
 
-[data-doc-layout] pre :is([data-token=tag], [data-token=keyword], [data-token=boolean], [data-token=constant], [data-token=number]) {
+[data-doc-layout] code[data-language] :is([data-token=tag], [data-token=keyword], [data-token=boolean], [data-token=constant], [data-token=number]) {
 	color: #ffa9d1;
 }
 
-[data-doc-layout] pre :is([data-token=attr-name], [data-token=property], [data-token=function], [data-token=class-name]) {
+[data-doc-layout] code[data-language] :is([data-token=attr-name], [data-token=property], [data-token=function], [data-token=class-name]) {
 	color: #9edbff;
 }
 
-[data-doc-layout] pre :is([data-token=attr-value], [data-token=string], [data-token=template-string], [data-token=regex]) {
+[data-doc-layout] code[data-language] :is([data-token=attr-value], [data-token=string], [data-token=template-string], [data-token=regex]) {
 	color: #c4e793;
 }
 
-[data-doc-layout] pre :is([data-token=comment], [data-token=punctuation], [data-token=operator]) {
+[data-doc-layout] code[data-language] :is([data-token=comment], [data-token=punctuation], [data-token=operator]) {
 	color: #b7c1ce;
 }
 

@@ -26,14 +26,14 @@ def layout(title, slug, body):
 		f'<li><a href="/contents/{key}.html"' + (' aria-current="page"' if key == slug else '') + f'>{escape(label)}</a></li>'
 		for label, key, *_ in sections
 	)
-	style_version = "26120708-wrap"
+	style_version = "26120709-wrap"
 	return f'''<!doctype html>
 <html lang="en" data-color="yellow" data-theme="dark">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{escape(title)} | KumbiaJS</title>
-	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120708">
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120709">
 	<link rel="stylesheet" href="/css/docs.css?v={style_version}">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/{filename}" defer></script>
@@ -104,7 +104,7 @@ for title, slug, intro, examples in sections:
 		colored = highlight(source, language)
 		fence = '`' * max([3, *(len(part) + 1 for part in re.findall(r'`+', source))])
 		reference.extend([fence + language, source.rstrip('\n'), fence, ''])
-		body.append(f'<details><summary>{nav_label}</summary><pre><code>{colored}</code></pre></details>')
+		body.append(f'<details><summary>{nav_label}</summary><code data-language="{language}">{colored}</code></details>')
 	if slug == 'introduction':
 			body.append('<p>Previous 3.x: <a download href="/javascript/kumbia-3.0.0.js">KumbiaJS 3.0.0</a>. Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>')
 	page = layout(title, slug, '\n'.join(body))

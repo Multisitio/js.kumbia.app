@@ -169,10 +169,12 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 				&& document.documentElement.scrollWidth <= 391;
 		})()""")
 		waitFor("HTML source is colored without a browser highlighter", r"""(() => {
-			const code = document.querySelector('details[open] pre code')
+			const code = document.querySelector('details[open] > code[data-language]')
 			return code.textContent.includes('<input type="search" data-ajax="search, #live-result, /demos/fragment.php?kind=search"')
 				&& new Set(Array.from(code.querySelectorAll('[data-token]'), el => getComputedStyle(el).color)).size > 2
 				&& !code.querySelector('[style], [class]')
+				&& getComputedStyle(code).whiteSpace === 'pre-wrap'
+				&& code.scrollWidth <= code.clientWidth
 		})()""")
 		viewport(1100, 900, False)
 		waitFor("live example keeps its desktop inset", "getComputedStyle(document.querySelector('[data-live-example]')).paddingInlineStart === '20px'")

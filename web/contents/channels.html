@@ -4,8 +4,8 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Channels | KumbiaJS</title>
-	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120708">
-	<link rel="stylesheet" href="/css/docs.css?v=26120708-wrap">
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120709">
+	<link rel="stylesheet" href="/css/docs.css?v=26120709-wrap">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/kumbia-3.1.0.js" defer></script>
 </head>
@@ -35,7 +35,7 @@
 <p><a role="button" download href="/kumbia-channel-demo.zip">Download the PHP + KumbiaJS demo</a></p>
 <hr><h2>Run the complete demo</h2><p>Unzip into the document root of a local Apache with PHP 8.1 or later. Open http://localhost/ficha-demo/ in two tabs, change the state and press Save. Both tabs update without reloading. The included JS is 3.1.0. Use a server that can handle concurrent requests and flush SSE; not the single-worker PHP development server.</p>
 <hr><h2>1. Subscribe in index.php</h2><p>The first URL in data-ch is the SSE stream. The second URL is the HTML fragment to refresh. The editor stays outside the live block.</p>
-<details><summary>View index.php</summary><pre><code><span data-token="comment">&lt;?php</span>
+<details><summary>View index.php</summary><code data-language="php"><span data-token="comment">&lt;?php</span>
 <span data-token="keyword">require</span> __DIR__ <span data-token="punctuation">.</span> <span data-token="string">'/ficha.php'</span><span data-token="punctuation">;</span>
 
 <span data-token="property">session_start</span><span data-token="punctuation">();</span>
@@ -71,9 +71,9 @@
 	&lt;/main&gt;
 &lt;/body&gt;
 &lt;/html&gt;
-</code></pre></details>
+</code></details>
 <hr><h2>2. Publish from guardar.php</h2><p>The POST validates the request. When the state changes, the shared file commits the new state and revision before returning the fragment. In an existing app, publish only after your database commit.</p>
-<details><summary>View guardar.php</summary><pre><code><span data-token="comment">&lt;?php</span>
+<details><summary>View guardar.php</summary><code data-language="php"><span data-token="comment">&lt;?php</span>
 <span data-token="keyword">require</span> __DIR__ <span data-token="punctuation">.</span> <span data-token="string">'/ficha.php'</span><span data-token="punctuation">;</span>
 
 <span data-token="keyword">if</span> <span data-token="punctuation">(</span><span data-token="property">$_SERVER</span><span data-token="punctuation">[</span><span data-token="string">'REQUEST_METHOD'</span><span data-token="punctuation">]</span> <span data-token="punctuation">!==</span> <span data-token="string">'POST'</span><span data-token="punctuation">)</span> <span data-token="punctuation">{</span>
@@ -97,9 +97,9 @@
 
 <span data-token="comment">// The newer revision signals a committed change to eventos.php.
 </span><span data-token="keyword">echo</span> resumen<span data-token="punctuation">(</span>ficha<span data-token="punctuation">(</span><span data-token="property">$estado</span><span data-token="punctuation">));</span>
-</code></pre></details>
+</code></details>
 <hr><h2>3. Stream from eventos.php</h2><p>The stream sends a revision notice, never the whole record. The demo checks a file on the server; the browser does not poll. It also emits a named heartbeat and closes after 20 seconds, so the receiver can reconnect and read the current state.</p>
-<details><summary>View eventos.php</summary><pre><code><span data-token="comment">&lt;?php</span>
+<details><summary>View eventos.php</summary><code data-language="php"><span data-token="comment">&lt;?php</span>
 <span data-token="keyword">require</span> __DIR__ <span data-token="punctuation">.</span> <span data-token="string">'/ficha.php'</span><span data-token="punctuation">;</span>
 
 <span data-token="keyword">if</span> <span data-token="punctuation">((</span><span data-token="property">$_GET</span><span data-token="punctuation">[</span><span data-token="string">'ch'</span><span data-token="punctuation">]</span> <span data-token="punctuation">?</span><span data-token="punctuation">?</span> <span data-token="string">''</span><span data-token="punctuation">)</span> <span data-token="punctuation">!==</span> <span data-token="string">'ficha_42'</span><span data-token="punctuation">)</span> <span data-token="punctuation">{</span>
@@ -136,16 +136,16 @@
 	<span data-token="punctuation">}</span>
 	<span data-token="property">usleep</span><span data-token="punctuation">(</span><span data-token="number">200</span>_000<span data-token="punctuation">);</span>
 <span data-token="punctuation">}</span>
-</code></pre></details>
+</code></details>
 <hr><h2>4. Read the fragment from resumen.php</h2><p>Return only the HTML that belongs in the live block. In production, enforce authorization both here and when subscribing, and keep the save endpoint protected. This demo accepts loopback only; do not expose it through a public proxy.</p>
-<details><summary>View resumen.php</summary><pre><code><span data-token="comment">&lt;?php</span>
+<details><summary>View resumen.php</summary><code data-language="php"><span data-token="comment">&lt;?php</span>
 <span data-token="keyword">require</span> __DIR__ <span data-token="punctuation">.</span> <span data-token="string">'/ficha.php'</span><span data-token="punctuation">;</span>
 
 <span data-token="property">header</span><span data-token="punctuation">(</span><span data-token="string">'Cache-Control: no-store'</span><span data-token="punctuation">);</span>
 <span data-token="keyword">echo</span> resumen<span data-token="punctuation">(</span>ficha<span data-token="punctuation">());</span>
-</code></pre></details>
+</code></details>
 <hr><h2>Shared state in ficha.php</h2><p>The demo stores only sample state outside the web root and locks reads and writes. Keep your own data store in an existing app. A PHP-FPM stream holds a worker while connected; check buffering and worker capacity before using this pattern at scale.</p>
-<details><summary>View ficha.php</summary><pre><code><span data-token="comment">&lt;?php</span>
+<details><summary>View ficha.php</summary><code data-language="php"><span data-token="comment">&lt;?php</span>
 <span data-token="keyword">declare</span><span data-token="punctuation">(</span>strict_types<span data-token="punctuation">=</span><span data-token="number">1</span><span data-token="punctuation">);</span>
 
 <span data-token="comment">// Allow only the local machine. This is a demo, not application authorization.
@@ -182,13 +182,13 @@
 <span data-token="punctuation">{</span>
 	<span data-token="keyword">return</span> <span data-token="string">'&lt;p&gt;State: &lt;strong&gt;'</span> <span data-token="punctuation">.</span> <span data-token="property">htmlspecialchars</span><span data-token="punctuation">(</span><span data-token="property">$data</span><span data-token="punctuation">[</span><span data-token="string">'estado'</span><span data-token="punctuation">],</span> ENT_QUOTES<span data-token="punctuation">,</span> <span data-token="string">'UTF-8'</span><span data-token="punctuation">)</span> <span data-token="punctuation">.</span> <span data-token="string">'&lt;/strong&gt;&lt;/p&gt;'</span><span data-token="punctuation">;</span>
 <span data-token="punctuation">}</span>
-</code></pre></details>
+</code></details>
 <hr><h2>Replace a fragment</h2><p>SSE is the default. The fragment is read on connection and reconnection as well as on messages. Choose a read-only container; replace skips editors and emits kumbia:channel-stale. The cancelable kumbia:channel-before-update event lets the app protect other drafts.</p>
-<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">section</span> <span data-token="attribute">data-ch</span><span data-token="punctuation">=</span><span data-token="string">"replace, /chat/sse?ch=sheet_42, /sheets/summary/42"</span><span data-token="punctuation">&gt;</span>Sheet summary<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">section</span><span data-token="punctuation">&gt;</span></code></pre></details>
+<details><summary>View HTML</summary><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">section</span> <span data-token="attribute">data-ch</span><span data-token="punctuation">=</span><span data-token="string">"replace, /chat/sse?ch=sheet_42, /sheets/summary/42"</span><span data-token="punctuation">&gt;</span>Sheet summary<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">section</span><span data-token="punctuation">&gt;</span></code></details>
 <hr><h2>Use WebSocket</h2><p>Pass ws as the last argument. A relative URL uses WebSocket on this host. Both transports reconnect with bounded backoff. If the server publishes heartbeats, set channelIdleMs through Kumbia.config to a timeout longer than the heartbeat interval: SSE uses a named heartbeat event, WebSocket uses a JSON object with type heartbeat. There is no polling.</p>
-<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">section</span> <span data-token="attribute">data-ch</span><span data-token="punctuation">=</span><span data-token="string">"replace, /chat/ws?ch=sheet_42, /sheets/summary/42, ws"</span><span data-token="punctuation">&gt;</span>Sheet summary<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">section</span><span data-token="punctuation">&gt;</span></code></pre></details>
+<details><summary>View HTML</summary><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">section</span> <span data-token="attribute">data-ch</span><span data-token="punctuation">=</span><span data-token="string">"replace, /chat/ws?ch=sheet_42, /sheets/summary/42, ws"</span><span data-token="punctuation">&gt;</span>Sheet summary<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">section</span><span data-token="punctuation">&gt;</span></code></details>
 <hr><h2>Append items</h2><p>Incoming JSON must contain a same-origin url matching the declared path. End the declared path with a slash to allow its descendants. No automatic replay: For a chat log, keep the cursor in the app and recover missed items on kumbia:channel-open (detail.reconnected). The event stream carries change notices, not private records. For private data authorize stream subscriptions as well as requests for the fragment. Keep access checks on the server for both the channel and fragments.</p>
-<details><summary>View HTML</summary><pre><code><span data-token="punctuation">&lt;</span><span data-token="tag">section</span> <span data-token="attribute">data-ch</span><span data-token="punctuation">=</span><span data-token="string">"append, /chat/sse?ch=room_42, /messages/42/"</span><span data-token="punctuation">&gt;</span>Messages<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">section</span><span data-token="punctuation">&gt;</span></code></pre></details>
+<details><summary>View HTML</summary><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">section</span> <span data-token="attribute">data-ch</span><span data-token="punctuation">=</span><span data-token="string">"append, /chat/sse?ch=room_42, /messages/42/"</span><span data-token="punctuation">&gt;</span>Messages<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">section</span><span data-token="punctuation">&gt;</span></code></details>
 			</section>
 		</section>
 		<footer><p>KumbiaJS 3.1.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>

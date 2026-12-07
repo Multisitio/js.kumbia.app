@@ -42,4 +42,4 @@
 
 - Generate the sitemap and Markdown reference from the same public documentation records and published version. A guide-only update must not change any runtime download.
 
-- Display example source as pre > code, including in accordions. Rely on KumbiaCSS for wrapping; no local white-space or overflow override.
+- Display example source as a standalone code[data-language], including in accordions. Rely on KumbiaCSS for wrapping; no local white-space or overflow override.
