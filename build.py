@@ -20,7 +20,7 @@ def layout(title, slug, body):
 		f'<li><a href="/contents/{key}.html"' + (' aria-current="page"' if key == slug else '') + f'>{escape(label)}</a></li>'
 		for label, key, *_ in sections
 	)
-	style_version = "2600-pygments-eye-color" if slug == "actions" else "2600-pygments"
+	style_version = "2600-pygments-eye-focus" if slug == "actions" else "2600-pygments"
 	return f'''<!doctype html>
 <html lang="en" data-color="green" data-theme="dark">
 <head>

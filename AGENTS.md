@@ -28,3 +28,5 @@
 - Use the KumbiaCSS floating label pattern for text fields: span first, editable input with a placeholder in the label, and any separate button outside the label. Verify empty, focused and populated states.
 
 - Monochrome decorative icons match the field's theme text token. Check both light and dark themes; do not hardcode gray in visible icon paint.
+
+- For the joined Passphrase demo, use the existing border for input focus, not a second outline over its shadow. Keep keyboard focus on the eye visible. Verify both controls in the rendered page.

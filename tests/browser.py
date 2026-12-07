@@ -255,6 +255,17 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		cdp("Input.dispatchMouseEvent", type="mousePressed", x=x, y=y, button="left", clickCount=1)
 		cdp("Input.dispatchMouseEvent", type="mouseReleased", x=x, y=y, button="left", clickCount=1)
 		waitFor("KumbiaCSS floats the label on focus", "parseFloat(getComputedStyle(window.caption).top) < 0 && document.activeElement.id === 'passphrase'")
+		waitFor("focused passphrase has one visible border", """(() => {
+			const style = getComputedStyle(document.activeElement);
+			return style.outlineStyle === 'none' && style.boxShadow === 'none'
+				&& style.borderTopWidth === '1px' && style.borderTopColor !== 'rgba(0, 0, 0, 0)';
+		})()""")
+		cdp('Input.dispatchKeyEvent', type='rawKeyDown', key='Tab', code='Tab', windowsVirtualKeyCode=9)
+		cdp('Input.dispatchKeyEvent', type='keyUp', key='Tab', code='Tab', windowsVirtualKeyCode=9)
+		waitFor("the eye retains its own visible keyboard focus", """(() => {
+			const eye = document.querySelector('button[aria-controls=passphrase]');
+			return document.activeElement === eye && getComputedStyle(eye).outlineStyle !== 'none';
+		})()""")
 		run("document.querySelector('#passphrase').blur()")
 		run("""(() => {
 			const field = document.querySelector('#passphrase');
