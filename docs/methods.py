@@ -41,11 +41,12 @@ class Methods:
 	def url(slug):
 		return '/contents/' + slug + '.html'
 
-	def link(self, label, slug, mark='', current=False):
+	def link(self, label, slug, mark='', current=False, expanded=None):
 		icon = f'<span aria-hidden="true">{mark}</span> ' if mark else ''
 		active = ' aria-current="page"' if current else ''
 		spoken = f' aria-label="{escape(label, quote=True)}"' if 'buildUrlWithSegment' in label else ''
-		return f'<a href="{self.url(slug)}"{active}{spoken}>{icon}{inline_label(label)}</a>'
+		disclosure = f' aria-expanded="{str(expanded).lower()}"' if expanded is not None else ''
+		return f'<a href="{self.url(slug)}"{active}{spoken}{disclosure}>{icon}{inline_label(label)}</a>'
 
 	def navigation(self, current):
 		items = []
@@ -56,14 +57,14 @@ class Methods:
 				items.append(f'<li><a href="/"{active}><span aria-hidden="true">⮞</span> {escape(title)}</a></li>')
 				items.append('<li><a href="/#quick-start"><span aria-hidden="true">⮞</span> Start in 2 minutes</a></li>')
 			elif children:
-				opened = ' open' if slug == current or any(e['slug'] == current for e in children) else ''
-				items.append(f'<li><details name="reference-menu"{opened}>')
-				items.append(f'<summary><span aria-hidden="true">⮞</span> {escape(title)}</summary><ul>')
+				expanded = slug == current or any(e['slug'] == current for e in children)
+				items.append('<li>' + self.link(title, slug, '⮞', slug == current, expanded))
+				items.append('<ul>' if expanded else '<ul hidden>')
 				items.extend(
 					'<li>' + self.link(e['label'], e['slug'], '✦', e['slug'] == current) + '</li>'
 					for e in children
 				)
-				items.append('</ul></details></li>')
+				items.append('</ul></li>')
 		return '\n'.join(items)
 
 	def links(self, entries):

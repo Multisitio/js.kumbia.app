@@ -13,39 +13,16 @@
 	inline-size: min(280px, calc(100vw - 40px));
 }
 
-[data-doc-layout] > aside details {
-	inline-size: 100%;
-}
-
-[data-doc-layout] > aside :is(summary, a) {
+[data-doc-layout] > aside a {
 	align-content: center;
 	align-items: baseline;
 	display: grid;
 	grid-template-columns: max-content minmax(0, 1fr);
 }
 
-[data-doc-layout] > aside summary {
-	background: transparent;
-	border-radius: 20px 0 0 20px;
-	color: var(--color);
-	gap: 4px;
-	margin: 0 0 0 4px;
-	min-block-size: 40px;
-	padding: 0 24px;
-}
-
-[data-doc-layout] > aside summary:hover {
-	background: var(--background);
-}
-
-[data-doc-layout] > aside summary::after {
-	content: none;
-}
-
-[data-doc-layout] > aside details[open] > summary span {
+[data-doc-layout] > aside a[aria-expanded="true"] > span {
 	transform: rotate(90deg);
 }
-
 
 [data-doc-layout] > aside [aria-current="page"] {
 	background: var(--background);

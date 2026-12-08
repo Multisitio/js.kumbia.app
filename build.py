@@ -26,7 +26,7 @@ methods = Methods(root, sections)
 
 def layout(title, slug, body):
 	menu = methods.navigation(slug)
-	style_version = "261208-reference-menu"
+	style_version = "261208-reference-family-links"
 	return f'''<!doctype html>
 <html lang="en" data-color="yellow" data-theme="dark">
 <head>
