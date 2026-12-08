@@ -83,7 +83,7 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 			return downloads.includes('/javascript/kumbia-3.1.0.js') && downloads.includes('/javascript/kumbia-3.0.0.js') && downloads.includes('/javascript/kumbia.js')
 				&& !!document.querySelector('script[src="/javascript/kumbia-3.1.0.js"]');
 		})()""")
-		waitFor("desktop navigation", "getComputedStyle(document.querySelector('aside')).display!=='none' && document.querySelectorAll('aside li').length===10")
+		waitFor("desktop navigation", "getComputedStyle(document.querySelector('aside')).display!=='none' && document.querySelectorAll('aside > ul > li').length===10 && document.querySelectorAll('aside > ul > li > ul > li').length===50")
 		click("[data-effect^=toggle]")
 		waitFor("intro reveals one real element", "!document.querySelector('#hello').hidden")
 		viewport(390, 844, True)

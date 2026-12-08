@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-color="yellow" data-theme="dark">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>scroll.disconnect() | KumbiaJS</title>
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120715">
+	<link rel="stylesheet" href="/css/docs.css?v=26120709-wrap">
+	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
+	<script src="/javascript/kumbia-3.1.0.js" defer></script>
+</head>
+<body>
+	<nav aria-label="Site">
+		<a href="#aside-reference" data-doc-menu><img alt="" src="/img/icons/md/menu.svg" width="24" height="24">Menu</a>
+		<a href="/" data-doc-brand><img src="/img/kumbiajs.svg?v=261206-family" alt="KumbiaJS"><i>Declarative JavaScript framework</i></a>
+	</nav>
+	<main>
+		<section data-doc-layout aria-label="Documentation">
+			<aside id="aside-reference" aria-label="Reference">
+				<ul><li><a href="/contents/introduction.html"><span aria-hidden="true">⮞</span> Introduction</a>
+</li>
+<li><a href="/contents/ajax.html"><span aria-hidden="true">⮞</span> AJAX</a>
+<ul>
+<li><a href="/contents/data-ajax-replace.html"><span aria-hidden="true">✦</span> data-ajax: replace</a></li>
+<li><a href="/contents/data-ajax-append.html"><span aria-hidden="true">✦</span> data-ajax: append</a></li>
+<li><a href="/contents/data-ajax-prepend.html"><span aria-hidden="true">✦</span> data-ajax: prepend</a></li>
+<li><a href="/contents/data-field-keep.html"><span aria-hidden="true">✦</span> data-field: keep</a></li>
+</ul>
+</li>
+<li><a href="/contents/live-search.html"><span aria-hidden="true">⮞</span> Live search</a>
+<ul>
+<li><a href="/contents/data-ajax-search.html"><span aria-hidden="true">✦</span> data-ajax: search</a></li>
+</ul>
+</li>
+<li><a href="/contents/select.html"><span aria-hidden="true">⮞</span> Select</a>
+<ul>
+<li><a href="/contents/data-ajax-load.html"><span aria-hidden="true">✦</span> data-ajax: load</a></li>
+<li><a href="/contents/data-select-navigate.html"><span aria-hidden="true">✦</span> data-select: navigate</a></li>
+<li><a href="/contents/data-select-group.html"><span aria-hidden="true">✦</span> data-select: group</a></li>
+</ul>
+</li>
+<li><a href="/contents/effects.html"><span aria-hidden="true">⮞</span> Effects</a>
+<ul>
+<li><a href="/contents/data-effect-show.html"><span aria-hidden="true">✦</span> data-effect: show</a></li>
+<li><a href="/contents/data-effect-hide.html"><span aria-hidden="true">✦</span> data-effect: hide</a></li>
+<li><a href="/contents/data-effect-toggle.html"><span aria-hidden="true">✦</span> data-effect: toggle</a></li>
+<li><a href="/contents/data-effect-fade-out.html"><span aria-hidden="true">✦</span> data-effect: fade-out</a></li>
+<li><a href="/contents/data-effect-slide-down.html"><span aria-hidden="true">✦</span> data-effect: slide-down</a></li>
+</ul>
+</li>
+<li><a href="/contents/actions.html"><span aria-hidden="true">⮞</span> Actions</a>
+<ul>
+<li><a href="/contents/data-attr-set.html"><span aria-hidden="true">✦</span> data-attr: set</a></li>
+<li><a href="/contents/data-attr-toggle.html"><span aria-hidden="true">✦</span> data-attr: toggle</a></li>
+<li><a href="/contents/data-action-active.html"><span aria-hidden="true">✦</span> data-action: active</a></li>
+<li><a href="/contents/data-action-alert.html"><span aria-hidden="true">✦</span> data-action: alert</a></li>
+<li><a href="/contents/data-guard-confirm.html"><span aria-hidden="true">✦</span> data-guard: confirm</a></li>
+<li><a href="/contents/data-action-click.html"><span aria-hidden="true">✦</span> data-action: click</a></li>
+<li><a href="/contents/data-dom-clone-append.html"><span aria-hidden="true">✦</span> data-dom: clone-append</a></li>
+<li><a href="/contents/data-dom-remove.html"><span aria-hidden="true">✦</span> data-dom: remove</a></li>
+<li><a href="/contents/data-class-toggle.html"><span aria-hidden="true">✦</span> data-class: toggle</a></li>
+<li><a href="/contents/data-action-copy.html"><span aria-hidden="true">✦</span> data-action: copy</a></li>
+<li><a href="/contents/data-action-share.html"><span aria-hidden="true">✦</span> data-action: share</a></li>
+</ul>
+</li>
+<li><a href="/contents/channels.html"><span aria-hidden="true">⮞</span> Channels</a>
+<ul>
+<li><a href="/contents/data-ch-replace.html"><span aria-hidden="true">✦</span> data-ch: replace</a></li>
+<li><a href="/contents/data-ch-append.html"><span aria-hidden="true">✦</span> data-ch: append</a></li>
+</ul>
+</li>
+<li><a href="/contents/scroll.html"><span aria-hidden="true">⮞</span> Auto-scroll</a>
+<ul>
+<li><a href="/contents/data-scroll-follow.html"><span aria-hidden="true">✦</span> data-scroll: follow</a></li>
+<li><a href="/contents/data-dom-remove-id.html"><span aria-hidden="true">✦</span> data-dom: remove-id</a></li>
+</ul>
+</li>
+<li><a href="/contents/api.html"><span aria-hidden="true">⮞</span> JavaScript API</a>
+<ul>
+<li><a href="/contents/config.html"><span aria-hidden="true">✦</span> config()</a></li>
+<li><a href="/contents/use.html"><span aria-hidden="true">✦</span> use()</a></li>
+<li><a href="/contents/rescan.html"><span aria-hidden="true">✦</span> rescan()</a></li>
+<li><a href="/contents/destroy.html"><span aria-hidden="true">✦</span> destroy()</a></li>
+<li><a href="/contents/attr-get.html"><span aria-hidden="true">✦</span> attr.get()</a></li>
+<li><a href="/contents/attr-set.html"><span aria-hidden="true">✦</span> attr.set()</a></li>
+<li><a href="/contents/attr-toggle.html"><span aria-hidden="true">✦</span> attr.toggle()</a></li>
+<li><a href="/contents/utils-toQuery.html"><span aria-hidden="true">✦</span> utils.toQuery()</a></li>
+<li><a href="/contents/utils-fetch.html"><span aria-hidden="true">✦</span> utils.fetch()</a></li>
+<li><a href="/contents/utils-buildUrlWithSegment.html" aria-label="utils.buildUrlWithSegment()"><span aria-hidden="true">✦</span> utils.buildUrl<wbr>WithSegment()</a></li>
+<li><a href="/contents/utils-parseHTML.html"><span aria-hidden="true">✦</span> utils.parseHTML()</a></li>
+<li><a href="/contents/utils-on.html"><span aria-hidden="true">✦</span> utils.on()</a></li>
+<li><a href="/contents/fx-show.html"><span aria-hidden="true">✦</span> fx.show()</a></li>
+<li><a href="/contents/fx-hide.html"><span aria-hidden="true">✦</span> fx.hide()</a></li>
+<li><a href="/contents/fx-toggle.html"><span aria-hidden="true">✦</span> fx.toggle()</a></li>
+<li><a href="/contents/fx-fadeOut.html"><span aria-hidden="true">✦</span> fx.fadeOut()</a></li>
+<li><a href="/contents/fx-slideDown.html"><span aria-hidden="true">✦</span> fx.slideDown()</a></li>
+<li><a href="/contents/scroll-setup.html"><span aria-hidden="true">✦</span> scroll.setup()</a></li>
+<li><a href="/contents/scroll-scan.html"><span aria-hidden="true">✦</span> scroll.scan()</a></li>
+<li><a href="/contents/scroll-force.html"><span aria-hidden="true">✦</span> scroll.force()</a></li>
+<li><a href="/contents/scroll-disconnect.html" aria-current="page"><span aria-hidden="true">✦</span> scroll.disconnect()</a></li>
+<li><a href="/contents/kumbia-error.html"><span aria-hidden="true">✦</span> kumbia:error</a></li>
+</ul>
+</li>
+<li><a href="/contents/migration.html"><span aria-hidden="true">⮞</span> Migration</a>
+</li></ul>
+			</aside>
+			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
+			<section>
+				<h1><span aria-hidden="true">👉</span> scroll.disconnect()</h1>
+				<p>Stop observing a scroll container.</p>
+<p><a href="/contents/api.html"><span aria-hidden="true">⮞</span> JavaScript API</a></p>
+<h2 id="syntax">Syntax</h2>
+<code data-language="javascript">Kumbia<span data-token="punctuation">.</span>scroll<span data-token="punctuation">.</span>disconnect<span data-token="punctuation">(</span>element<span data-token="punctuation">)</span></code>
+<h2>Parameters</h2><p>element: container whose observer should stop.</p>
+<h2>Result</h2><p>Returns undefined. Unobserved containers are left alone.</p>
+<h2>Errors and notes</h2><p>Remove data-scroll before a later rescan if the element should stay detached from follow mode.</p>
+<h2 id="examples">Examples <span aria-hidden="true">👇</span></h2>
+<code data-language="javascript"><span data-token="keyword">const</span> log <span data-token="punctuation">=</span> <span data-token="property">document</span><span data-token="punctuation">.</span>querySelector<span data-token="punctuation">(</span><span data-token="string">"#log"</span><span data-token="punctuation">)</span><span data-token="punctuation">;</span>
+log<span data-token="punctuation">.</span>removeAttribute<span data-token="punctuation">(</span><span data-token="string">"data-scroll"</span><span data-token="punctuation">)</span><span data-token="punctuation">;</span>
+Kumbia<span data-token="punctuation">.</span>scroll<span data-token="punctuation">.</span>disconnect<span data-token="punctuation">(</span>log<span data-token="punctuation">)</span><span data-token="punctuation">;</span></code>
+<h2>See also</h2><ul><li><a href="/contents/scroll-force.html">scroll.force()</a></li><li><a href="/contents/kumbia-error.html">kumbia:error</a></li></ul>
+			</section>
+		</section>
+		<footer><p>KumbiaJS 3.1.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+	</main>
+</body>
+</html>

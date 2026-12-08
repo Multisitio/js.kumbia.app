@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-color="yellow" data-theme="dark">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>data-ajax: replace | KumbiaJS</title>
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120715">
+	<link rel="stylesheet" href="/css/docs.css?v=26120709-wrap">
+	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
+	<script src="/javascript/kumbia-3.1.0.js" defer></script>
+</head>
+<body>
+	<nav aria-label="Site">
+		<a href="#aside-reference" data-doc-menu><img alt="" src="/img/icons/md/menu.svg" width="24" height="24">Menu</a>
+		<a href="/" data-doc-brand><img src="/img/kumbiajs.svg?v=261206-family" alt="KumbiaJS"><i>Declarative JavaScript framework</i></a>
+	</nav>
+	<main>
+		<section data-doc-layout aria-label="Documentation">
+			<aside id="aside-reference" aria-label="Reference">
+				<ul><li><a href="/contents/introduction.html"><span aria-hidden="true">⮞</span> Introduction</a>
+</li>
+<li><a href="/contents/ajax.html"><span aria-hidden="true">⮞</span> AJAX</a>
+<ul>
+<li><a href="/contents/data-ajax-replace.html" aria-current="page"><span aria-hidden="true">✦</span> data-ajax: replace</a></li>
+<li><a href="/contents/data-ajax-append.html"><span aria-hidden="true">✦</span> data-ajax: append</a></li>
+<li><a href="/contents/data-ajax-prepend.html"><span aria-hidden="true">✦</span> data-ajax: prepend</a></li>
+<li><a href="/contents/data-field-keep.html"><span aria-hidden="true">✦</span> data-field: keep</a></li>
+</ul>
+</li>
+<li><a href="/contents/live-search.html"><span aria-hidden="true">⮞</span> Live search</a>
+<ul>
+<li><a href="/contents/data-ajax-search.html"><span aria-hidden="true">✦</span> data-ajax: search</a></li>
+</ul>
+</li>
+<li><a href="/contents/select.html"><span aria-hidden="true">⮞</span> Select</a>
+<ul>
+<li><a href="/contents/data-ajax-load.html"><span aria-hidden="true">✦</span> data-ajax: load</a></li>
+<li><a href="/contents/data-select-navigate.html"><span aria-hidden="true">✦</span> data-select: navigate</a></li>
+<li><a href="/contents/data-select-group.html"><span aria-hidden="true">✦</span> data-select: group</a></li>
+</ul>
+</li>
+<li><a href="/contents/effects.html"><span aria-hidden="true">⮞</span> Effects</a>
+<ul>
+<li><a href="/contents/data-effect-show.html"><span aria-hidden="true">✦</span> data-effect: show</a></li>
+<li><a href="/contents/data-effect-hide.html"><span aria-hidden="true">✦</span> data-effect: hide</a></li>
+<li><a href="/contents/data-effect-toggle.html"><span aria-hidden="true">✦</span> data-effect: toggle</a></li>
+<li><a href="/contents/data-effect-fade-out.html"><span aria-hidden="true">✦</span> data-effect: fade-out</a></li>
+<li><a href="/contents/data-effect-slide-down.html"><span aria-hidden="true">✦</span> data-effect: slide-down</a></li>
+</ul>
+</li>
+<li><a href="/contents/actions.html"><span aria-hidden="true">⮞</span> Actions</a>
+<ul>
+<li><a href="/contents/data-attr-set.html"><span aria-hidden="true">✦</span> data-attr: set</a></li>
+<li><a href="/contents/data-attr-toggle.html"><span aria-hidden="true">✦</span> data-attr: toggle</a></li>
+<li><a href="/contents/data-action-active.html"><span aria-hidden="true">✦</span> data-action: active</a></li>
+<li><a href="/contents/data-action-alert.html"><span aria-hidden="true">✦</span> data-action: alert</a></li>
+<li><a href="/contents/data-guard-confirm.html"><span aria-hidden="true">✦</span> data-guard: confirm</a></li>
+<li><a href="/contents/data-action-click.html"><span aria-hidden="true">✦</span> data-action: click</a></li>
+<li><a href="/contents/data-dom-clone-append.html"><span aria-hidden="true">✦</span> data-dom: clone-append</a></li>
+<li><a href="/contents/data-dom-remove.html"><span aria-hidden="true">✦</span> data-dom: remove</a></li>
+<li><a href="/contents/data-class-toggle.html"><span aria-hidden="true">✦</span> data-class: toggle</a></li>
+<li><a href="/contents/data-action-copy.html"><span aria-hidden="true">✦</span> data-action: copy</a></li>
+<li><a href="/contents/data-action-share.html"><span aria-hidden="true">✦</span> data-action: share</a></li>
+</ul>
+</li>
+<li><a href="/contents/channels.html"><span aria-hidden="true">⮞</span> Channels</a>
+<ul>
+<li><a href="/contents/data-ch-replace.html"><span aria-hidden="true">✦</span> data-ch: replace</a></li>
+<li><a href="/contents/data-ch-append.html"><span aria-hidden="true">✦</span> data-ch: append</a></li>
+</ul>
+</li>
+<li><a href="/contents/scroll.html"><span aria-hidden="true">⮞</span> Auto-scroll</a>
+<ul>
+<li><a href="/contents/data-scroll-follow.html"><span aria-hidden="true">✦</span> data-scroll: follow</a></li>
+<li><a href="/contents/data-dom-remove-id.html"><span aria-hidden="true">✦</span> data-dom: remove-id</a></li>
+</ul>
+</li>
+<li><a href="/contents/api.html"><span aria-hidden="true">⮞</span> JavaScript API</a>
+<ul>
+<li><a href="/contents/config.html"><span aria-hidden="true">✦</span> config()</a></li>
+<li><a href="/contents/use.html"><span aria-hidden="true">✦</span> use()</a></li>
+<li><a href="/contents/rescan.html"><span aria-hidden="true">✦</span> rescan()</a></li>
+<li><a href="/contents/destroy.html"><span aria-hidden="true">✦</span> destroy()</a></li>
+<li><a href="/contents/attr-get.html"><span aria-hidden="true">✦</span> attr.get()</a></li>
+<li><a href="/contents/attr-set.html"><span aria-hidden="true">✦</span> attr.set()</a></li>
+<li><a href="/contents/attr-toggle.html"><span aria-hidden="true">✦</span> attr.toggle()</a></li>
+<li><a href="/contents/utils-toQuery.html"><span aria-hidden="true">✦</span> utils.toQuery()</a></li>
+<li><a href="/contents/utils-fetch.html"><span aria-hidden="true">✦</span> utils.fetch()</a></li>
+<li><a href="/contents/utils-buildUrlWithSegment.html" aria-label="utils.buildUrlWithSegment()"><span aria-hidden="true">✦</span> utils.buildUrl<wbr>WithSegment()</a></li>
+<li><a href="/contents/utils-parseHTML.html"><span aria-hidden="true">✦</span> utils.parseHTML()</a></li>
+<li><a href="/contents/utils-on.html"><span aria-hidden="true">✦</span> utils.on()</a></li>
+<li><a href="/contents/fx-show.html"><span aria-hidden="true">✦</span> fx.show()</a></li>
+<li><a href="/contents/fx-hide.html"><span aria-hidden="true">✦</span> fx.hide()</a></li>
+<li><a href="/contents/fx-toggle.html"><span aria-hidden="true">✦</span> fx.toggle()</a></li>
+<li><a href="/contents/fx-fadeOut.html"><span aria-hidden="true">✦</span> fx.fadeOut()</a></li>
+<li><a href="/contents/fx-slideDown.html"><span aria-hidden="true">✦</span> fx.slideDown()</a></li>
+<li><a href="/contents/scroll-setup.html"><span aria-hidden="true">✦</span> scroll.setup()</a></li>
+<li><a href="/contents/scroll-scan.html"><span aria-hidden="true">✦</span> scroll.scan()</a></li>
+<li><a href="/contents/scroll-force.html"><span aria-hidden="true">✦</span> scroll.force()</a></li>
+<li><a href="/contents/scroll-disconnect.html"><span aria-hidden="true">✦</span> scroll.disconnect()</a></li>
+<li><a href="/contents/kumbia-error.html"><span aria-hidden="true">✦</span> kumbia:error</a></li>
+</ul>
+</li>
+<li><a href="/contents/migration.html"><span aria-hidden="true">⮞</span> Migration</a>
+</li></ul>
+			</aside>
+			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
+			<section>
+				<h1><span aria-hidden="true">👉</span> data-ajax: replace</h1>
+				<p>Load a fragment into an existing element without reloading the page.</p>
+<p><a href="/contents/ajax.html"><span aria-hidden="true">⮞</span> AJAX</a></p>
+<h2 id="syntax">Syntax</h2>
+<code data-language="html">data-ajax="replace, selector"</code>
+<h2>Parameters</h2><p>selector: target CSS selector. Set the request URL in href or form action.</p>
+<h2>Result</h2><p>Replaces the target’s contents. Links keep standard modified clicks; forms retain native validation.</p>
+<h2>Errors and notes</h2><p>Only use trusted, same-origin HTML. Protect writes on the server.</p>
+<h2 id="examples">Examples <span aria-hidden="true">👇</span></h2>
+<h3>Link: replace</h3>
+<p>A regular click loads a trusted fragment; modifier clicks and links targeting a new window remain native.</p>
+<fieldset data-live-example><legend>Live example</legend>
+<a href="/demos/fragment.php?kind=link" data-ajax="replace, #ajax-result">Load fragment</a>
+<p id="ajax-result" aria-live="polite">Waiting for the fragment.</p>
+</fieldset>
+<details><summary>View HTML</summary><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">a</span> <span data-token="attribute">href</span><span data-token="punctuation">=</span><span data-token="string">"/demos/fragment.php?kind=link"</span> <span data-token="attribute">data-ajax</span><span data-token="punctuation">=</span><span data-token="string">"replace, #ajax-result"</span><span data-token="punctuation">&gt;</span>Load fragment<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">a</span><span data-token="punctuation">&gt;</span>
+<span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"ajax-result"</span> <span data-token="attribute">aria-live</span><span data-token="punctuation">=</span><span data-token="string">"polite"</span><span data-token="punctuation">&gt;</span>Waiting for the fragment.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></details>
+<h3>Form: replace</h3>
+<p>A valid form submits with POST. The demo only echoes a value; it stores nothing. Try with the field empty, then press Enter.</p>
+<fieldset data-live-example><legend>Live example</legend>
+<form action="/demos/fragment.php" method="post" data-ajax="replace, #replace-result">
+	<label>Message <input name="message" maxlength="80" required></label>
+	<button type="submit">Replace result</button>
+</form>
+<p id="replace-result" aria-live="polite">Nothing submitted yet.</p>
+</fieldset>
+<details><summary>View HTML</summary><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">form</span> <span data-token="attribute">action</span><span data-token="punctuation">=</span><span data-token="string">"/demos/fragment.php"</span> <span data-token="attribute">method</span><span data-token="punctuation">=</span><span data-token="string">"post"</span> <span data-token="attribute">data-ajax</span><span data-token="punctuation">=</span><span data-token="string">"replace, #replace-result"</span><span data-token="punctuation">&gt;</span>
+	<span data-token="punctuation">&lt;</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>Message <span data-token="punctuation">&lt;</span><span data-token="tag">input</span> <span data-token="attribute">name</span><span data-token="punctuation">=</span><span data-token="string">"message"</span> <span data-token="attribute">maxlength</span><span data-token="punctuation">=</span><span data-token="string">"80"</span> <span data-token="attribute">required</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>
+	<span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"submit"</span><span data-token="punctuation">&gt;</span>Replace result<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
+<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">form</span><span data-token="punctuation">&gt;</span>
+<span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"replace-result"</span> <span data-token="attribute">aria-live</span><span data-token="punctuation">=</span><span data-token="string">"polite"</span><span data-token="punctuation">&gt;</span>Nothing submitted yet.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></details>
+<h3>Form: native GET and POST</h3>
+<p>The same form can query with GET or submit with POST. The pressed button can override method, action and encoding. Links and forms sent to another window keep their native behavior.</p>
+<fieldset data-live-example><legend>Live example</legend>
+<form action="/demos/fragment.php?kind=link" method="get" data-ajax="replace, #method-result">
+	<label>Message <input name="message" required></label>
+	<input type="hidden" name="kind" value="method">
+	<button type="submit" name="mode" value="search">Send GET</button>
+	<button type="submit" formmethod="post" name="mode" value="save">Send POST</button>
+</form>
+<p id="method-result" aria-live="polite">Waiting for the form.</p>
+</fieldset>
+<details><summary>View HTML</summary><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">form</span> <span data-token="attribute">action</span><span data-token="punctuation">=</span><span data-token="string">"/demos/fragment.php?kind=link"</span> <span data-token="attribute">method</span><span data-token="punctuation">=</span><span data-token="string">"get"</span> <span data-token="attribute">data-ajax</span><span data-token="punctuation">=</span><span data-token="string">"replace, #method-result"</span><span data-token="punctuation">&gt;</span>
+	<span data-token="punctuation">&lt;</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>Message <span data-token="punctuation">&lt;</span><span data-token="tag">input</span> <span data-token="attribute">name</span><span data-token="punctuation">=</span><span data-token="string">"message"</span> <span data-token="attribute">required</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>
+	<span data-token="punctuation">&lt;</span><span data-token="tag">input</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"hidden"</span> <span data-token="attribute">name</span><span data-token="punctuation">=</span><span data-token="string">"kind"</span> <span data-token="attribute">value</span><span data-token="punctuation">=</span><span data-token="string">"method"</span><span data-token="punctuation">&gt;</span>
+	<span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"submit"</span> <span data-token="attribute">name</span><span data-token="punctuation">=</span><span data-token="string">"mode"</span> <span data-token="attribute">value</span><span data-token="punctuation">=</span><span data-token="string">"search"</span><span data-token="punctuation">&gt;</span>Send GET<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
+	<span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"submit"</span> <span data-token="attribute">formmethod</span><span data-token="punctuation">=</span><span data-token="string">"post"</span> <span data-token="attribute">name</span><span data-token="punctuation">=</span><span data-token="string">"mode"</span> <span data-token="attribute">value</span><span data-token="punctuation">=</span><span data-token="string">"save"</span><span data-token="punctuation">&gt;</span>Send POST<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
+<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">form</span><span data-token="punctuation">&gt;</span>
+<span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"method-result"</span> <span data-token="attribute">aria-live</span><span data-token="punctuation">=</span><span data-token="string">"polite"</span><span data-token="punctuation">&gt;</span>Waiting for the form.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></details>
+<h2>See also</h2><ul><li><a href="/contents/data-ajax-append.html">data-ajax: append</a></li></ul>
+			</section>
+		</section>
+		<footer><p>KumbiaJS 3.1.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+	</main>
+</body>
+</html>

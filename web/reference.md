@@ -587,3 +587,1340 @@ Show, hide, toggle and animations now use data-effect. Active, alert, click, cop
 ### Selects and dynamic content
 
 Use group or navigate with data-select. Groups use data-group. Auto-scroll uses data-scroll="follow". Deferred removal uses data-dom="remove-id, native-id". No old spellings or aliases are interpreted.
+
+## data-ajax: replace
+
+[Web reference](https://js.kumbia.app/contents/data-ajax-replace.html)
+
+Load a fragment into an existing element without reloading the page.
+
+```html
+data-ajax="replace, selector"
+```
+
+**Parameters:** selector: target CSS selector. Set the request URL in href or form action.
+
+**Result:** Replaces the target’s contents. Links keep standard modified clicks; forms retain native validation.
+
+**Errors and notes:** Only use trusted, same-origin HTML. Protect writes on the server.
+
+### Examples
+
+#### Link: replace
+
+A regular click loads a trusted fragment; modifier clicks and links targeting a new window remain native.
+
+```html
+<a href="/demos/fragment.php?kind=link" data-ajax="replace, #ajax-result">Load fragment</a>
+<p id="ajax-result" aria-live="polite">Waiting for the fragment.</p>
+```
+
+#### Form: replace
+
+A valid form submits with POST. The demo only echoes a value; it stores nothing. Try with the field empty, then press Enter.
+
+```html
+<form action="/demos/fragment.php" method="post" data-ajax="replace, #replace-result">
+	<label>Message <input name="message" maxlength="80" required></label>
+	<button type="submit">Replace result</button>
+</form>
+<p id="replace-result" aria-live="polite">Nothing submitted yet.</p>
+```
+
+#### Form: native GET and POST
+
+The same form can query with GET or submit with POST. The pressed button can override method, action and encoding. Links and forms sent to another window keep their native behavior.
+
+```html
+<form action="/demos/fragment.php?kind=link" method="get" data-ajax="replace, #method-result">
+	<label>Message <input name="message" required></label>
+	<input type="hidden" name="kind" value="method">
+	<button type="submit" name="mode" value="search">Send GET</button>
+	<button type="submit" formmethod="post" name="mode" value="save">Send POST</button>
+</form>
+<p id="method-result" aria-live="polite">Waiting for the form.</p>
+```
+
+**See also:** [data-ajax: append](https://js.kumbia.app/contents/data-ajax-append.html)
+
+## data-ajax: append
+
+[Web reference](https://js.kumbia.app/contents/data-ajax-append.html)
+
+Submit a form and put the response after existing content.
+
+```html
+data-ajax="append, selector"
+```
+
+**Parameters:** selector: destination. The form’s action and method define the request.
+
+**Result:** Inserts the fragment as the last child of the target.
+
+**Errors and notes:** This mode handles forms, not links. Avoid duplicate IDs in the response.
+
+### Examples
+
+```html
+<form action="/demos/fragment.php" method="post" data-ajax="append, #append-result">
+	<button type="submit" name="message" value="Appended">Append item</button>
+</form>
+<p id="append-result" aria-live="polite"><span>First · </span></p>
+```
+
+**See also:** [data-ajax: replace](https://js.kumbia.app/contents/data-ajax-replace.html), [data-ajax: prepend](https://js.kumbia.app/contents/data-ajax-prepend.html)
+
+## data-ajax: prepend
+
+[Web reference](https://js.kumbia.app/contents/data-ajax-prepend.html)
+
+Submit a form and put the response before existing content.
+
+```html
+data-ajax="prepend, selector"
+```
+
+**Parameters:** selector: destination. The form’s action and method define the request.
+
+**Result:** Inserts the fragment as the first child of the target.
+
+**Errors and notes:** This mode handles forms, not links. Avoid duplicate IDs in the response.
+
+### Examples
+
+```html
+<form action="/demos/fragment.php" method="post" data-ajax="prepend, #prepend-result">
+	<button type="submit" name="message" value="Prepended">Prepend item</button>
+</form>
+<p id="prepend-result" aria-live="polite"><span>Last</span></p>
+```
+
+**See also:** [data-ajax: append](https://js.kumbia.app/contents/data-ajax-append.html), [data-field: keep](https://js.kumbia.app/contents/data-field-keep.html)
+
+## data-field: keep
+
+[Web reference](https://js.kumbia.app/contents/data-field-keep.html)
+
+Include a visually hidden control in a KumbiaJS form submission.
+
+```html
+data-field="keep"
+```
+
+**Parameters:** Put the attribute on an otherwise successful input, textarea or select.
+
+**Result:** Keeps the value in FormData even under hidden or .hide.
+
+**Errors and notes:** It does not override disabled, unnamed or unchecked controls. Native hidden inputs already submit.
+
+### Examples
+
+```html
+<form action="/demos/fragment.php" method="post" data-ajax="replace, #keep-result">
+	<label hidden><input name="message" value="Kept" data-field="keep"></label>
+	<button type="submit">Send the kept value</button>
+</form>
+<p id="keep-result" aria-live="polite">Waiting.</p>
+```
+
+**See also:** [data-ajax: prepend](https://js.kumbia.app/contents/data-ajax-prepend.html), [data-ajax: search](https://js.kumbia.app/contents/data-ajax-search.html)
+
+## data-ajax: search
+
+[Web reference](https://js.kumbia.app/contents/data-ajax-search.html)
+
+Send the search text as the user types.
+
+```html
+data-ajax="search, selector, url"
+```
+
+**Parameters:** selector: results container. url: same-origin endpoint receiving keywords.
+
+**Result:** Replaces the results with the latest response; older requests cannot overwrite it.
+
+**Errors and notes:** Return trusted HTML. The input event also covers paste.
+
+### Examples
+
+```html
+<label>Search creatures
+	<input type="search" data-ajax="search, #live-result, /demos/fragment.php?kind=search" autocomplete="off">
+</label>
+<ul id="live-result" aria-live="polite"><li>Enter a creature name.</li></ul>
+```
+
+**See also:** [data-field: keep](https://js.kumbia.app/contents/data-field-keep.html), [data-ajax: load](https://js.kumbia.app/contents/data-ajax-load.html)
+
+## data-ajax: load
+
+[Web reference](https://js.kumbia.app/contents/data-ajax-load.html)
+
+Load a fragment when a select changes.
+
+```html
+data-ajax="load, selector, base"
+```
+
+**Parameters:** selector: target. base: endpoint to which the option value is added as one path segment.
+
+**Result:** Replaces the target with the response. An empty value does nothing.
+
+**Errors and notes:** Use a same-origin URL and trusted server HTML.
+
+### Examples
+
+```html
+<label>Choose a color
+	<select data-ajax="load, #select-result, /demos/choice">
+		<option value="">Choose…</option>
+		<option value="green.html">Green</option>
+		<option value="blue.html">Blue</option>
+	</select>
+</label>
+<p id="select-result" aria-live="polite">No color selected.</p>
+```
+
+**See also:** [data-ajax: search](https://js.kumbia.app/contents/data-ajax-search.html), [data-select: navigate](https://js.kumbia.app/contents/data-select-navigate.html)
+
+## data-select: navigate
+
+[Web reference](https://js.kumbia.app/contents/data-select-navigate.html)
+
+Navigate using the selected option.
+
+```html
+data-select="navigate, base"
+```
+
+**Parameters:** base: base URL. The selected value becomes one path segment.
+
+**Result:** Opens the resulting same-origin page; empty options do nothing.
+
+**Errors and notes:** Use regular server routes and keep authorization on the server.
+
+### Examples
+
+```html
+<label>Go to a reference page
+	<select data-select="navigate, /contents">
+		<option value="">Choose…</option>
+		<option value="effects.html">Effects</option>
+		<option value="scroll.html">Auto-scroll</option>
+	</select>
+</label>
+```
+
+**See also:** [data-ajax: load](https://js.kumbia.app/contents/data-ajax-load.html), [data-select: group](https://js.kumbia.app/contents/data-select-group.html)
+
+## data-select: group
+
+[Web reference](https://js.kumbia.app/contents/data-select-group.html)
+
+Switch between groups without discarding input.
+
+```html
+data-select="group, selector"
+```
+
+**Parameters:** selector: CSS selector for the groups. Their data-group values match the option values.
+
+**Result:** Shows the matching group and hides the others.
+
+**Errors and notes:** Without a matching group, visibility stays unchanged.
+
+### Examples
+
+```html
+<label>Choose a format
+	<select data-select="group, [data-format-example]">
+		<option value="table">Board game</option>
+		<option value="role">Roleplaying</option>
+	</select>
+</label>
+<label data-format-example data-group="table">Board game <input></label>
+<label data-format-example data-group="role" hidden>Roleplaying game <input></label>
+```
+
+**See also:** [data-select: navigate](https://js.kumbia.app/contents/data-select-navigate.html), [data-effect: show](https://js.kumbia.app/contents/data-effect-show.html)
+
+## data-effect: show
+
+[Web reference](https://js.kumbia.app/contents/data-effect-show.html)
+
+Reveal a hidden element.
+
+```html
+data-effect="show[, selector]"
+```
+
+**Parameters:** selector: optional CSS selector. Omit it to target the trigger.
+
+**Result:** Clears hidden and the legacy hide class for matching elements.
+
+**Errors and notes:** A parent that remains hidden still controls visibility.
+
+### Examples
+
+```html
+<button type="button" data-effect="show, #message">Show</button>
+<p id="message" hidden>Hello.</p>
+```
+
+**See also:** [data-select: group](https://js.kumbia.app/contents/data-select-group.html), [data-effect: hide](https://js.kumbia.app/contents/data-effect-hide.html)
+
+## data-effect: hide
+
+[Web reference](https://js.kumbia.app/contents/data-effect-hide.html)
+
+Hide an element without removing it.
+
+```html
+data-effect="hide[, selector]"
+```
+
+**Parameters:** selector: optional CSS selector. Omit it to target the trigger.
+
+**Result:** Sets hidden on the target. Its content and values remain in the DOM.
+
+**Errors and notes:** Use data-dom: remove if the node should be removed.
+
+### Examples
+
+```html
+<button type="button" data-effect="hide, #message">Hide</button>
+<p id="message">This stays in the DOM.</p>
+```
+
+**See also:** [data-effect: show](https://js.kumbia.app/contents/data-effect-show.html), [data-effect: toggle](https://js.kumbia.app/contents/data-effect-toggle.html)
+
+## data-effect: toggle
+
+[Web reference](https://js.kumbia.app/contents/data-effect-toggle.html)
+
+Switch an element between hidden and visible.
+
+```html
+data-effect="toggle[, selector]"
+```
+
+**Parameters:** selector: optional CSS selector. Omit it to target the trigger.
+
+**Result:** Shows a hidden element or hides a visible one.
+
+**Errors and notes:** This switches visibility, not arbitrary attributes.
+
+### Examples
+
+```html
+<button type="button" data-effect="toggle, #message">Toggle</button>
+<p id="message" hidden>Hello.</p>
+```
+
+**See also:** [data-effect: hide](https://js.kumbia.app/contents/data-effect-hide.html), [data-effect: fade-out](https://js.kumbia.app/contents/data-effect-fade-out.html)
+
+## data-effect: fade-out
+
+[Web reference](https://js.kumbia.app/contents/data-effect-fade-out.html)
+
+Fade an element out before hiding it.
+
+```html
+data-effect="fade-out[, selector]"
+```
+
+**Parameters:** selector: optional CSS selector. Omit it to target the trigger.
+
+**Result:** Hides the target when the animation finishes.
+
+**Errors and notes:** The default is 200 ms; reduced motion uses the final state immediately.
+
+### Examples
+
+```html
+<button type="button" data-effect="fade-out, #message">Fade out</button>
+<button type="button" data-effect="show, #message">Reset</button>
+<p id="message">This fades out.</p>
+```
+
+**See also:** [data-effect: toggle](https://js.kumbia.app/contents/data-effect-toggle.html), [data-effect: slide-down](https://js.kumbia.app/contents/data-effect-slide-down.html)
+
+## data-effect: slide-down
+
+[Web reference](https://js.kumbia.app/contents/data-effect-slide-down.html)
+
+Reveal an element with a downward animation.
+
+```html
+data-effect="slide-down[, selector]"
+```
+
+**Parameters:** selector: optional CSS selector. Omit it to target the trigger.
+
+**Result:** Shows the target and animates its reveal.
+
+**Errors and notes:** Reduced motion shows it immediately.
+
+### Examples
+
+```html
+<button type="button" data-effect="slide-down, #message">Slide down</button>
+<button type="button" data-effect="hide, #message">Reset</button>
+<p id="message" hidden>This slides down.</p>
+```
+
+**See also:** [data-effect: fade-out](https://js.kumbia.app/contents/data-effect-fade-out.html), [data-attr: set](https://js.kumbia.app/contents/data-attr-set.html)
+
+## data-attr: set
+
+[Web reference](https://js.kumbia.app/contents/data-attr-set.html)
+
+Set a supported attribute on another element.
+
+```html
+data-attr="set, selector, name, value"
+```
+
+**Parameters:** selector: target. name: attribute. value: new string.
+
+**Result:** Updates the target attribute without replacing the element.
+
+**Errors and notes:** Writes are limited to title, supported ARIA attributes, and password/text input switching.
+
+### Examples
+
+```html
+<button type="button" data-attr="set, #message, title, Updated title">Set title</button>
+<p id="message">Hover here to see the title.</p>
+```
+
+**See also:** [data-effect: slide-down](https://js.kumbia.app/contents/data-effect-slide-down.html), [data-attr: toggle](https://js.kumbia.app/contents/data-attr-toggle.html)
+
+## data-attr: toggle
+
+[Web reference](https://js.kumbia.app/contents/data-attr-toggle.html)
+
+Switch an attribute between two strings.
+
+```html
+data-attr="toggle, selector, name, a, b"
+```
+
+**Parameters:** selector: target. name: attribute. a and b: the two permitted values.
+
+**Result:** Changes the same element. Password visibility preserves the typed value and selection.
+
+**Errors and notes:** The current value must match a or b. A password-toggle button with aria-pressed reflects whether the field is visible.
+
+### Examples
+
+```html
+<p data-field-group>
+	<label for="passphrase">
+		<span>Passphrase</span>
+		<input id="passphrase" type="password" placeholder=" " autocomplete="current-password">
+	</label>
+	<button type="button" data-attr="toggle, #passphrase, type, password, text" aria-controls="passphrase" aria-label="Show or hide passphrase" aria-pressed="false"></button>
+</p>
+```
+
+**See also:** [data-attr: set](https://js.kumbia.app/contents/data-attr-set.html), [data-action: active](https://js.kumbia.app/contents/data-action-active.html)
+
+## data-action: active
+
+[Web reference](https://js.kumbia.app/contents/data-action-active.html)
+
+Mark one control as current.
+
+```html
+data-action="active[, selector]"
+```
+
+**Parameters:** selector: optional group selector; otherwise uses the nearest nav, ul, ol or section.
+
+**Result:** Removes active and aria-current from the other matching controls and sets them on the trigger.
+
+**Errors and notes:** Scope the selector to this set of controls.
+
+### Examples
+
+```html
+<p><button type="button" data-nav-option aria-current="true" data-action="active, [data-nav-option]">First</button>
+<button type="button" data-nav-option data-action="active, [data-nav-option]">Second</button></p>
+```
+
+**See also:** [data-attr: toggle](https://js.kumbia.app/contents/data-attr-toggle.html), [data-action: alert](https://js.kumbia.app/contents/data-action-alert.html)
+
+## data-action: alert
+
+[Web reference](https://js.kumbia.app/contents/data-action-alert.html)
+
+Show a native browser alert.
+
+```html
+data-action="alert, message"
+```
+
+**Parameters:** message: text passed to the browser.
+
+**Result:** Displays the browser’s native alert dialog.
+
+**Errors and notes:** Use it only for information that needs immediate attention.
+
+### Examples
+
+```html
+<button type="button" data-action="alert, A native browser alert.">Show an alert</button>
+```
+
+**See also:** [data-action: active](https://js.kumbia.app/contents/data-action-active.html), [data-guard: confirm](https://js.kumbia.app/contents/data-guard-confirm.html)
+
+## data-guard: confirm
+
+[Web reference](https://js.kumbia.app/contents/data-guard-confirm.html)
+
+Ask for confirmation before an action runs.
+
+```html
+data-guard="confirm, message"
+```
+
+**Parameters:** message: text passed to the browser. Put the guard on the actionable element.
+
+**Result:** Proceeding runs the associated action; cancelling leaves its target unchanged.
+
+**Errors and notes:** Server-side authorization remains required for writes.
+
+### Examples
+
+```html
+<p><button type="button" data-guard="confirm, Hide the example?" data-effect="hide, #confirm-target">Confirm hiding</button>
+<button type="button" data-effect="show, #confirm-target">Reset</button></p>
+<p id="confirm-target">I stay visible if you cancel.</p>
+```
+
+**See also:** [data-action: alert](https://js.kumbia.app/contents/data-action-alert.html), [data-action: click](https://js.kumbia.app/contents/data-action-click.html)
+
+## data-action: click
+
+[Web reference](https://js.kumbia.app/contents/data-action-click.html)
+
+Activate an existing control.
+
+```html
+data-action="click, selector"
+```
+
+**Parameters:** selector: CSS selector for the control to activate.
+
+**Result:** Calls click on matching targets and avoids recursively triggering itself.
+
+**Errors and notes:** Use a real, accessible control as the target.
+
+### Examples
+
+```html
+<p><button type="button" data-action="click, #proxy-target">Proxy button</button>
+<button type="button" id="proxy-target" data-effect="toggle, #proxy-result">Original button</button></p>
+<p id="proxy-result" hidden>Both buttons reach the original action.</p>
+```
+
+**See also:** [data-guard: confirm](https://js.kumbia.app/contents/data-guard-confirm.html), [data-dom: clone-append](https://js.kumbia.app/contents/data-dom-clone-append.html)
+
+## data-dom: clone-append
+
+[Web reference](https://js.kumbia.app/contents/data-dom-clone-append.html)
+
+Clone one element and append it to a destination.
+
+```html
+data-dom="clone-append, source, selector"
+```
+
+**Parameters:** source: source selector. selector: destination selector.
+
+**Result:** Appends a deep clone. The original stays in place.
+
+**Errors and notes:** Do not clone unique IDs. KumbiaJS delegated actions still work in inserted markup.
+
+### Examples
+
+```html
+<button type="button" data-dom="clone-append, #clone-source li, #clone-list">Clone an item</button>
+<ul id="clone-source" hidden><li>New item <button type="button" data-dom="remove, parent">Remove</button></li></ul>
+<ul id="clone-list"><li>Original list entry</li></ul>
+```
+
+**See also:** [data-action: click](https://js.kumbia.app/contents/data-action-click.html), [data-dom: remove](https://js.kumbia.app/contents/data-dom-remove.html)
+
+## data-dom: remove
+
+[Web reference](https://js.kumbia.app/contents/data-dom-remove.html)
+
+Remove an element when the trigger is activated.
+
+```html
+data-dom="remove[, selector]"
+```
+
+**Parameters:** selector: optional CSS selector, parent, or parent parent. Omit it to remove the trigger.
+
+**Result:** Removes matching nodes from the DOM.
+
+**Errors and notes:** This is not a request to delete data on the server.
+
+### Examples
+
+```html
+<p>Temporary item <button type="button" data-dom="remove, parent">Remove</button></p>
+```
+
+**See also:** [data-dom: clone-append](https://js.kumbia.app/contents/data-dom-clone-append.html), [data-class: toggle](https://js.kumbia.app/contents/data-class-toggle.html)
+
+## data-class: toggle
+
+[Web reference](https://js.kumbia.app/contents/data-class-toggle.html)
+
+Toggle a CSS class without replacing the target.
+
+```html
+data-class="toggle, selector, name"
+```
+
+**Parameters:** selector: CSS selector; leave the field empty to target the trigger. name: class to toggle.
+
+**Result:** Adds the class if missing and removes it if present.
+
+**Errors and notes:** Use an existing class with a defined purpose.
+
+### Examples
+
+```html
+<button type="button" data-class="toggle, #class-target, hide">Toggle the hide class</button>
+<p id="class-target">Only a class changes.</p>
+```
+
+**See also:** [data-dom: remove](https://js.kumbia.app/contents/data-dom-remove.html), [data-action: copy](https://js.kumbia.app/contents/data-action-copy.html)
+
+## data-action: copy
+
+[Web reference](https://js.kumbia.app/contents/data-action-copy.html)
+
+Copy text to the clipboard.
+
+```html
+data-action="copy[, text]"
+```
+
+**Parameters:** text: optional text; a link’s href is used when omitted.
+
+**Result:** On success, emits kumbia:copy. The project can display its own confirmation.
+
+**Errors and notes:** Requires a secure context and clipboard support; failure emits kumbia:error.
+
+### Examples
+
+```html
+<button type="button" data-action="copy, https://js.kumbia.app/">Copy KumbiaJS link</button>
+```
+
+**See also:** [data-class: toggle](https://js.kumbia.app/contents/data-class-toggle.html), [data-action: share](https://js.kumbia.app/contents/data-action-share.html)
+
+## data-action: share
+
+[Web reference](https://js.kumbia.app/contents/data-action-share.html)
+
+Open native sharing for a link.
+
+```html
+data-action="share[, url]"
+```
+
+**Parameters:** url: an HTTP(S) URL; a link’s href is used when omitted.
+
+**Result:** On success, emits kumbia:share; cancellation stays silent.
+
+**Errors and notes:** Requires native Web Share support. Failure emits kumbia:error rather than silently copying.
+
+### Examples
+
+```html
+<button type="button" data-action="share, https://js.kumbia.app/">Share KumbiaJS link</button>
+```
+
+**See also:** [data-action: copy](https://js.kumbia.app/contents/data-action-copy.html), [data-ch: replace](https://js.kumbia.app/contents/data-ch-replace.html)
+
+## data-ch: replace
+
+[Web reference](https://js.kumbia.app/contents/data-ch-replace.html)
+
+Refresh a read-only region on channel notices and reconnects.
+
+```html
+data-ch="replace, stream, fragment[, sse or ws]"
+```
+
+**Parameters:** stream: subscription URL. fragment: same-origin HTML endpoint. Transport defaults to SSE.
+
+**Result:** Fetches the current state on connect, notice and reconnect. Updates replace the target’s contents.
+
+**Errors and notes:** Authorize both endpoints on the server. Existing editors are protected; see kumbia:channel-stale.
+
+### Examples
+
+#### Replace a fragment
+
+SSE is the default. The fragment is read on connection and reconnection as well as on messages. Choose a read-only container; replace skips editors and emits kumbia:channel-stale. The cancelable kumbia:channel-before-update event lets the app protect other drafts.
+
+```html
+<section data-ch="replace, /chat/sse?ch=sheet_42, /sheets/summary/42">Sheet summary</section>
+```
+
+#### Use WebSocket
+
+Pass ws as the last argument. A relative URL uses WebSocket on this host. Both transports reconnect with bounded backoff. If the server publishes heartbeats, set channelIdleMs through Kumbia.config to a timeout longer than the heartbeat interval: SSE uses a named heartbeat event, WebSocket uses a JSON object with type heartbeat. There is no polling.
+
+```html
+<section data-ch="replace, /chat/ws?ch=sheet_42, /sheets/summary/42, ws">Sheet summary</section>
+```
+
+**See also:** [data-action: share](https://js.kumbia.app/contents/data-action-share.html), [data-ch: append](https://js.kumbia.app/contents/data-ch-append.html)
+
+## data-ch: append
+
+[Web reference](https://js.kumbia.app/contents/data-ch-append.html)
+
+Append individual fragments when the channel announces them.
+
+```html
+data-ch="append, stream, route[, sse or ws]"
+```
+
+**Parameters:** stream: subscription URL. route: allowed same-origin fragment path. Optional transport defaults to SSE.
+
+**Result:** Accepts JSON with a matching url and appends the returned HTML.
+
+**Errors and notes:** Use a trailing slash for descendants. Reconnect does not replay missed items; recover from an application cursor.
+
+### Examples
+
+```html
+<section data-ch="append, /chat/sse?ch=room_42, /messages/42/">Messages</section>
+```
+
+**See also:** [data-ch: replace](https://js.kumbia.app/contents/data-ch-replace.html), [data-scroll: follow](https://js.kumbia.app/contents/data-scroll-follow.html)
+
+## data-scroll: follow
+
+[Web reference](https://js.kumbia.app/contents/data-scroll-follow.html)
+
+Keep a scrolling log at its newest entry.
+
+```html
+data-scroll="follow"
+```
+
+**Parameters:** Place the attribute on the scroll container.
+
+**Result:** New descendants cause the container to scroll to its end.
+
+**Errors and notes:** Use it for logs and streams, not containers the reader needs to browse at their own position.
+
+### Examples
+
+```html
+<button type="button" data-dom="clone-append, #log-source li, #example-log">Add a log entry</button>
+<ul id="log-source" hidden><li>A new message arrived.</li></ul>
+<ol id="example-log" data-demo-scroll data-scroll="follow" tabindex="0" aria-label="Example log">
+	<li>First entry</li>
+	<li>Another entry</li>
+	<li>Latest entry</li>
+</ol>
+```
+
+**See also:** [data-ch: append](https://js.kumbia.app/contents/data-ch-append.html), [data-dom: remove-id](https://js.kumbia.app/contents/data-dom-remove-id.html)
+
+## data-dom: remove-id
+
+[Web reference](https://js.kumbia.app/contents/data-dom-remove-id.html)
+
+Remove an existing node when a server fragment is inserted.
+
+```html
+data-dom="remove-id, native-id"
+```
+
+**Parameters:** native-id: the target’s ID, without the # prefix.
+
+**Result:** Removes the target and consumes the marker. It does not wait for a click.
+
+**Errors and notes:** Only include markers in trusted same-origin server fragments.
+
+### Examples
+
+#### Remove an element by ID
+
+Trusted server HTML can include a removal marker. It removes the target by its native id, then removes itself.
+
+```html
+<a href="/demos/fragment.php?kind=remove" data-ajax="replace, #remove-mount">Load a removal marker</a>
+<p id="demo-row">This row will be removed.</p>
+<p id="remove-mount" aria-live="polite">Waiting for the fragment.</p>
+```
+
+#### Fragment returned by the server
+
+```html
+<span data-dom="remove-id, demo-row"></span>
+```
+
+**See also:** [data-scroll: follow](https://js.kumbia.app/contents/data-scroll-follow.html), [config()](https://js.kumbia.app/contents/config.html)
+
+## config()
+
+[Web reference](https://js.kumbia.app/contents/config.html)
+
+Set options for future framework operations.
+
+```javascript
+Kumbia.config(options)
+```
+
+**Parameters:** options: debug, headers, credentials, cache or channelIdleMs.
+
+**Result:** Returns Kumbia for chaining.
+
+**Errors and notes:** Do not put secrets in frontend configuration. channelIdleMs must exceed an expected heartbeat interval.
+
+### Examples
+
+```javascript
+Kumbia.config({ debug: true });
+```
+
+**See also:** [data-dom: remove-id](https://js.kumbia.app/contents/data-dom-remove-id.html), [use()](https://js.kumbia.app/contents/use.html)
+
+## use()
+
+[Web reference](https://js.kumbia.app/contents/use.html)
+
+Initialize a plugin using the public API.
+
+```javascript
+Kumbia.use(plugin)
+```
+
+**Parameters:** plugin: function called with Kumbia, utils and fx.
+
+**Result:** Returns Kumbia. Non-functions are ignored.
+
+**Errors and notes:** Only load JavaScript you trust.
+
+### Examples
+
+```javascript
+Kumbia.use(function (kumbia) {
+\tconsole.log(kumbia.version);
+});
+```
+
+**See also:** [config()](https://js.kumbia.app/contents/config.html), [rescan()](https://js.kumbia.app/contents/rescan.html)
+
+## rescan()
+
+[Web reference](https://js.kumbia.app/contents/rescan.html)
+
+Start or restart the shared observers and delegated bindings.
+
+```javascript
+Kumbia.rescan()
+```
+
+**Parameters:** No parameters.
+
+**Result:** Returns Kumbia. Existing bindings are reused.
+
+**Errors and notes:** Ordinary DOM additions are observed automatically.
+
+### Examples
+
+```javascript
+Kumbia.rescan();
+```
+
+**See also:** [use()](https://js.kumbia.app/contents/use.html), [destroy()](https://js.kumbia.app/contents/destroy.html)
+
+## destroy()
+
+[Web reference](https://js.kumbia.app/contents/destroy.html)
+
+Stop the framework’s shared bindings, observers and channels.
+
+```javascript
+Kumbia.destroy()
+```
+
+**Parameters:** No parameters.
+
+**Result:** Returns undefined. A later rescan restarts the listeners.
+
+**Errors and notes:** It does not undo earlier changes to the DOM.
+
+### Examples
+
+```javascript
+Kumbia.destroy();
+Kumbia.rescan();
+```
+
+**See also:** [rescan()](https://js.kumbia.app/contents/rescan.html), [attr.get()](https://js.kumbia.app/contents/attr-get.html)
+
+## attr.get()
+
+[Web reference](https://js.kumbia.app/contents/attr-get.html)
+
+Read one attribute without modifying the element.
+
+```javascript
+Kumbia.attr.get(element, name)
+```
+
+**Parameters:** element: an Element. name: the HTML attribute name.
+
+**Result:** Returns the attribute string or null when absent.
+
+**Errors and notes:** Use the JavaScript API for reads; data-attr only provides set and toggle.
+
+### Examples
+
+```javascript
+console.log(Kumbia.attr.get(document.documentElement, "lang"));
+```
+
+**See also:** [destroy()](https://js.kumbia.app/contents/destroy.html), [attr.set()](https://js.kumbia.app/contents/attr-set.html)
+
+## attr.set()
+
+[Web reference](https://js.kumbia.app/contents/attr-set.html)
+
+Write an allowed attribute from JavaScript.
+
+```javascript
+Kumbia.attr.set(element, name, value)
+```
+
+**Parameters:** element: target. name: supported attribute. value: new string.
+
+**Result:** Returns the value it wrote.
+
+**Errors and notes:** Unsupported writes throw TypeError. See data-attr: set for the write policy.
+
+### Examples
+
+```javascript
+Kumbia.attr.set(document.body, "title", "KumbiaJS");
+```
+
+**See also:** [attr.get()](https://js.kumbia.app/contents/attr-get.html), [attr.toggle()](https://js.kumbia.app/contents/attr-toggle.html)
+
+## attr.toggle()
+
+[Web reference](https://js.kumbia.app/contents/attr-toggle.html)
+
+Alternate an allowed attribute between two values.
+
+```javascript
+Kumbia.attr.toggle(element, name, a, b)
+```
+
+**Parameters:** element: target. name: supported attribute. a and b: possible strings.
+
+**Result:** Returns the value it wrote.
+
+**Errors and notes:** Throws TypeError if the current value is not one of the alternatives or the write is unsupported.
+
+### Examples
+
+```javascript
+const button = document.createElement("button");
+button.setAttribute("aria-pressed", "false");
+console.log(Kumbia.attr.toggle(button, "aria-pressed", "false", "true"));
+```
+
+**See also:** [attr.set()](https://js.kumbia.app/contents/attr-set.html), [utils.toQuery()](https://js.kumbia.app/contents/utils-toQuery.html)
+
+## utils.toQuery()
+
+[Web reference](https://js.kumbia.app/contents/utils-toQuery.html)
+
+Build an encoded query string.
+
+```javascript
+Kumbia.utils.toQuery(params)
+```
+
+**Parameters:** params: input accepted by URLSearchParams.
+
+**Result:** Returns a string beginning with ? or an empty string.
+
+**Errors and notes:** It does not send a request.
+
+### Examples
+
+```javascript
+console.log(Kumbia.utils.toQuery({ page: 2 }));
+```
+
+**See also:** [attr.toggle()](https://js.kumbia.app/contents/attr-toggle.html), [utils.fetch()](https://js.kumbia.app/contents/utils-fetch.html)
+
+## utils.fetch()
+
+[Web reference](https://js.kumbia.app/contents/utils-fetch.html)
+
+Request HTML or a Response from a same-origin URL.
+
+```javascript
+Kumbia.utils.fetch(url, options = {})
+```
+
+**Parameters:** url: endpoint. options can include method, params, body, headers, signal and response.
+
+**Result:** Returns a promise for the response text, or Response when response is true.
+
+**Errors and notes:** Cross-origin URLs and redirects are rejected. In text mode, non-success HTTP status rejects the promise.
+
+### Examples
+
+```javascript
+const controller = new AbortController();
+const response = await Kumbia.utils.fetch("/demos/fragment.php?kind=link", {
+	response: true,
+	signal: controller.signal
+});
+```
+
+**See also:** [utils.toQuery()](https://js.kumbia.app/contents/utils-toQuery.html), [utils.buildUrlWithSegment()](https://js.kumbia.app/contents/utils-buildUrlWithSegment.html)
+
+## utils.buildUrlWithSegment()
+
+[Web reference](https://js.kumbia.app/contents/utils-buildUrlWithSegment.html)
+
+Append one encoded path segment to a URL.
+
+```javascript
+Kumbia.utils.buildUrlWithSegment(base, value)
+```
+
+**Parameters:** base: URL or relative path. value: segment to append.
+
+**Result:** Returns the absolute URL, or an empty string for an empty or dot segment.
+
+**Errors and notes:** Does not navigate or authorize the resulting URL.
+
+### Examples
+
+```javascript
+console.log(Kumbia.utils.buildUrlWithSegment("/demos/choice/", "green.html"));
+```
+
+**See also:** [utils.fetch()](https://js.kumbia.app/contents/utils-fetch.html), [utils.parseHTML()](https://js.kumbia.app/contents/utils-parseHTML.html)
+
+## utils.parseHTML()
+
+[Web reference](https://js.kumbia.app/contents/utils-parseHTML.html)
+
+Parse a trusted HTML fragment.
+
+```javascript
+Kumbia.utils.parseHTML(html)
+```
+
+**Parameters:** html: a string from a trusted source on your origin.
+
+**Result:** Returns a DocumentFragment. Active elements and inline handlers are removed.
+
+**Errors and notes:** Not a sanitizer. Never use it to insert untrusted user HTML.
+
+### Examples
+
+```javascript
+const fragment = Kumbia.utils.parseHTML("<p>Hello.</p>");
+console.log(fragment.textContent);
+```
+
+**See also:** [utils.buildUrlWithSegment()](https://js.kumbia.app/contents/utils-buildUrlWithSegment.html), [utils.on()](https://js.kumbia.app/contents/utils-on.html)
+
+## utils.on()
+
+[Web reference](https://js.kumbia.app/contents/utils-on.html)
+
+Delegate an event to matching controls.
+
+```javascript
+Kumbia.utils.on(type, selector, handler, root = document, signal)
+```
+
+**Parameters:** type: event name. selector: CSS selector. handler: callback. root and signal are optional.
+
+**Result:** Returns a function that detaches the listener; inside the callback, this is the matched element.
+
+**Errors and notes:** The match must belong to root. Keep the unsubscribe function for temporary listeners.
+
+### Examples
+
+```javascript
+const unsubscribe = Kumbia.utils.on("click", "button", function () {
+\tconsole.log(this.textContent);
+});
+// Call unsubscribe() when you no longer need the listener.
+```
+
+**See also:** [utils.parseHTML()](https://js.kumbia.app/contents/utils-parseHTML.html), [fx.show()](https://js.kumbia.app/contents/fx-show.html)
+
+## fx.show()
+
+[Web reference](https://js.kumbia.app/contents/fx-show.html)
+
+Show an element from JavaScript.
+
+```javascript
+Kumbia.fx.show(element)
+```
+
+**Parameters:** element: target Element.
+
+**Result:** Returns undefined; clears hidden.
+
+**Errors and notes:** For an HTML-only control use data-effect: show.
+
+### Examples
+
+```javascript
+const item = document.createElement("p");
+item.hidden = true;
+Kumbia.fx.show(item);
+```
+
+**See also:** [utils.on()](https://js.kumbia.app/contents/utils-on.html), [fx.hide()](https://js.kumbia.app/contents/fx-hide.html)
+
+## fx.hide()
+
+[Web reference](https://js.kumbia.app/contents/fx-hide.html)
+
+Hide an element from JavaScript.
+
+```javascript
+Kumbia.fx.hide(element)
+```
+
+**Parameters:** element: target Element.
+
+**Result:** Returns undefined; sets hidden without removing the element.
+
+**Errors and notes:** For an HTML-only control use data-effect: hide.
+
+### Examples
+
+```javascript
+const item = document.createElement("p");
+Kumbia.fx.hide(item);
+```
+
+**See also:** [fx.show()](https://js.kumbia.app/contents/fx-show.html), [fx.toggle()](https://js.kumbia.app/contents/fx-toggle.html)
+
+## fx.toggle()
+
+[Web reference](https://js.kumbia.app/contents/fx-toggle.html)
+
+Switch an element’s visibility from JavaScript.
+
+```javascript
+Kumbia.fx.toggle(element)
+```
+
+**Parameters:** element: target Element.
+
+**Result:** Returns undefined; switches between hidden and visible.
+
+**Errors and notes:** For an HTML-only control use data-effect: toggle.
+
+### Examples
+
+```javascript
+const item = document.createElement("p");
+Kumbia.fx.toggle(item);
+```
+
+**See also:** [fx.hide()](https://js.kumbia.app/contents/fx-hide.html), [fx.fadeOut()](https://js.kumbia.app/contents/fx-fadeOut.html)
+
+## fx.fadeOut()
+
+[Web reference](https://js.kumbia.app/contents/fx-fadeOut.html)
+
+Fade an element and then hide it.
+
+```javascript
+Kumbia.fx.fadeOut(element, ms = 200)
+```
+
+**Parameters:** element: target Element. ms: duration in milliseconds.
+
+**Result:** Returns undefined rather than an animation promise.
+
+**Errors and notes:** Reduced motion skips the animation.
+
+### Examples
+
+```javascript
+Kumbia.fx.fadeOut(document.querySelector("main"), 180);
+```
+
+**See also:** [fx.toggle()](https://js.kumbia.app/contents/fx-toggle.html), [fx.slideDown()](https://js.kumbia.app/contents/fx-slideDown.html)
+
+## fx.slideDown()
+
+[Web reference](https://js.kumbia.app/contents/fx-slideDown.html)
+
+Show an element with a downward reveal.
+
+```javascript
+Kumbia.fx.slideDown(element, ms = 200)
+```
+
+**Parameters:** element: target Element. ms: duration in milliseconds.
+
+**Result:** Returns undefined rather than an animation promise.
+
+**Errors and notes:** Reduced motion skips the animation.
+
+### Examples
+
+```javascript
+Kumbia.fx.slideDown(document.querySelector("main"), 180);
+```
+
+**See also:** [fx.fadeOut()](https://js.kumbia.app/contents/fx-fadeOut.html), [scroll.setup()](https://js.kumbia.app/contents/scroll-setup.html)
+
+## scroll.setup()
+
+[Web reference](https://js.kumbia.app/contents/scroll-setup.html)
+
+Observe a scroll container and follow new content.
+
+```javascript
+Kumbia.scroll.setup(element)
+```
+
+**Parameters:** element: scroll container.
+
+**Result:** Returns undefined. Sets up one observer per container and scrolls immediately.
+
+**Errors and notes:** The declarative alternative is data-scroll: follow.
+
+### Examples
+
+```javascript
+Kumbia.scroll.setup(document.querySelector("#log"));
+```
+
+**See also:** [fx.slideDown()](https://js.kumbia.app/contents/fx-slideDown.html), [scroll.scan()](https://js.kumbia.app/contents/scroll-scan.html)
+
+## scroll.scan()
+
+[Web reference](https://js.kumbia.app/contents/scroll-scan.html)
+
+Find existing declarative scroll containers.
+
+```javascript
+Kumbia.scroll.scan(root = document)
+```
+
+**Parameters:** root: optional Element or Document.
+
+**Result:** Returns undefined and sets up matching containers.
+
+**Errors and notes:** Ordinary inserted markup is scanned by the framework automatically.
+
+### Examples
+
+```javascript
+Kumbia.scroll.scan(document.querySelector("main"));
+```
+
+**See also:** [scroll.setup()](https://js.kumbia.app/contents/scroll-setup.html), [scroll.force()](https://js.kumbia.app/contents/scroll-force.html)
+
+## scroll.force()
+
+[Web reference](https://js.kumbia.app/contents/scroll-force.html)
+
+Scroll a container to the end on the next animation frame.
+
+```javascript
+Kumbia.scroll.force(element)
+```
+
+**Parameters:** element: connected scroll container.
+
+**Result:** Returns undefined. Requests for the same frame are coalesced.
+
+**Errors and notes:** It does not install an observer.
+
+### Examples
+
+```javascript
+Kumbia.scroll.force(document.querySelector("#log"));
+```
+
+**See also:** [scroll.scan()](https://js.kumbia.app/contents/scroll-scan.html), [scroll.disconnect()](https://js.kumbia.app/contents/scroll-disconnect.html)
+
+## scroll.disconnect()
+
+[Web reference](https://js.kumbia.app/contents/scroll-disconnect.html)
+
+Stop observing a scroll container.
+
+```javascript
+Kumbia.scroll.disconnect(element)
+```
+
+**Parameters:** element: container whose observer should stop.
+
+**Result:** Returns undefined. Unobserved containers are left alone.
+
+**Errors and notes:** Remove data-scroll before a later rescan if the element should stay detached from follow mode.
+
+### Examples
+
+```javascript
+const log = document.querySelector("#log");
+log.removeAttribute("data-scroll");
+Kumbia.scroll.disconnect(log);
+```
+
+**See also:** [scroll.force()](https://js.kumbia.app/contents/scroll-force.html), [kumbia:error](https://js.kumbia.app/contents/kumbia-error.html)
+
+## kumbia:error
+
+[Web reference](https://js.kumbia.app/contents/kumbia-error.html)
+
+Listen for a framework error on a control or its ancestor.
+
+```javascript
+element.addEventListener("kumbia:error", handler)
+```
+
+**Parameters:** handler: event listener. event.detail is the reported error.
+
+**Result:** The event bubbles from the relevant element.
+
+**Errors and notes:** Show a useful failure message without disclosing private request data.
+
+### Examples
+
+```javascript
+document.addEventListener("kumbia:error", function (event) {
+	console.error(event.detail);
+});
+```
+
+**See also:** [scroll.disconnect()](https://js.kumbia.app/contents/scroll-disconnect.html)

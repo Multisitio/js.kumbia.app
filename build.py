@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from docs.highlight import highlight
+from docs.methods import Methods, inline_label
 
 root = Path(__file__).resolve().parent
 web = root / 'web'
@@ -21,11 +22,10 @@ with ZipFile(web / 'kumbia-channel-demo.zip', 'w') as archive:
 sections = json.loads((root / 'docs/reference.json').read_text(encoding='utf-8'))
 (web / 'contents').mkdir(exist_ok=True)
 
+methods = Methods(root, sections)
+
 def layout(title, slug, body):
-	menu = '\n'.join(
-		f'<li><a href="/contents/{key}.html"' + (' aria-current="page"' if key == slug else '') + f'>{escape(label)}</a></li>'
-		for label, key, *_ in sections
-	)
+	menu = methods.navigation(slug)
 	style_version = "26120709-wrap"
 	return f'''<!doctype html>
 <html lang="en" data-color="yellow" data-theme="dark">
@@ -50,7 +50,7 @@ def layout(title, slug, body):
 			</aside>
 			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
 			<section>
-				<h1><span aria-hidden="true">👉</span> {escape(title)}</h1>
+				<h1><span aria-hidden="true">👉</span> {inline_label(title)}</h1>
 				{body}
 			</section>
 		</section>
@@ -112,6 +112,14 @@ for title, slug, intro, examples in sections:
 	if slug == 'introduction':
 		(web / 'index.html').write_text(page, encoding='utf-8', newline='\n')
 
+for entry in methods.entries:
+	address = base + methods.url(entry['slug'])
+	SubElement(SubElement(sitemap, 'url'), 'loc').text = address
+	body, markdown = methods.page(entry)
+	(web / address.removeprefix(base).lstrip('/')).write_text(
+		layout(entry['label'], entry['slug'], body), encoding='utf-8', newline='\n'
+	)
+	reference.extend(markdown)
 
 (web / 'reference.md').write_text('\n'.join(reference), encoding='utf-8', newline='\n')
 (web / 'sitemap.xml').write_bytes(tostring(sitemap, encoding='utf-8', xml_declaration=True) + b'\n')
