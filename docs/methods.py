@@ -51,15 +51,22 @@ class Methods:
 		items = []
 		for title, slug, *_ in self.sections:
 			children = self.groups[slug]
-			items.append('<li>' + self.link(title, slug, '⮞', slug == current))
-			if children:
-				items.append('<ul>')
+			if slug == 'introduction':
+				active = ' aria-current="page"' if slug == current else ''
+				items.append(f'<li><a href="/"{active}><span aria-hidden="true">⮞</span> {escape(title)}</a></li>')
+				items.append('<li><a href="/#quick-start"><span aria-hidden="true">⮞</span> Start in 2 minutes</a></li>')
+			elif children:
+				opened = ' open' if slug == current or any(e['slug'] == current for e in children) else ''
+				items.append(f'<li><details name="reference-menu"{opened}>')
+				items.append(f'<summary><span aria-hidden="true">⮞</span> {escape(title)}</summary><ul>')
+				items.append('<li>' + self.link('Overview', slug, '✦', slug == current) + '</li>')
 				items.extend(
-					'<li>' + self.link(entry['label'], entry['slug'], '✦', entry['slug'] == current) + '</li>'
-					for entry in children
+					'<li>' + self.link(e['label'], e['slug'], '✦', e['slug'] == current) + '</li>'
+					for e in children
 				)
-				items.append('</ul>')
-			items.append('</li>')
+				items.append('</ul></details></li>')
+			else:
+				items.append('<li>' + self.link(title, slug, '⮞', slug == current) + '</li>')
 		return '\n'.join(items)
 
 	def links(self, entries):

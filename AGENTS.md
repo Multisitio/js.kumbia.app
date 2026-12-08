@@ -45,3 +45,5 @@
 - Display example source as a standalone code[data-language], including in accordions. Rely on KumbiaCSS for wrapping; no local white-space or overflow override.
 
 - Give each documented operation its own page, with syntax, arguments, result, errors and example. The family guides are the parents and each operation is a semantically nested child; keep the existing demos and names intact. Test the menu in the browser without altering the runtime downloads.
+
+- Reference families use native named disclosures and open on direct entry; keep the individual documentation URLs and existing family guides. When revealing the active page, scroll the menu only so deep links and the quick-start anchor keep their position.

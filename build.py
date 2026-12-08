@@ -26,7 +26,7 @@ methods = Methods(root, sections)
 
 def layout(title, slug, body):
 	menu = methods.navigation(slug)
-	style_version = "26120709-wrap"
+	style_version = "261208-reference-menu"
 	return f'''<!doctype html>
 <html lang="en" data-color="yellow" data-theme="dark">
 <head>
@@ -37,6 +37,7 @@ def layout(title, slug, body):
 	<link rel="stylesheet" href="/css/docs.css?v={style_version}">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/{filename}" defer></script>
+	<script src="/javascript/docs.js?v={style_version}" defer></script>
 </head>
 <body>
 	<nav aria-label="Site">

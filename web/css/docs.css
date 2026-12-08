@@ -9,8 +9,65 @@
 	min-inline-size: 0;
 }
 
+[data-doc-layout] > aside {
+	inline-size: min(280px, calc(100vw - 40px));
+}
+
+[data-doc-layout] > aside details {
+	inline-size: 100%;
+}
+
+[data-doc-layout] > aside :is(summary, a) {
+	align-content: center;
+	align-items: baseline;
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+}
+
+[data-doc-layout] > aside summary {
+	background: transparent;
+	border-radius: 20px 0 0 20px;
+	color: var(--color);
+	gap: 4px;
+	margin: 0 0 0 4px;
+	min-block-size: 40px;
+	padding: 0 24px;
+}
+
+[data-doc-layout] > aside summary:hover {
+	background: var(--background);
+}
+
+[data-doc-layout] > aside summary::after {
+	content: none;
+}
+
+[data-doc-layout] > aside details[open] > summary span {
+	transform: rotate(90deg);
+}
+
+
 [data-doc-layout] > aside [aria-current="page"] {
 	background: var(--background);
+}
+
+[data-doc-layout] > aside ul ul {
+	align-self: stretch;
+	min-inline-size: 0;
+	padding-block: 0;
+}
+
+[data-doc-layout] > aside a {
+	width: calc(100% - 4px);
+}
+
+@media (min-width: 768px) {
+	[data-doc-layout] > aside {
+		inset-block-start: 20px;
+		max-block-size: calc(100dvh - 40px);
+		overflow-y: auto;
+		position: sticky;
+	}
 }
 
 [data-doc-brand] i {
