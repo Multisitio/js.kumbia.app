@@ -59,14 +59,11 @@ class Methods:
 				opened = ' open' if slug == current or any(e['slug'] == current for e in children) else ''
 				items.append(f'<li><details name="reference-menu"{opened}>')
 				items.append(f'<summary><span aria-hidden="true">⮞</span> {escape(title)}</summary><ul>')
-				items.append('<li>' + self.link('Overview', slug, '✦', slug == current) + '</li>')
 				items.extend(
 					'<li>' + self.link(e['label'], e['slug'], '✦', e['slug'] == current) + '</li>'
 					for e in children
 				)
 				items.append('</ul></details></li>')
-			else:
-				items.append('<li>' + self.link(title, slug, '⮞', slug == current) + '</li>')
 		return '\n'.join(items)
 
 	def links(self, entries):
