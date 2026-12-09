@@ -6,7 +6,7 @@
     [
       [
         "Start in 2 minutes",
-        "Use KumbiaJS to add interactive behavior with data attributes. You only need a modern browser and the downloaded script. Save the sample as index.html beside kumbia-3.2.0.js, then open it and press Toggle message. No CSS framework or server is required for this example.",
+        "Use KumbiaJS to add interactive behavior with data attributes. You only need a modern browser and the downloaded script. Save the sample as index.html beside kumbia-3.2.1.js, then open it and press Toggle message. No CSS framework or server is required for this example.",
         "<button type=\"button\" data-effect=\"toggle, #hello\">Toggle message</button>\n<p id=\"hello\" hidden>Hello, KumbiaJS!</p>"
       ],
       [
@@ -83,8 +83,8 @@
       ],
       [
         "Use Enter for a full search",
-        "Keep a regular GET form for Enter while data-filter works locally. On the server, search the full data set using the q parameter.",
-        "<form action=\"/games\" method=\"get\">\n\t<label>Search games <input type=\"search\" name=\"q\" data-filter=\"text, #games > li\"></label>\n\t<button type=\"submit\">Search</button>\n</form>\n<ul id=\"games\"><li>Dragonbane</li><li>HeroQuest</li></ul>",
+        "Use minlength to start filtering only after enough characters. With novalidate, Enter can still submit a shorter query to the server.",
+        "<form action=\"/games\" method=\"get\" novalidate>\n\t<label>Search games <input type=\"search\" name=\"q\" minlength=\"3\" data-filter=\"text, #games > li\"></label>\n\t<button type=\"submit\">Search</button>\n</form>\n<ul id=\"games\"><li>Dragonbane</li><li>HeroQuest</li></ul>",
         false
       ]
     ]

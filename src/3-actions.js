@@ -86,13 +86,14 @@
 			if (ev.isComposing) return;
 			const normalize = value => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 			const query = normalize(this.value);
+			const active = query.length > 0 && [...query].length >= this.minLength;
 			if (!selector) throw new TypeError("Filter requires a row selector");
 			const rows = targetsFor(selector);
 			let matches = 0;
 			for (const row of rows) {
 				if (row.hidden && !filteredRows.has(row)) continue;
 				const text = field ? row.querySelector(field) : row;
-				if (query && (!text || !normalize(text.textContent).includes(query))) {
+				if (active && (!text || !normalize(text.textContent).includes(query))) {
 					filteredRows.add(row);
 					row.hidden = true;
 				} else {
@@ -102,7 +103,7 @@
 				}
 			}
 			this.dispatchEvent(new CustomEvent("kumbia:filter", {
-				bubbles: true, detail: { query: this.value, matches }
+				bubbles: true, detail: { query: this.value, matches, active }
 			}));
 		},
 		liveSearch(ev, selector, url) {

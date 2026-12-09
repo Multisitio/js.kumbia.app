@@ -112,7 +112,7 @@
 	}
 
 	const Kumbia = {
-		version: "3.2.0",
+		version: "3.2.1",
 		config(opts) {
 			Object.assign(CONFIG, opts || {});
 			return Kumbia;

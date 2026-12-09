@@ -1,6 +1,6 @@
-# KumbiaJS 3.2.0 reference
+# KumbiaJS 3.2.1 reference
 
-Applies to [KumbiaJS 3.2.0](https://js.kumbia.app/javascript/kumbia-3.2.0.js).
+Applies to [KumbiaJS 3.2.1](https://js.kumbia.app/javascript/kumbia-3.2.1.js).
 For older markup, see the [migration guide](https://js.kumbia.app/contents/migration.html).
 
 ## Introduction
@@ -11,10 +11,10 @@ Declare browser behavior with HTML attributes. KumbiaJS has no dependencies. Kum
 
 ### Start in 2 minutes
 
-Use KumbiaJS to add interactive behavior with data attributes. You only need a modern browser and the downloaded script. Save the sample as index.html beside kumbia-3.2.0.js, then open it and press Toggle message. No CSS framework or server is required for this example.
+Use KumbiaJS to add interactive behavior with data attributes. You only need a modern browser and the downloaded script. Save the sample as index.html beside kumbia-3.2.1.js, then open it and press Toggle message. No CSS framework or server is required for this example.
 
 ```html
-<script src="kumbia-3.2.0.js" defer></script>
+<script src="kumbia-3.2.1.js" defer></script>
 <button type="button" data-effect="toggle, #hello">Toggle message</button>
 <p id="hello" hidden>Hello, KumbiaJS!</p>
 ```
@@ -142,11 +142,11 @@ Type cafe without the accent, or paste Dragonbane. Clearing the field restores t
 
 ### Use Enter for a full search
 
-Keep a regular GET form for Enter while data-filter works locally. On the server, search the full data set using the q parameter.
+Use minlength to start filtering only after enough characters. With novalidate, Enter can still submit a shorter query to the server.
 
 ```html
-<form action="/games" method="get">
-	<label>Search games <input type="search" name="q" data-filter="text, #games > li"></label>
+<form action="/games" method="get" novalidate>
+	<label>Search games <input type="search" name="q" minlength="3" data-filter="text, #games > li"></label>
 	<button type="submit">Search</button>
 </form>
 <ul id="games"><li>Dragonbane</li><li>HeroQuest</li></ul>
@@ -797,7 +797,7 @@ data-filter="text, rows[, field]"
 
 **Parameters:** rows: CSS selector for result rows. field: optional selector within each row, for example h2 to search titles only. Without it, search the row’s full text.
 
-**Result:** Hides non-matching rows and restores them as the query changes. Emits kumbia:filter with detail.query and detail.matches. An empty field restores the rows hidden by this filter.
+**Result:** Hides non-matching rows and restores them as the query changes. Emits kumbia:filter with detail.query, detail.matches and detail.active. An empty query or one shorter than the input’s minlength restores rows hidden by this filter.
 
 **Errors and notes:** Matches substrings without distinguishing case or accents. Rows already hidden are left alone. Newly inserted inputs work without reinitialization. Enter keeps native form behavior. This is not an access control.
 
@@ -820,11 +820,11 @@ Type cafe without the accent, or paste Dragonbane. Clearing the field restores t
 
 #### Use Enter for a full search
 
-Keep a regular GET form for Enter while data-filter works locally. On the server, search the full data set using the q parameter.
+Use minlength to start filtering only after enough characters. With novalidate, Enter can still submit a shorter query to the server.
 
 ```html
-<form action="/games" method="get">
-	<label>Search games <input type="search" name="q" data-filter="text, #games > li"></label>
+<form action="/games" method="get" novalidate>
+	<label>Search games <input type="search" name="q" minlength="3" data-filter="text, #games > li"></label>
 	<button type="submit">Search</button>
 </form>
 <ul id="games"><li>Dragonbane</li><li>HeroQuest</li></ul>

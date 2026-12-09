@@ -7,7 +7,7 @@
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120715">
 	<link rel="stylesheet" href="/css/docs.css?v=261208-reference-family-links">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
-	<script src="/javascript/kumbia-3.2.0.js" defer></script>
+	<script src="/javascript/kumbia-3.2.1.js" defer></script>
 	<script src="/javascript/docs.js?v=261208-reference-family-links" defer></script>
 </head>
 <body>
@@ -107,7 +107,7 @@
 <h2 id="syntax">Syntax</h2>
 <code data-language="html">data-filter="text, rows[, field]"</code>
 <h2>Parameters</h2><p>rows: CSS selector for result rows. field: optional selector within each row, for example h2 to search titles only. Without it, search the row’s full text.</p>
-<h2>Result</h2><p>Hides non-matching rows and restores them as the query changes. Emits kumbia:filter with detail.query and detail.matches. An empty field restores the rows hidden by this filter.</p>
+<h2>Result</h2><p>Hides non-matching rows and restores them as the query changes. Emits kumbia:filter with detail.query, detail.matches and detail.active. An empty query or one shorter than the input’s minlength restores rows hidden by this filter.</p>
 <h2>Errors and notes</h2><p>Matches substrings without distinguishing case or accents. Rows already hidden are left alone. Newly inserted inputs work without reinitialization. Enter keeps native form behavior. This is not an access control.</p>
 <h2 id="examples">Examples <span aria-hidden="true">👇</span></h2>
 <h3>Filter as you type</h3>
@@ -131,16 +131,16 @@
 	<span data-token="punctuation">&lt;</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="tag">strong</span><span data-token="punctuation">&gt;</span>HeroQuest<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">strong</span><span data-token="punctuation">&gt;</span> · Board game<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">ul</span><span data-token="punctuation">&gt;</span></code></details>
 <h3>Use Enter for a full search</h3>
-<p>Keep a regular GET form for Enter while data-filter works locally. On the server, search the full data set using the q parameter.</p>
-<code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">form</span> <span data-token="attribute">action</span><span data-token="punctuation">=</span><span data-token="string">"/games"</span> <span data-token="attribute">method</span><span data-token="punctuation">=</span><span data-token="string">"get"</span><span data-token="punctuation">&gt;</span>
-	<span data-token="punctuation">&lt;</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>Search games <span data-token="punctuation">&lt;</span><span data-token="tag">input</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"search"</span> <span data-token="attribute">name</span><span data-token="punctuation">=</span><span data-token="string">"q"</span> <span data-token="attribute">data-filter</span><span data-token="punctuation">=</span><span data-token="string">"text, #games &gt; li"</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>
+<p>Use minlength to start filtering only after enough characters. With novalidate, Enter can still submit a shorter query to the server.</p>
+<code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">form</span> <span data-token="attribute">action</span><span data-token="punctuation">=</span><span data-token="string">"/games"</span> <span data-token="attribute">method</span><span data-token="punctuation">=</span><span data-token="string">"get"</span> <span data-token="attribute">novalidate</span><span data-token="punctuation">&gt;</span>
+	<span data-token="punctuation">&lt;</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>Search games <span data-token="punctuation">&lt;</span><span data-token="tag">input</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"search"</span> <span data-token="attribute">name</span><span data-token="punctuation">=</span><span data-token="string">"q"</span> <span data-token="attribute">minlength</span><span data-token="punctuation">=</span><span data-token="string">"3"</span> <span data-token="attribute">data-filter</span><span data-token="punctuation">=</span><span data-token="string">"text, #games &gt; li"</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>
 	<span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"submit"</span><span data-token="punctuation">&gt;</span>Search<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">form</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="tag">ul</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"games"</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span>Dragonbane<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span>HeroQuest<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">li</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">ul</span><span data-token="punctuation">&gt;</span></code>
 <h2>See also</h2><ul><li><a href="/contents/data-ajax-search.html">data-ajax: search</a></li><li><a href="/contents/data-ajax-load.html">data-ajax: load</a></li></ul>
 			</section>
 		</section>
-		<footer><p>KumbiaJS 3.2.0 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
+		<footer><p>KumbiaJS 3.2.1 · <a href="https://css.kumbia.app/">KumbiaCSS</a></p></footer>
 	</main>
 </body>
 </html>
