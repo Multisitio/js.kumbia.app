@@ -70,7 +70,11 @@
 		},
 		submit: { "form[data-ajax]": Object.fromEntries(["replace", "append", "prepend"]
 			.map(mode => [mode, [1, 1, function (ev, selector) { return Handlers.ajaxForm.call(this, ev, selector, mode); }]])) },
-		input: { "input[data-ajax]": { search: [2, 2, Handlers.liveSearch] } },
+		input: {
+			"input[data-ajax]": { search: [2, 2, Handlers.liveSearch] },
+			"input[data-filter]": { text: [1, 2, Handlers.filterText] }
+		},
+		compositionend: { "input[data-filter]": { text: [1, 2, Handlers.filterText] } },
 		change: {
 			"select[data-ajax]": { load: [2, 2, Handlers.selectAjax] },
 			"select[data-select]": {
@@ -108,7 +112,7 @@
 	}
 
 	const Kumbia = {
-		version: "3.1.0",
+		version: "3.2.0",
 		config(opts) {
 			Object.assign(CONFIG, opts || {});
 			return Kumbia;

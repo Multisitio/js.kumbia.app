@@ -1,6 +1,6 @@
-# KumbiaJS 3.1.0 reference
+# KumbiaJS 3.2.0 reference
 
-Applies to [KumbiaJS 3.1.0](https://js.kumbia.app/javascript/kumbia-3.1.0.js).
+Applies to [KumbiaJS 3.2.0](https://js.kumbia.app/javascript/kumbia-3.2.0.js).
 For older markup, see the [migration guide](https://js.kumbia.app/contents/migration.html).
 
 ## Introduction
@@ -11,10 +11,10 @@ Declare browser behavior with HTML attributes. KumbiaJS has no dependencies. Kum
 
 ### Start in 2 minutes
 
-Use KumbiaJS to add interactive behavior with data attributes. You only need a modern browser and the downloaded script. Save the sample as index.html beside kumbia-3.1.0.js, then open it and press Toggle message. No CSS framework or server is required for this example.
+Use KumbiaJS to add interactive behavior with data attributes. You only need a modern browser and the downloaded script. Save the sample as index.html beside kumbia-3.2.0.js, then open it and press Toggle message. No CSS framework or server is required for this example.
 
 ```html
-<script src="kumbia-3.1.0.js" defer></script>
+<script src="kumbia-3.2.0.js" defer></script>
 <button type="button" data-effect="toggle, #hello">Toggle message</button>
 <p id="hello" hidden>Hello, KumbiaJS!</p>
 ```
@@ -117,6 +117,39 @@ Try dragon, goblin, or wolf. Paste and mobile input also work. The endpoint rece
 	<input type="search" data-ajax="search, #live-result, /demos/fragment.php?kind=search" autocomplete="off">
 </label>
 <ul id="live-result" aria-live="polite"><li>Enter a creature name.</li></ul>
+```
+
+## Local filter
+
+[Web guide](https://js.kumbia.app/contents/filter.html)
+
+Filter only the rows already in the page, without AJAX. Use Live search for requests on every input change.
+
+### Filter as you type
+
+Type cafe without the accent, or paste Dragonbane. Clearing the field restores the matching set.
+
+```html
+<label><span>Filter games</span>
+	<input type="search" data-filter="text, #local-games > li, strong" placeholder="Type a title" autocomplete="off">
+</label>
+<ul id="local-games">
+	<li><strong>Café International</strong> · Board game</li>
+	<li><strong>Dragonbane</strong> · Role-playing game</li>
+	<li><strong>HeroQuest</strong> · Board game</li>
+</ul>
+```
+
+### Use Enter for a full search
+
+Keep a regular GET form for Enter while data-filter works locally. On the server, search the full data set using the q parameter.
+
+```html
+<form action="/games" method="get">
+	<label>Search games <input type="search" name="q" data-filter="text, #games > li"></label>
+	<button type="submit">Search</button>
+</form>
+<ul id="games"><li>Dragonbane</li><li>HeroQuest</li></ul>
 ```
 
 ## Select
@@ -750,7 +783,54 @@ data-ajax="search, selector, url"
 <ul id="live-result" aria-live="polite"><li>Enter a creature name.</li></ul>
 ```
 
-**See also:** [data-field: keep](https://js.kumbia.app/contents/data-field-keep.html), [data-ajax: load](https://js.kumbia.app/contents/data-ajax-load.html)
+**See also:** [data-field: keep](https://js.kumbia.app/contents/data-field-keep.html), [data-filter: text](https://js.kumbia.app/contents/data-filter-text.html)
+
+## data-filter: text
+
+[Web reference](https://js.kumbia.app/contents/data-filter-text.html)
+
+Filter existing results as the user types, with no request to the server.
+
+```html
+data-filter="text, rows[, field]"
+```
+
+**Parameters:** rows: CSS selector for result rows. field: optional selector within each row, for example h2 to search titles only. Without it, search the row’s full text.
+
+**Result:** Hides non-matching rows and restores them as the query changes. Emits kumbia:filter with detail.query and detail.matches. An empty field restores the rows hidden by this filter.
+
+**Errors and notes:** Matches substrings without distinguishing case or accents. Rows already hidden are left alone. Newly inserted inputs work without reinitialization. Enter keeps native form behavior. This is not an access control.
+
+### Examples
+
+#### Filter as you type
+
+Type cafe without the accent, or paste Dragonbane. Clearing the field restores the matching set.
+
+```html
+<label><span>Filter games</span>
+	<input type="search" data-filter="text, #local-games > li, strong" placeholder="Type a title" autocomplete="off">
+</label>
+<ul id="local-games">
+	<li><strong>Café International</strong> · Board game</li>
+	<li><strong>Dragonbane</strong> · Role-playing game</li>
+	<li><strong>HeroQuest</strong> · Board game</li>
+</ul>
+```
+
+#### Use Enter for a full search
+
+Keep a regular GET form for Enter while data-filter works locally. On the server, search the full data set using the q parameter.
+
+```html
+<form action="/games" method="get">
+	<label>Search games <input type="search" name="q" data-filter="text, #games > li"></label>
+	<button type="submit">Search</button>
+</form>
+<ul id="games"><li>Dragonbane</li><li>HeroQuest</li></ul>
+```
+
+**See also:** [data-ajax: search](https://js.kumbia.app/contents/data-ajax-search.html), [data-ajax: load](https://js.kumbia.app/contents/data-ajax-load.html)
 
 ## data-ajax: load
 
@@ -781,7 +861,7 @@ data-ajax="load, selector, base"
 <p id="select-result" aria-live="polite">No color selected.</p>
 ```
 
-**See also:** [data-ajax: search](https://js.kumbia.app/contents/data-ajax-search.html), [data-select: navigate](https://js.kumbia.app/contents/data-select-navigate.html)
+**See also:** [data-filter: text](https://js.kumbia.app/contents/data-filter-text.html), [data-select: navigate](https://js.kumbia.app/contents/data-select-navigate.html)
 
 ## data-select: navigate
 

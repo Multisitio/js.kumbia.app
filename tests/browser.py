@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 
 		def nav(path):
 			cdp('Page.navigate', url=origin + path)
-			waitFor(path, f"location.pathname==={json.dumps(path)} && document.readyState==='complete' && window.Kumbia && Kumbia.version==='3.1.0'")
+			waitFor(path, f"location.pathname==={json.dumps(path)} && document.readyState==='complete' && window.Kumbia && Kumbia.version==='3.2.0'")
 
 		def viewport(width, height, mobile):
 			cdp('Emulation.setDeviceMetricsOverride', width=width, height=height, deviceScaleFactor=1, mobile=mobile)
@@ -80,10 +80,10 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		nav("/")
 		waitFor("versioned download and legacy download are separate", """(() => {
 			const downloads = Array.from(document.querySelectorAll('a[download]'), a => a.getAttribute('href'));
-			return downloads.includes('/javascript/kumbia-3.1.0.js') && downloads.includes('/javascript/kumbia-3.0.0.js') && downloads.includes('/javascript/kumbia.js')
-				&& !!document.querySelector('script[src="/javascript/kumbia-3.1.0.js"]');
+			return downloads.includes('/javascript/kumbia-3.2.0.js') && downloads.includes('/javascript/kumbia-3.1.0.js') && downloads.includes('/javascript/kumbia-3.0.0.js') && downloads.includes('/javascript/kumbia.js')
+				&& !!document.querySelector('script[src="/javascript/kumbia-3.2.0.js"]');
 		})()""")
-		waitFor("desktop navigation", "getComputedStyle(document.querySelector('aside')).display!=='none' && document.querySelectorAll('aside > ul > li').length===10 && document.querySelectorAll('aside > ul > li > ul > li').length===50")
+		waitFor("desktop navigation", "getComputedStyle(document.querySelector('aside')).display!=='none' && document.querySelectorAll('aside > ul > li').length===11 && document.querySelectorAll('aside > ul > li > ul > li').length===51")
 		click("[data-effect^=toggle]")
 		waitFor("intro reveals one real element", "!document.querySelector('#hello').hidden")
 		viewport(390, 844, True)
@@ -158,6 +158,39 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		})()""")
 		waitFor("method dialog stays native", """!document.querySelector('dialog').open && document.querySelector('dialog').returnValue === 'native' && window.formRequests.length===4""")
 
+		nav("/contents/data-filter-text.html")
+		run("""(() => {
+			const root = document.querySelector('#local-games');
+			root.insertAdjacentHTML('beforeend', '<li hidden><strong>Hidden game</strong></li>');
+			const input = document.querySelector('input[data-filter]');
+			window.filterRequests = 0;
+			const fetch = window.fetch;
+			window.fetch = (...args) => { ++window.filterRequests; return fetch(...args); };
+			input.addEventListener('kumbia:filter', ev => {window.filterCount = ev.detail.matches;});
+		})()""")
+		change("input[data-filter]", "CAFE", "input")
+		waitFor("local filter ignores case and accents without fetching",
+			"window.filterCount===1 && document.querySelector('#local-games li:not([hidden])').textContent.includes('International') && window.filterRequests===0")
+		change("input[data-filter]", "board game", "input")
+		waitFor("local filter searches only the declared field", "window.filterCount===0")
+		change("input[data-filter]", "", "input")
+		waitFor("clearing restores rows except those originally hidden",
+			"window.filterCount===3 && document.querySelector('#local-games li:last-child').hidden")
+		run("""(() => {
+			const input = document.querySelector('input[data-filter]');
+			const replacement = input.cloneNode();
+			const form = document.createElement('form');
+			form.append(replacement);
+			input.replaceWith(form);
+			replacement.value = 'Dragonbane';
+			replacement.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));
+			window.beforeComposition = document.querySelectorAll('#local-games li:not([hidden])').length;
+			replacement.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}));
+			form.addEventListener('submit', ev => {window.nativeFilterSubmit = !ev.defaultPrevented; ev.preventDefault();});
+			form.requestSubmit();
+		})()""")
+		waitFor("inserted input supports composition and native form submit",
+			"window.beforeComposition===3 && window.nativeFilterSubmit && [...document.querySelectorAll('#local-games li:not([hidden])')].map(e=>e.querySelector('strong').textContent).join()==='Dragonbane'")
 		nav("/contents/live-search.html")
 		click("details > summary")
 		waitFor("live example has the KumbiaCSS dialog inset on mobile", r"""(() => {

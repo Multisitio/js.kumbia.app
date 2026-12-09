@@ -1,6 +1,7 @@
 
 	const submissions = new WeakSet();
 	const clicks = new WeakSet();
+	const filteredRows = new WeakSet();
 
 	function targetFor(selector) {
 		return selector && document.querySelector(selector);
@@ -80,6 +81,29 @@
 				submissions.delete(this);
 				target.removeAttribute("aria-busy");
 			}
+		},
+		filterText(ev, selector, field) {
+			if (ev.isComposing) return;
+			const normalize = value => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+			const query = normalize(this.value);
+			if (!selector) throw new TypeError("Filter requires a row selector");
+			const rows = targetsFor(selector);
+			let matches = 0;
+			for (const row of rows) {
+				if (row.hidden && !filteredRows.has(row)) continue;
+				const text = field ? row.querySelector(field) : row;
+				if (query && (!text || !normalize(text.textContent).includes(query))) {
+					filteredRows.add(row);
+					row.hidden = true;
+				} else {
+					filteredRows.delete(row);
+					row.hidden = false;
+					matches++;
+				}
+			}
+			this.dispatchEvent(new CustomEvent("kumbia:filter", {
+				bubbles: true, detail: { query: this.value, matches }
+			}));
 		},
 		liveSearch(ev, selector, url) {
 			const target = targetFor(selector);
