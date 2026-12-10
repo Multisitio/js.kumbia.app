@@ -53,3 +53,5 @@
 - File pickers use data-files with a native FileList. Keep temporary previews separate from server media, revoke their object URLs and retain server-side validation. Verify local selection, dropping, removal and form reset.
 
 - Build the channel ZIP and displayed PHP from the same templates and current bundle version. Test the extracted ZIP on a concurrent PHP server in two tabs, including reconnection. The unversioned script stays at 2.6.0; verify it and previous releases are not altered.
+
+- Derive previous/next links from the same reference section order as the sidebar; do not reinsert guide pages or sort method pages into that sequence. Use a single changelog file linked from the web and repository; do not renumber unchanged JS for documentation edits.

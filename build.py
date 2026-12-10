@@ -28,9 +28,32 @@ sections = json.loads((root / 'docs/reference.json').read_text(encoding='utf-8')
 (web / 'contents').mkdir(exist_ok=True)
 
 methods = Methods(root, sections)
+reading_order = [
+	(title, slug, '/' if slug == 'introduction' else methods.url(slug))
+	for title, slug, *_ in sections
+	if slug == 'introduction' or methods.groups[slug]
+]
+reading_positions = {slug: i for i, (_, slug, _) in enumerate(reading_order)}
+
+def reference_pager(slug):
+	if slug not in reading_positions:
+		return ''
+	pos = reading_positions[slug]
+	links = []
+	if pos:
+		title, _, url = reading_order[pos - 1]
+		links.append(f'<a href="{url}" rel="prev"><span aria-hidden="true">←</span> {escape(title)}</a>')
+	if pos + 1 < len(reading_order):
+		title, _, url = reading_order[pos + 1]
+		links.append(f'<a href="{url}" rel="next">{escape(title)} <span aria-hidden="true">→</span></a>')
+	return '<nav aria-label="Reference navigation">' + ''.join(links) + '</nav>'
+
 
 def layout(title, slug, body):
 	menu = methods.navigation(slug)
+	pager = reference_pager(slug)
+	if pager:
+		body += '\n\t\t\t\t' + pager
 	style_version = "261208-reference-family-links"
 	return f'''<!doctype html>
 <html lang="en" data-color="yellow" data-theme="dark">
@@ -73,6 +96,7 @@ reference = [
 	'',
 	f'Applies to [KumbiaJS {version}]({base}/javascript/{filename}).',
 	f'For older markup, see the [migration guide]({base}/contents/migration.html).',
+	f'See [what changed]({base}/changelog.md) across the published releases.',
 	''
 ]
 sitemap = Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
@@ -84,7 +108,7 @@ for title, slug, intro, examples in sections:
 	reference.extend([f'## {title}', '', f'[Web guide]({address})', '', intro, ''])
 	body = [f'<p>{escape(intro)}</p>']
 	if slug == 'introduction':
-		body.append(f'<p><a role="button" download href="/javascript/{filename}">Download KumbiaJS {version}</a></p><p><a href="#quick-start">Start in 2 minutes</a> · <a href="/reference.md">Reference (Markdown)</a></p>')
+		body.append(f'<p><a role="button" download href="/javascript/{filename}">Download KumbiaJS {version}</a></p><p><a href="#quick-start">Start in 2 minutes</a> · <a href="/reference.md">Reference (Markdown)</a> · <a href="/changelog.md">Changelog</a></p>')
 	if slug == 'channels':
 		body.append('<p><a role="button" download href="/kumbia-channel-demo.zip">Download the PHP + KumbiaJS demo</a></p>')
 	for heading, description, code, *flags in examples:

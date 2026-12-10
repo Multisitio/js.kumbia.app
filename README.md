@@ -2,6 +2,8 @@
 
 Dependency-free browser behaviors declared with `data-*`. The documentation uses KumbiaCSS and the same JavaScript served for download.
 
+[Documentation](https://js.kumbia.app/) · [Changelog](web/changelog.md)
+
 ## Build and preview
 
 ```sh

@@ -2,6 +2,7 @@
 
 Applies to [KumbiaJS 3.3.0](https://js.kumbia.app/javascript/kumbia-3.3.0.js).
 For older markup, see the [migration guide](https://js.kumbia.app/contents/migration.html).
+See [what changed](https://js.kumbia.app/changelog.md) across the published releases.
 
 ## Introduction
 
