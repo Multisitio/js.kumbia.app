@@ -12,8 +12,8 @@ session_write_close();
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Live character sheet</title>
-	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120706">
-	<script src="kumbia-3.1.0.js" defer></script>
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css">
+	<script src="kumbia-@KUMBIA_VERSION@.js" defer></script>
 </head>
 <body>
 	<main>

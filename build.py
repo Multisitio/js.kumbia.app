@@ -16,9 +16,14 @@ version = re.search(r'/\* KumbiaJS ([0-9.]+) \|', bundle)[1]
 filename = f'kumbia-{version}.js'
 (web / 'javascript' / filename).write_text(bundle, encoding='utf-8', newline='\n')
 demo_dir = root / 'docs/channel-demo'
+def demo_source(path):
+	return path.read_text(encoding='utf-8').replace('@KUMBIA_VERSION@', version)
+
 with ZipFile(web / 'kumbia-channel-demo.zip', 'w') as archive:
-	for path in sorted([*demo_dir.iterdir(), web / 'javascript/kumbia-3.1.0.js'], key=lambda p: p.name):
-		archive.writestr(ZipInfo('ficha-demo/' + path.name), path.read_bytes().replace(b'\r\n', b'\n'), ZIP_DEFLATED)
+	for path in sorted(demo_dir.iterdir(), key=lambda p: p.name):
+		if path.is_file() and path.suffix in {'.php', '.txt'}:
+			archive.writestr(ZipInfo('ficha-demo/' + path.name), demo_source(path), ZIP_DEFLATED)
+	archive.writestr(ZipInfo('ficha-demo/' + filename), (web / 'javascript' / filename).read_bytes(), ZIP_DEFLATED)
 sections = json.loads((root / 'docs/reference.json').read_text(encoding='utf-8'))
 (web / 'contents').mkdir(exist_ok=True)
 
@@ -72,6 +77,7 @@ reference = [
 sitemap = Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
 
 for title, slug, intro, examples in sections:
+	intro = intro.replace('@KUMBIA_VERSION@', version)
 	address = base + ('/' if slug == 'introduction' else f'/contents/{slug}.html')
 	SubElement(SubElement(sitemap, 'url'), 'loc').text = address
 	reference.extend([f'## {title}', '', f'[Web guide]({address})', '', intro, ''])
@@ -81,6 +87,7 @@ for title, slug, intro, examples in sections:
 	if slug == 'channels':
 		body.append('<p><a role="button" download href="/kumbia-channel-demo.zip">Download the PHP + KumbiaJS demo</a></p>')
 	for heading, description, code, *flags in examples:
+		description = description.replace('@KUMBIA_VERSION@', version)
 		demo = not flags or flags[0]
 		label = escape(heading)
 		quick = slug == 'introduction' and heading == 'Start in 2 minutes'
@@ -95,7 +102,7 @@ for title, slug, intro, examples in sections:
 			body.append(f'<fieldset data-live-example><legend>Live example</legend>\n{code}\n</fieldset>')
 		if slug == 'channels' and len(flags) > 1:
 			file = flags[1]
-			source = (demo_dir / file).read_text(encoding='utf-8')
+			source = demo_source(demo_dir / file)
 			language = 'php'
 			nav_label = 'View ' + escape(file)
 		else:

@@ -1,4 +1,4 @@
-KumbiaJS 3.1.0: Channel demo
+KumbiaJS @KUMBIA_VERSION@: Channel demo
 ---------------------------
 Copy this directory into your local Apache document root (for example
 htdocs/ficha-demo in XAMPP). Open http://localhost/ficha-demo/ in two tabs.

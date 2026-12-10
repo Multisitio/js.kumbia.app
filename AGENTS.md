@@ -51,3 +51,5 @@
 - Separate DOM filtering from AJAX search. Local `data-filter: text` must not send requests or intercept Enter; verify the example with dynamically inserted controls and do not unhide rows hidden by the page.
 
 - File pickers use data-files with a native FileList. Keep temporary previews separate from server media, revoke their object URLs and retain server-side validation. Verify local selection, dropping, removal and form reset.
+
+- Build the channel ZIP and displayed PHP from the same templates and current bundle version. Test the extracted ZIP on a concurrent PHP server in two tabs, including reconnection. The unversioned script stays at 2.6.0; verify it and previous releases are not altered.

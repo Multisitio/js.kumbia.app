@@ -341,7 +341,7 @@ Receive updates instantly with one connection per stream URL. A message signals 
 
 ### Run the complete demo
 
-Unzip into the document root of a local Apache with PHP 8.1 or later. Open http://localhost/ficha-demo/ in two tabs, change the state and press Save. Both tabs update without reloading. The included JS is 3.1.0. Use a server that can handle concurrent requests and flush SSE; not the single-worker PHP development server.
+Unzip into the document root of a local Apache with PHP 8.1 or later. Open http://localhost/ficha-demo/ in two tabs, change the state and press Save. Both tabs update without reloading. The ZIP includes KumbiaJS 3.3.0. After the stream closes, both tabs reconnect and recover the latest state. Use a server that can handle concurrent requests and flush SSE; not the single-worker PHP development server.
 
 ### 1. Subscribe in index.php
 
@@ -362,8 +362,8 @@ session_write_close();
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Live character sheet</title>
-	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120706">
-	<script src="kumbia-3.1.0.js" defer></script>
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css">
+	<script src="kumbia-3.3.0.js" defer></script>
 </head>
 <body>
 	<main>
@@ -625,7 +625,7 @@ Kumbia.attr.toggle(field, "type", "password", "text");
 
 [Web guide](https://js.kumbia.app/contents/migration.html)
 
-KumbiaJS 3.0 consolidates the behavior of 2.7.0 into shared attribute families. It does not interpret 2.x declarations. Keep existing projects on 2.x until you update both markup and script. The existing /javascript/kumbia.js download still serves 2.6.0; use the versioned download for 3.0.
+KumbiaJS 3 introduced shared attribute families and does not interpret 2.x declarations. For new or migrated projects, use the versioned KumbiaJS 3.3.0 download on the home page. The unversioned /javascript/kumbia.js is kept for compatibility and still serves 2.6.0. Update both the markup and the script when migrating.
 
 ### AJAX and fields
 

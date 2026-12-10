@@ -108,7 +108,7 @@
 				<h1><span aria-hidden="true">👉</span> Channels</h1>
 				<p>Receive updates instantly with one connection per stream URL. A message signals that the server fragment changed; the HTML comes from a same-origin GET chosen by the page.</p>
 <p><a role="button" download href="/kumbia-channel-demo.zip">Download the PHP + KumbiaJS demo</a></p>
-<hr><h2>Run the complete demo</h2><p>Unzip into the document root of a local Apache with PHP 8.1 or later. Open http://localhost/ficha-demo/ in two tabs, change the state and press Save. Both tabs update without reloading. The included JS is 3.1.0. Use a server that can handle concurrent requests and flush SSE; not the single-worker PHP development server.</p>
+<hr><h2>Run the complete demo</h2><p>Unzip into the document root of a local Apache with PHP 8.1 or later. Open http://localhost/ficha-demo/ in two tabs, change the state and press Save. Both tabs update without reloading. The ZIP includes KumbiaJS 3.3.0. After the stream closes, both tabs reconnect and recover the latest state. Use a server that can handle concurrent requests and flush SSE; not the single-worker PHP development server.</p>
 <hr><h2>1. Subscribe in index.php</h2><p>The first URL in data-ch is the SSE stream. The second URL is the HTML fragment to refresh. The editor stays outside the live block.</p>
 <details><summary>View index.php</summary><code data-language="php"><span data-token="comment">&lt;?php</span>
 <span data-token="keyword">require</span> __DIR__ <span data-token="punctuation">.</span> <span data-token="string">'/ficha.php'</span><span data-token="punctuation">;</span>
@@ -124,8 +124,8 @@
 	&lt;meta charset="utf-8"&gt;
 	&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
 	&lt;title&gt;Live character sheet&lt;/title&gt;
-	&lt;link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120706"&gt;
-	&lt;script src="kumbia-3.1.0.js" defer&gt;&lt;/script&gt;
+	&lt;link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css"&gt;
+	&lt;script src="kumbia-3.3.0.js" defer&gt;&lt;/script&gt;
 &lt;/head&gt;
 &lt;body&gt;
 	&lt;main&gt;
