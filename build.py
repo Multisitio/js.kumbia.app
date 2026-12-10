@@ -39,12 +39,13 @@ def layout(title, slug, body):
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{escape(title)} | KumbiaJS</title>
 	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120715">
-	<link rel="stylesheet" href="/css/docs.css?v={style_version}">
+	<link rel="stylesheet" href="/css/docs.css?v={style_version}-github-ribbon-1">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/{filename}" defer></script>
 	<script src="/javascript/docs.js?v={style_version}" defer></script>
 </head>
 <body>
+	<a data-doc-github href="https://github.com/Multisitio/js.kumbia.app" aria-label="KumbiaJS on GitHub"><svg viewBox="0 0 88 88" aria-hidden="true"><path fill="currentColor" d="M0 0H35L88 53V88Z"/><text x="52.5" y="35" text-anchor="middle" dominant-baseline="middle" transform="rotate(45 52.5 35)">GitHub</text></svg></a>
 	<nav aria-label="Site">
 		<a href="#aside-reference" data-doc-menu><img alt="" src="/img/icons/md/menu.svg" width="24" height="24">Menu</a>
 		<a href="/" data-doc-brand><img src="/img/kumbiajs.svg?v=261206-family" alt="KumbiaJS"><i>Declarative JavaScript framework</i></a>
