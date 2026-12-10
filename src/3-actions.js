@@ -59,7 +59,7 @@
 			ev.preventDefault();
 			if (submissions.has(this)) return;
 			const scoped = Array.from(this.elements).filter(el => !el.disabled && el.matches("input:not([type=hidden]), textarea, select")
-				&& !el.matches('[data-field="keep"]') && el.closest("[hidden], .hide"));
+				&& !el.matches('[data-field="keep"], [data-files] input[type="file"]') && el.closest("[hidden], .hide"));
 			let data;
 			try {
 				scoped.forEach(el => { el.disabled = true; });

@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 
 		def nav(path):
 			cdp('Page.navigate', url=origin + path)
-			waitFor(path, f"location.pathname==={json.dumps(path)} && document.readyState==='complete' && window.Kumbia && Kumbia.version==='3.2.1'")
+			waitFor(path, f"location.pathname==={json.dumps(path)} && document.readyState==='complete' && window.Kumbia && Kumbia.version==='3.3.0'")
 
 		def viewport(width, height, mobile):
 			cdp('Emulation.setDeviceMetricsOverride', width=width, height=height, deviceScaleFactor=1, mobile=mobile)
@@ -80,10 +80,10 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		nav("/")
 		waitFor("versioned download and legacy download are separate", """(() => {
 			const downloads = Array.from(document.querySelectorAll('a[download]'), a => a.getAttribute('href'));
-			return downloads.includes('/javascript/kumbia-3.2.1.js') && downloads.includes('/javascript/kumbia-3.2.0.js') && downloads.includes('/javascript/kumbia-3.1.0.js') && downloads.includes('/javascript/kumbia-3.0.0.js') && downloads.includes('/javascript/kumbia.js')
-				&& !!document.querySelector('script[src="/javascript/kumbia-3.2.1.js"]');
+			return downloads.includes('/javascript/kumbia-3.3.0.js') && downloads.includes('/javascript/kumbia-3.2.1.js') && downloads.includes('/javascript/kumbia-3.2.0.js') && downloads.includes('/javascript/kumbia-3.1.0.js') && downloads.includes('/javascript/kumbia-3.0.0.js') && downloads.includes('/javascript/kumbia.js')
+				&& !!document.querySelector('script[src="/javascript/kumbia-3.3.0.js"]');
 		})()""")
-		waitFor("desktop navigation", "getComputedStyle(document.querySelector('aside')).display!=='none' && document.querySelectorAll('aside > ul > li').length===11 && document.querySelectorAll('aside > ul > li > ul > li').length===51")
+		waitFor("desktop navigation", "getComputedStyle(document.querySelector('aside')).display!=='none' && document.querySelectorAll('aside > ul > li').length===12 && document.querySelectorAll('aside > ul > li > ul > li').length===52")
 		click("[data-effect^=toggle]")
 		waitFor("intro reveals one real element", "!document.querySelector('#hello').hidden")
 		viewport(390, 844, True)
@@ -92,6 +92,20 @@ with tempfile.TemporaryDirectory(prefix='kumbia-browser-', ignore_cleanup_errors
 		waitFor("mobile opens reference menu", "getComputedStyle(document.querySelector('aside')).display!=='none'")
 		click("#overlay")
 		waitFor("mobile closes reference menu", "getComputedStyle(document.querySelector('aside')).display==='none'")
+
+		nav("/contents/data-files-pick.html")
+		waitFor("file picker linked to current version", '!!document.querySelector("section[data-files] input[multiple]")')
+		run("""window.testFiles = (type, name) => {
+			const box = document.querySelector('section[data-files]');
+			const dataTransfer = new DataTransfer();
+			dataTransfer.items.add(new File(['fixture'], name, {type:'image/png'}));
+			box.dispatchEvent(new DragEvent(type, {bubbles:true, cancelable:true, dataTransfer}));
+		}; testFiles('dragover','one.png');""")
+		waitFor("dragging exposes state", "document.querySelector('[data-files]').hasAttribute('data-dragging')")
+		run("testFiles('drop','one.png'); testFiles('drop','two.png')")
+		waitFor("dropped files use native FileList", "document.querySelector('[data-files] input').files.length===2 && document.querySelectorAll('[data-files] li').length===2 && !document.querySelector('[data-files]').hasAttribute('data-dragging')")
+		click("[data-files] li button")
+		waitFor("remove only one file", "document.querySelector('[data-files] input').files.length===1 && document.querySelector('[data-files] input').files[0].name==='two.png'")
 
 		nav("/contents/ajax.html")
 		click('a[data-ajax]')

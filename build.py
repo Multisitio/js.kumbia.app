@@ -107,7 +107,7 @@ for title, slug, intro, examples in sections:
 		reference.extend([fence + language, source.rstrip('\n'), fence, ''])
 		body.append(f'<details><summary>{nav_label}</summary><code data-language="{language}">{colored}</code></details>')
 	if slug == 'introduction':
-			body.append('<p>Previous 3.x: <a download href="/javascript/kumbia-3.2.0.js">3.2.0</a> · <a download href="/javascript/kumbia-3.1.0.js">3.1.0</a> · <a download href="/javascript/kumbia-3.0.0.js">3.0.0</a>. Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>')
+			body.append('<p>Previous 3.x: <a download href="/javascript/kumbia-3.2.1.js">3.2.1</a> · <a download href="/javascript/kumbia-3.2.0.js">3.2.0</a> · <a download href="/javascript/kumbia-3.1.0.js">3.1.0</a> · <a download href="/javascript/kumbia-3.0.0.js">3.0.0</a>. Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>')
 	page = layout(title, slug, '\n'.join(body))
 	(web / f'contents/{slug}.html').write_text(page, encoding='utf-8', newline='\n')
 	if slug == 'introduction':

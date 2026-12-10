@@ -49,3 +49,5 @@
 - Reference family headings are a single link, including the arrow. Generate the expanded family on its page or a method page; hide inactive child lists. Keep individual methods and family URLs. When revealing the active page, scroll the menu only so deep links and the quick-start anchor keep their position.
 
 - Separate DOM filtering from AJAX search. Local `data-filter: text` must not send requests or intercept Enter; verify the example with dynamically inserted controls and do not unhide rows hidden by the page.
+
+- File pickers use data-files with a native FileList. Keep temporary previews separate from server media, revoke their object URLs and retain server-side validation. Verify local selection, dropping, removal and form reset.

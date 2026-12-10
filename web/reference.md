@@ -1,6 +1,6 @@
-# KumbiaJS 3.2.1 reference
+# KumbiaJS 3.3.0 reference
 
-Applies to [KumbiaJS 3.2.1](https://js.kumbia.app/javascript/kumbia-3.2.1.js).
+Applies to [KumbiaJS 3.3.0](https://js.kumbia.app/javascript/kumbia-3.3.0.js).
 For older markup, see the [migration guide](https://js.kumbia.app/contents/migration.html).
 
 ## Introduction
@@ -11,10 +11,10 @@ Declare browser behavior with HTML attributes. KumbiaJS has no dependencies. Kum
 
 ### Start in 2 minutes
 
-Use KumbiaJS to add interactive behavior with data attributes. You only need a modern browser and the downloaded script. Save the sample as index.html beside kumbia-3.2.1.js, then open it and press Toggle message. No CSS framework or server is required for this example.
+Use KumbiaJS to add interactive behavior with data attributes. You only need a modern browser and the downloaded script. Save the sample as index.html beside kumbia-3.3.0.js, then open it and press Toggle message. No CSS framework or server is required for this example.
 
 ```html
-<script src="kumbia-3.2.1.js" defer></script>
+<script src="kumbia-3.3.0.js" defer></script>
 <button type="button" data-effect="toggle, #hello">Toggle message</button>
 <p id="hello" hidden>Hello, KumbiaJS!</p>
 ```
@@ -117,6 +117,24 @@ Try dragon, goblin, or wolf. Paste and mobile input also work. The endpoint rece
 	<input type="search" data-ajax="search, #live-result, /demos/fragment.php?kind=search" autocomplete="off">
 </label>
 <ul id="live-result" aria-live="polite"><li>Enter a creature name.</li></ul>
+```
+
+## Files
+
+[Web guide](https://js.kumbia.app/contents/files.html)
+
+Choose or drop local attachments, preview them and remove them before submitting a native form.
+
+### Choose or drop
+
+Try selecting an image or dragging it over this group. Nothing is uploaded.
+
+```html
+<section data-files="pick, 3, 5" aria-label="Attachments">
+	<ul hidden></ul>
+	<label>Choose or drop files <input type="file" name="files[]" accept="image/*,video/*" multiple></label>
+	<output aria-live="polite" hidden></output>
+</section>
 ```
 
 ## Local filter
@@ -783,7 +801,35 @@ data-ajax="search, selector, url"
 <ul id="live-result" aria-live="polite"><li>Enter a creature name.</li></ul>
 ```
 
-**See also:** [data-field: keep](https://js.kumbia.app/contents/data-field-keep.html), [data-filter: text](https://js.kumbia.app/contents/data-filter-text.html)
+**See also:** [data-field: keep](https://js.kumbia.app/contents/data-field-keep.html), [data-files: pick](https://js.kumbia.app/contents/data-files-pick.html)
+
+## data-files: pick
+
+[Web reference](https://js.kumbia.app/contents/data-files-pick.html)
+
+Collect local files from the picker or by dropping them, without sending a request.
+
+```html
+data-files="pick, count, size[, videoSize]"
+```
+
+**Parameters:** count: maximum number of files. size: maximum MiB per file; optional videoSize overrides it for video. Put a native file input inside a direct label and a direct ul for previews. Add a direct output for errors.
+
+**Result:** Updates the native FileList. A file can be removed with its ×, and the same field works with multipart forms. Sets data-dragging only while a file is over the group.
+
+**Errors and notes:** Use multiple to accumulate files. A direct hidden input can flag removal of a saved preview (the value is set to 1); a hidden direct button can supply an accessible, localized remove button. File conversion and authoritative validation belong on the server.
+
+### Examples
+
+```html
+<section data-files="pick, 3, 5" aria-label="Attachments">
+	<ul hidden></ul>
+	<label>Choose or drop files <input type="file" name="files[]" accept="image/*,video/*" multiple></label>
+	<output aria-live="polite" hidden></output>
+</section>
+```
+
+**See also:** [data-ajax: search](https://js.kumbia.app/contents/data-ajax-search.html), [data-filter: text](https://js.kumbia.app/contents/data-filter-text.html)
 
 ## data-filter: text
 
@@ -830,7 +876,7 @@ Use minlength to start filtering only after enough characters. With novalidate, 
 <ul id="games"><li>Dragonbane</li><li>HeroQuest</li></ul>
 ```
 
-**See also:** [data-ajax: search](https://js.kumbia.app/contents/data-ajax-search.html), [data-ajax: load](https://js.kumbia.app/contents/data-ajax-load.html)
+**See also:** [data-files: pick](https://js.kumbia.app/contents/data-files-pick.html), [data-ajax: load](https://js.kumbia.app/contents/data-ajax-load.html)
 
 ## data-ajax: load
 

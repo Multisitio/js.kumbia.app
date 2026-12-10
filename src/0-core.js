@@ -1,4 +1,4 @@
-/* KumbiaJS 3.2.1 | Derived from ROLEplus Componentes and Fichas */
+/* KumbiaJS 3.3.0 | Derived from ROLEplus Componentes and Fichas */
 ((global) => {
 	"use strict";
 

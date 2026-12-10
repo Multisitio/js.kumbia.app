@@ -107,12 +107,13 @@
 			}
 			AutoScroll.prune(false);
 			Realtime.prune();
+			Files.prune();
 		});
 		observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-ch"] });
 	}
 
 	const Kumbia = {
-		version: "3.2.1",
+		version: "3.3.0",
 		config(opts) {
 			Object.assign(CONFIG, opts || {});
 			return Kumbia;
@@ -125,6 +126,7 @@
 			if (!events) {
 				events = new AbortController();
 				const options = { signal: events.signal };
+				Files.bind(events.signal);
 				global.addEventListener("online", Realtime.resume, options);
 				global.addEventListener("offline", Realtime.offline, options);
 				global.addEventListener("pagehide", Realtime.stop, options);

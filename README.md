@@ -22,13 +22,19 @@ A declaration uses one family and a stable command shape: operation, target, arg
 
 An argument with commas can use double quotes inside a single-quoted HTML attribute. A literal double quote inside that argument is doubled. URLs and form methods stay in native attributes when available. Loading trusted same-origin server fragments does not make the library an HTML sanitizer.
 
-The current download is /javascript/kumbia-3.2.1.js. The 3.1 and 3.0 downloads remain unchanged. The unversioned /javascript/kumbia.js stays on 2.6.0 for existing consumers. Version 3 does not read 2.x declarations. Update the markup and bundle together; the Migration page gives the family mapping. Clipboard and share require a secure context; the automated checks double the browser APIs.
+The current download is /javascript/kumbia-3.3.0.js. The 3.1 and 3.0 downloads remain unchanged. The unversioned /javascript/kumbia.js stays on 2.6.0 for existing consumers. Version 3 does not read 2.x declarations. Update the markup and bundle together; the Migration page gives the family mapping. Clipboard and share require a secure context; the automated checks double the browser APIs.
 
 ## Local filter
 
     data-filter="text, #games > li, strong"
 
 Filter rows already on the page, without AJAX. The last argument is optional and selects what to search inside each row. Enter can still submit a native form.
+
+## Attachments
+
+    data-files="pick, 4, 5, 24"
+
+Pick, drop, preview and remove files before form submission. Use a native file control within a label and a list for previews. See Files in the reference.
 
 ## Live channels
     data-ch="replace, /chat/sse?ch=sheet_42, /sheets/summary/42"

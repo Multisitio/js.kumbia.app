@@ -6,7 +6,7 @@
     [
       [
         "Start in 2 minutes",
-        "Use KumbiaJS to add interactive behavior with data attributes. You only need a modern browser and the downloaded script. Save the sample as index.html beside kumbia-3.2.1.js, then open it and press Toggle message. No CSS framework or server is required for this example.",
+        "Use KumbiaJS to add interactive behavior with data attributes. You only need a modern browser and the downloaded script. Save the sample as index.html beside kumbia-3.3.0.js, then open it and press Toggle message. No CSS framework or server is required for this example.",
         "<button type=\"button\" data-effect=\"toggle, #hello\">Toggle message</button>\n<p id=\"hello\" hidden>Hello, KumbiaJS!</p>"
       ],
       [
@@ -68,6 +68,18 @@
         "Search with AJAX",
         "Try dragon, goblin, or wolf. Paste and mobile input also work. The endpoint receives keywords; a late response cannot overwrite the newest query.",
         "<label>Search creatures\n\t<input type=\"search\" data-ajax=\"search, #live-result, /demos/fragment.php?kind=search\" autocomplete=\"off\">\n</label>\n<ul id=\"live-result\" aria-live=\"polite\"><li>Enter a creature name.</li></ul>"
+      ]
+    ]
+  ],
+  [
+    "Files",
+    "files",
+    "Choose or drop local attachments, preview them and remove them before submitting a native form.",
+    [
+      [
+        "Choose or drop",
+        "Try selecting an image or dragging it over this group. Nothing is uploaded.",
+        "<section data-files=\"pick, 3, 5\" aria-label=\"Attachments\">\n\t<ul hidden></ul>\n\t<label>Choose or drop files <input type=\"file\" name=\"files[]\" accept=\"image/*,video/*\" multiple></label>\n\t<output aria-live=\"polite\" hidden></output>\n</section>"
       ]
     ]
   ],
