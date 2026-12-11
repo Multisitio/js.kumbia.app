@@ -580,7 +580,7 @@ The bundle also exposes window.Kumbia for use in external scripts.
 
 ### Lifecycle and plugins
 
-Kumbia.version identifies the bundle. config(options) updates debug, headers, credentials and cache; use(plugin) calls the plugin with Kumbia, utils and fx. rescan() starts or reuses delegated listeners and looks for auto-scroll and removal markers. destroy() removes those listeners and observers; rescan() can start them again.
+Kumbia.version is the bundle version (the string 3.3.0 in this release). config(options) updates debug, channelIdleMs, headers, credentials and cache. Configuration updates are shallow: omitted options keep their values and supplying headers replaces the configured header set. use(plugin) calls a function immediately with Kumbia, utils and fx; its return value is ignored, non-functions are ignored, and synchronous exceptions propagate. config(), use() and rescan() return Kumbia for chaining. rescan() scans auto-scroll containers, removal markers and channels without duplicating active bindings. destroy() returns undefined, removes the shared listeners and mutation observer, disconnects auto-scroll and stops channels. It does not reset configuration or cancel ordinary AJAX already in flight. It is not a cancellation API for effects already started; an auto-scroll frame already queued may run once. To restart, call rescan().
 
 ```javascript
 Kumbia.config({ debug: true });
@@ -1507,17 +1507,17 @@ Trusted server HTML can include a removal marker. It removes the target by its n
 
 [Web reference](https://js.kumbia.app/contents/config.html)
 
-Set options for future framework operations.
+Update the framework's shared configuration.
 
 ```javascript
 Kumbia.config(options)
 ```
 
-**Parameters:** options: debug, headers, credentials, cache or channelIdleMs.
+**Parameters:** options: debug (default false) enables console diagnostics; channelIdleMs (default 0, disabled) sets the channel idle timeout in milliseconds; headers (default X-Requested-With: XMLHttpRequest), credentials (default same-origin) and cache (default no-store) configure framework fetches.
 
 **Result:** Returns Kumbia for chaining.
 
-**Errors and notes:** Do not put secrets in frontend configuration. channelIdleMs must exceed an expected heartbeat interval.
+**Errors and notes:** Omitted options keep their previous values. Passing headers replaces the entire configured header set; it does not merge it with the previous set. A fetch can additionally supply per-request headers. Do not put secrets in frontend configuration. If using a heartbeat, set the idle timeout longer than its interval.
 
 ### Examples
 
@@ -1537,17 +1537,17 @@ Initialize a plugin using the public API.
 Kumbia.use(plugin)
 ```
 
-**Parameters:** plugin: function called with Kumbia, utils and fx.
+**Parameters:** plugin: a function called immediately with Kumbia, Kumbia.utils and Kumbia.fx, in that order.
 
-**Result:** Returns Kumbia. Non-functions are ignored.
+**Result:** Returns Kumbia for chaining. A non-function is ignored; the callback's return value is not used.
 
-**Errors and notes:** Only load JavaScript you trust.
+**Errors and notes:** A synchronous exception thrown by the callback propagates to the caller. Only load JavaScript you trust.
 
 ### Examples
 
 ```javascript
-Kumbia.use(function (kumbia) {
-\tconsole.log(kumbia.version);
+Kumbia.use(function (kumbia, utils, effects) {
+	console.log(kumbia.version, utils.toQuery({ page: 1 }), effects);
 });
 ```
 
@@ -1557,7 +1557,7 @@ Kumbia.use(function (kumbia) {
 
 [Web reference](https://js.kumbia.app/contents/rescan.html)
 
-Start or restart the shared observers and delegated bindings.
+Scan the document for auto-scroll containers, removal markers and channel subscriptions.
 
 ```javascript
 Kumbia.rescan()
@@ -1565,9 +1565,9 @@ Kumbia.rescan()
 
 **Parameters:** No parameters.
 
-**Result:** Returns Kumbia. Existing bindings are reused.
+**Result:** Returns Kumbia for chaining. Repeated calls reuse active delegated listeners, observers and existing channel subscriptions.
 
-**Errors and notes:** Ordinary DOM additions are observed automatically.
+**Errors and notes:** Normally new nodes are observed automatically after startup. Call rescan() to start framework bindings again after destroy().
 
 ### Examples
 
@@ -1581,7 +1581,7 @@ Kumbia.rescan();
 
 [Web reference](https://js.kumbia.app/contents/destroy.html)
 
-Stop the framework’s shared bindings, observers and channels.
+Remove the framework’s shared listeners and mutation observer, disconnect auto-scroll observers and stop channel subscriptions.
 
 ```javascript
 Kumbia.destroy()
@@ -1589,9 +1589,9 @@ Kumbia.destroy()
 
 **Parameters:** No parameters.
 
-**Result:** Returns undefined. A later rescan restarts the listeners.
+**Result:** Returns undefined. A later rescan() can restart the framework.
 
-**Errors and notes:** It does not undo earlier changes to the DOM.
+**Errors and notes:** Does not roll back DOM changes, reset configuration or cancel an ordinary AJAX request already in flight. destroy() is not a cancellation API for effects already started; an auto-scroll frame already queued may run once.
 
 ### Examples
 

@@ -277,7 +277,7 @@
     [
       [
         "Lifecycle and plugins",
-        "Kumbia.version identifies the bundle. config(options) updates debug, headers, credentials and cache; use(plugin) calls the plugin with Kumbia, utils and fx. rescan() starts or reuses delegated listeners and looks for auto-scroll and removal markers. destroy() removes those listeners and observers; rescan() can start them again.",
+        "Kumbia.version is the bundle version (the string 3.3.0 in this release). config(options) updates debug, channelIdleMs, headers, credentials and cache. Configuration updates are shallow: omitted options keep their values and supplying headers replaces the configured header set. use(plugin) calls a function immediately with Kumbia, utils and fx; its return value is ignored, non-functions are ignored, and synchronous exceptions propagate. config(), use() and rescan() return Kumbia for chaining. rescan() scans auto-scroll containers, removal markers and channels without duplicating active bindings. destroy() returns undefined, removes the shared listeners and mutation observer, disconnects auto-scroll and stops channels. It does not reset configuration or cancel ordinary AJAX already in flight. It is not a cancellation API for effects already started; an auto-scroll frame already queued may run once. To restart, call rescan().",
         "Kumbia.config({ debug: true });\nKumbia.use(function (kumbia, utils, effects) {\n\tconsole.log(kumbia.version, utils.toQuery({ page: 1 }), effects);\n});",
         false
       ],

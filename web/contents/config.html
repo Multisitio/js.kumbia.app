@@ -107,13 +107,13 @@
 			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
 			<section>
 				<h1><span aria-hidden="true">👉</span> config()</h1>
-				<p>Set options for future framework operations.</p>
+				<p>Update the framework&#x27;s shared configuration.</p>
 <p><a href="/contents/api.html"><span aria-hidden="true">⮞</span> JavaScript API</a></p>
 <h2 id="syntax">Syntax</h2>
 <code data-language="javascript">Kumbia<span data-token="punctuation">.</span>config<span data-token="punctuation">(</span>options<span data-token="punctuation">)</span></code>
-<h2>Parameters</h2><p>options: debug, headers, credentials, cache or channelIdleMs.</p>
+<h2>Parameters</h2><p>options: debug (default false) enables console diagnostics; channelIdleMs (default 0, disabled) sets the channel idle timeout in milliseconds; headers (default X-Requested-With: XMLHttpRequest), credentials (default same-origin) and cache (default no-store) configure framework fetches.</p>
 <h2>Result</h2><p>Returns Kumbia for chaining.</p>
-<h2>Errors and notes</h2><p>Do not put secrets in frontend configuration. channelIdleMs must exceed an expected heartbeat interval.</p>
+<h2>Errors and notes</h2><p>Omitted options keep their previous values. Passing headers replaces the entire configured header set; it does not merge it with the previous set. A fetch can additionally supply per-request headers. Do not put secrets in frontend configuration. If using a heartbeat, set the idle timeout longer than its interval.</p>
 <h2 id="examples">Examples <span aria-hidden="true">👇</span></h2>
 <code data-language="javascript">Kumbia<span data-token="punctuation">.</span>config<span data-token="punctuation">(</span><span data-token="punctuation">{</span> debug<span data-token="punctuation">:</span> <span data-token="keyword">true</span> <span data-token="punctuation">}</span><span data-token="punctuation">)</span><span data-token="punctuation">;</span></code>
 <h2>See also</h2><ul><li><a href="/contents/data-dom-remove-id.html">data-dom: remove-id</a></li><li><a href="/contents/use.html">use()</a></li></ul>

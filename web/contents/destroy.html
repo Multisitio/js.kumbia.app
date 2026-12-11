@@ -107,13 +107,13 @@
 			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
 			<section>
 				<h1><span aria-hidden="true">👉</span> destroy()</h1>
-				<p>Stop the framework’s shared bindings, observers and channels.</p>
+				<p>Remove the framework’s shared listeners and mutation observer, disconnect auto-scroll observers and stop channel subscriptions.</p>
 <p><a href="/contents/api.html"><span aria-hidden="true">⮞</span> JavaScript API</a></p>
 <h2 id="syntax">Syntax</h2>
 <code data-language="javascript">Kumbia<span data-token="punctuation">.</span>destroy<span data-token="punctuation">(</span><span data-token="punctuation">)</span></code>
 <h2>Parameters</h2><p>No parameters.</p>
-<h2>Result</h2><p>Returns undefined. A later rescan restarts the listeners.</p>
-<h2>Errors and notes</h2><p>It does not undo earlier changes to the DOM.</p>
+<h2>Result</h2><p>Returns undefined. A later rescan() can restart the framework.</p>
+<h2>Errors and notes</h2><p>Does not roll back DOM changes, reset configuration or cancel an ordinary AJAX request already in flight. destroy() is not a cancellation API for effects already started; an auto-scroll frame already queued may run once.</p>
 <h2 id="examples">Examples <span aria-hidden="true">👇</span></h2>
 <code data-language="javascript">Kumbia<span data-token="punctuation">.</span>destroy<span data-token="punctuation">(</span><span data-token="punctuation">)</span><span data-token="punctuation">;</span>
 Kumbia<span data-token="punctuation">.</span>rescan<span data-token="punctuation">(</span><span data-token="punctuation">)</span><span data-token="punctuation">;</span></code>

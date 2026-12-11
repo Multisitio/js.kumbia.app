@@ -111,12 +111,12 @@
 <p><a href="/contents/api.html"><span aria-hidden="true">⮞</span> JavaScript API</a></p>
 <h2 id="syntax">Syntax</h2>
 <code data-language="javascript">Kumbia<span data-token="punctuation">.</span>use<span data-token="punctuation">(</span>plugin<span data-token="punctuation">)</span></code>
-<h2>Parameters</h2><p>plugin: function called with Kumbia, utils and fx.</p>
-<h2>Result</h2><p>Returns Kumbia. Non-functions are ignored.</p>
-<h2>Errors and notes</h2><p>Only load JavaScript you trust.</p>
+<h2>Parameters</h2><p>plugin: a function called immediately with Kumbia, Kumbia.utils and Kumbia.fx, in that order.</p>
+<h2>Result</h2><p>Returns Kumbia for chaining. A non-function is ignored; the callback&#x27;s return value is not used.</p>
+<h2>Errors and notes</h2><p>A synchronous exception thrown by the callback propagates to the caller. Only load JavaScript you trust.</p>
 <h2 id="examples">Examples <span aria-hidden="true">👇</span></h2>
-<code data-language="javascript">Kumbia<span data-token="punctuation">.</span>use<span data-token="punctuation">(</span><span data-token="keyword">function</span> <span data-token="punctuation">(</span>kumbia<span data-token="punctuation">)</span> <span data-token="punctuation">{</span>
-\tconsole<span data-token="punctuation">.</span>log<span data-token="punctuation">(</span>kumbia<span data-token="punctuation">.</span>version<span data-token="punctuation">)</span><span data-token="punctuation">;</span>
+<code data-language="javascript">Kumbia<span data-token="punctuation">.</span>use<span data-token="punctuation">(</span><span data-token="keyword">function</span> <span data-token="punctuation">(</span>kumbia<span data-token="punctuation">,</span> utils<span data-token="punctuation">,</span> effects<span data-token="punctuation">)</span> <span data-token="punctuation">{</span>
+	console<span data-token="punctuation">.</span>log<span data-token="punctuation">(</span>kumbia<span data-token="punctuation">.</span>version<span data-token="punctuation">,</span> utils<span data-token="punctuation">.</span>toQuery<span data-token="punctuation">(</span><span data-token="punctuation">{</span> page<span data-token="punctuation">:</span> <span data-token="number">1</span> <span data-token="punctuation">}</span><span data-token="punctuation">)</span><span data-token="punctuation">,</span> effects<span data-token="punctuation">)</span><span data-token="punctuation">;</span>
 <span data-token="punctuation">}</span><span data-token="punctuation">)</span><span data-token="punctuation">;</span></code>
 <h2>See also</h2><ul><li><a href="/contents/config.html">config()</a></li><li><a href="/contents/rescan.html">rescan()</a></li></ul>
 			</section>

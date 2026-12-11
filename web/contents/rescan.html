@@ -107,13 +107,13 @@
 			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
 			<section>
 				<h1><span aria-hidden="true">👉</span> rescan()</h1>
-				<p>Start or restart the shared observers and delegated bindings.</p>
+				<p>Scan the document for auto-scroll containers, removal markers and channel subscriptions.</p>
 <p><a href="/contents/api.html"><span aria-hidden="true">⮞</span> JavaScript API</a></p>
 <h2 id="syntax">Syntax</h2>
 <code data-language="javascript">Kumbia<span data-token="punctuation">.</span>rescan<span data-token="punctuation">(</span><span data-token="punctuation">)</span></code>
 <h2>Parameters</h2><p>No parameters.</p>
-<h2>Result</h2><p>Returns Kumbia. Existing bindings are reused.</p>
-<h2>Errors and notes</h2><p>Ordinary DOM additions are observed automatically.</p>
+<h2>Result</h2><p>Returns Kumbia for chaining. Repeated calls reuse active delegated listeners, observers and existing channel subscriptions.</p>
+<h2>Errors and notes</h2><p>Normally new nodes are observed automatically after startup. Call rescan() to start framework bindings again after destroy().</p>
 <h2 id="examples">Examples <span aria-hidden="true">👇</span></h2>
 <code data-language="javascript">Kumbia<span data-token="punctuation">.</span>rescan<span data-token="punctuation">(</span><span data-token="punctuation">)</span><span data-token="punctuation">;</span></code>
 <h2>See also</h2><ul><li><a href="/contents/use.html">use()</a></li><li><a href="/contents/destroy.html">destroy()</a></li></ul>
