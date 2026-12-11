@@ -59,3 +59,6 @@
 - Versioned minified downloads: Build from the exact published source with
   rJSmin 1.2.3, retaining license comments. Verify browser behavior and the
   public JS response by hash; do not overwrite the unminified release.
+
+- Use kumbia-<version>.min.js as the canonical minified CDN URL, with no
+  cache-busting query string. Keep already-published aliases compatible.

@@ -11,6 +11,7 @@
 ## 3.3.0 · 10 December 2026
 
 - Added declarative file selection, drag and drop, previews and removal with data-files="pick".
+- [Minified CDN build](https://js.kumbia.app/javascript/kumbia-3.3.0.min.js): Same 3.3.0 code, at a versioned URL without a query string.
 - [Download](https://js.kumbia.app/javascript/kumbia-3.3.0.js) · [Source change](https://github.com/Multisitio/js.kumbia.app/commit/29f0bca)
 
 ## 3.2.1 · 9 December 2026
