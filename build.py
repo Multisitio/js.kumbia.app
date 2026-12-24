@@ -110,6 +110,8 @@ for title, slug, intro, examples in sections:
 	if slug == 'introduction':
 		min_link = '<p><a download href="/javascript/kumbia-3.3.0.min.js">Download minified 3.3.0</a></p>' if version == '3.3.0' else ''
 		body.append(f'<p><a role="button" download href="/javascript/{filename}">Download KumbiaJS {version}</a></p>{min_link}<p><a href="#quick-start">Start in 2 minutes</a> · <a href="/reference.md">Reference (Markdown)</a> · <a href="/changelog.md">Changelog</a></p>')
+	if slug == 'introduction':
+		body.append('<hr>\n' + (root / 'docs/introduction-principles.html').read_text(encoding='utf-8').rstrip())
 	if slug == 'channels':
 		body.append('<p><a role="button" download href="/kumbia-channel-demo.zip">Download the PHP + KumbiaJS demo</a></p>')
 	for heading, description, code, *flags in examples:
