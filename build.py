@@ -6,6 +6,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from docs.highlight import highlight
 from docs.methods import Methods, inline_label
+from docs.attributes import Attributes
 
 root = Path(__file__).resolve().parent
 web = root / 'web'
@@ -28,6 +29,7 @@ sections = json.loads((root / 'docs/reference.json').read_text(encoding='utf-8')
 (web / 'contents').mkdir(exist_ok=True)
 
 methods = Methods(root, sections)
+attributes = Attributes(root, methods)
 reading_order = [
 	(title, slug, '/' if slug == 'introduction' else methods.url(slug))
 	for title, slug, *_ in sections
@@ -61,8 +63,8 @@ def layout(title, slug, body):
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{escape(title)} | KumbiaJS</title>
-	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120715">
-	<link rel="stylesheet" href="/css/docs.css?v={style_version}-github-ribbon-1">
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=261225-data-action">
+	<link rel="stylesheet" href="/css/docs.css?v={style_version}-github-ribbon-1-data-action">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/{filename}" defer></script>
 	<script src="/javascript/docs.js?v={style_version}" defer></script>
@@ -77,6 +79,7 @@ def layout(title, slug, body):
 		<section data-doc-layout aria-label="Documentation">
 			<aside id="aside-reference" aria-label="Reference">
 				<ul>{menu}</ul>
+				{attributes.navigation(slug)}
 			</aside>
 			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
 			<section>
@@ -140,7 +143,7 @@ for title, slug, intro, examples in sections:
 		colored = highlight(source, language)
 		fence = '`' * max([3, *(len(part) + 1 for part in re.findall(r'`+', source))])
 		reference.extend([fence + language, source.rstrip('\n'), fence, ''])
-		body.append(f'<details><summary>{nav_label}</summary><code data-language="{language}">{colored}</code></details>')
+		body.append(f'<details><summary>{nav_label}</summary><section><code data-language="{language}">{colored}</code></section></details>')
 	if slug == 'introduction':
 			body.append('<p>Previous 3.x: <a download href="/javascript/kumbia-3.2.1.js">3.2.1</a> · <a download href="/javascript/kumbia-3.2.0.js">3.2.0</a> · <a download href="/javascript/kumbia-3.1.0.js">3.1.0</a> · <a download href="/javascript/kumbia-3.0.0.js">3.0.0</a>. Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>')
 	page = layout(title, slug, '\n'.join(body))
@@ -155,6 +158,14 @@ for entry in methods.entries:
 	(web / address.removeprefix(base).lstrip('/')).write_text(
 		layout(entry['label'], entry['slug'], body), encoding='utf-8', newline='\n'
 	)
+	reference.extend(markdown)
+
+for entry in attributes.entries:
+	address = base + methods.url(entry['name'])
+	SubElement(SubElement(sitemap, 'url'), 'loc').text = address
+	body, markdown = attributes.page(entry)
+	(web / address.removeprefix(base).lstrip('/')).write_text(
+		layout(entry['name'], entry['name'], body), encoding='utf-8', newline='\n')
 	reference.extend(markdown)
 
 (web / 'reference.md').write_text('\n'.join(reference), encoding='utf-8', newline='\n')

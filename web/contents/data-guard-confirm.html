@@ -4,8 +4,8 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>data-guard: confirm | KumbiaJS</title>
-	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120715">
-	<link rel="stylesheet" href="/css/docs.css?v=261208-reference-family-links-github-ribbon-1">
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=261225-data-action">
+	<link rel="stylesheet" href="/css/docs.css?v=261208-reference-family-links-github-ribbon-1-data-action">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/kumbia-3.3.0.js" defer></script>
 	<script src="/javascript/docs.js?v=261208-reference-family-links" defer></script>
@@ -103,6 +103,7 @@
 <li><a href="/contents/scroll-disconnect.html"><span aria-hidden="true">✦</span> scroll.disconnect()</a></li>
 <li><a href="/contents/kumbia-error.html"><span aria-hidden="true">✦</span> kumbia:error</a></li>
 </ul></li></ul>
+				<details><summary>Data attributes</summary><a href="/contents/data-action.html">data-action</a><a href="/contents/data-ajax.html">data-ajax</a><a href="/contents/data-attr.html">data-attr</a><a href="/contents/data-autoscroll.html">data-autoscroll</a><a href="/contents/data-ch.html">data-ch</a><a href="/contents/data-class.html">data-class</a><a href="/contents/data-dialog.html">data-dialog</a><a href="/contents/data-dialog-close.html">data-dialog-close</a><a href="/contents/data-dom.html">data-dom</a><a href="/contents/data-dragging.html">data-dragging</a><a href="/contents/data-effect.html">data-effect</a><a href="/contents/data-field.html">data-field</a><a href="/contents/data-files.html">data-files</a><a href="/contents/data-filter.html">data-filter</a><a href="/contents/data-group.html">data-group</a><a href="/contents/data-guard.html">data-guard</a><a href="/contents/data-kumbia-replace-node.html">data-kumbia-replace-node</a><a href="/contents/data-popover-timeout.html">data-popover-timeout</a><a href="/contents/data-scroll.html">data-scroll</a><a href="/contents/data-scroll-direction.html">data-scroll-direction</a><a href="/contents/data-select.html">data-select</a></details>
 			</aside>
 			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
 			<section>
@@ -116,13 +117,17 @@
 <h2>Errors and notes</h2><p>Server-side authorization remains required for writes.</p>
 <h2 id="examples">Examples <span aria-hidden="true">👇</span></h2>
 <fieldset data-live-example><legend>Live example</legend>
-<p><button type="button" data-guard="confirm, Hide the example?" data-effect="hide, #confirm-target">Confirm hiding</button>
-<button type="button" data-effect="show, #confirm-target">Reset</button></p>
+<p>
+	<button type="button" data-guard="confirm, Hide the example?" data-effect="hide, #confirm-target">Confirm hiding</button>
+	<button type="button" data-effect="show, #confirm-target">Reset</button>
+</p>
 <p id="confirm-target">I stay visible if you cancel.</p>
 </fieldset>
-<details><summary>View HTML</summary><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-guard</span><span data-token="punctuation">=</span><span data-token="string">"confirm, Hide the example?"</span> <span data-token="attribute">data-effect</span><span data-token="punctuation">=</span><span data-token="string">"hide, #confirm-target"</span><span data-token="punctuation">&gt;</span>Confirm hiding<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
-<span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-effect</span><span data-token="punctuation">=</span><span data-token="string">"show, #confirm-target"</span><span data-token="punctuation">&gt;</span>Reset<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span>
-<span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"confirm-target"</span><span data-token="punctuation">&gt;</span>I stay visible if you cancel.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></details>
+<details><summary>View HTML</summary><section><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span>
+	<span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-guard</span><span data-token="punctuation">=</span><span data-token="string">"confirm, Hide the example?"</span> <span data-token="attribute">data-effect</span><span data-token="punctuation">=</span><span data-token="string">"hide, #confirm-target"</span><span data-token="punctuation">&gt;</span>Confirm hiding<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
+	<span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-effect</span><span data-token="punctuation">=</span><span data-token="string">"show, #confirm-target"</span><span data-token="punctuation">&gt;</span>Reset<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
+<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span>
+<span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"confirm-target"</span><span data-token="punctuation">&gt;</span>I stay visible if you cancel.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></section></details>
 <h2>See also</h2><ul><li><a href="/contents/data-action-alert.html">data-action: alert</a></li><li><a href="/contents/data-action-click.html">data-action: click</a></li></ul>
 			</section>
 		</section>

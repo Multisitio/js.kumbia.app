@@ -1,0 +1,197 @@
+[
+  {
+    "name": "data-action",
+    "description": "Perform a declarative action on click. In this example, the selected button is highlighted.",
+    "where": "Buttons and links; optional target selector where allowed.",
+    "values": "click, selector; active[, selector]; alert, message; copy[, selector]; share[, selector]. No action without the attribute.",
+    "notes": "Each action has its own method page. Copy and share depend on browser support and permissions; do not treat them as server actions.",
+    "method": "data-action-active",
+    "status": "stable"
+  },
+  {
+    "name": "data-ajax",
+    "description": "Request a trusted same-origin HTML fragment.",
+    "where": "On links, forms, live-search inputs or selects according to the operation.",
+    "values": "replace, selector (link/form); append or prepend, selector (form); search, selector, url (input); load, selector, url (select). Without it native behavior remains.",
+    "notes": "Responses must be trusted server-rendered HTML; validate and authorize writes server-side. Older live-search responses cannot overwrite newer ones.",
+    "method": "data-ajax-replace",
+    "status": "stable"
+  },
+  {
+    "name": "data-attr",
+    "description": "Write or alternate an allowed attribute.",
+    "where": "On a click control, addressing an existing target selector.",
+    "values": "set, selector, name, value; toggle, selector, name, a, b. No implicit operation.",
+    "notes": "Write policy supports title, aria-label, aria-pressed, aria-expanded, aria-current and password/text input type transitions; unsupported writes fail.",
+    "method": "data-attr-toggle",
+    "status": "stable"
+  },
+  {
+    "name": "data-autoscroll",
+    "description": "Scroll a target to its end when an effect shows it.",
+    "where": "Presence on the target element, with an explicit show or slide-down effect on a control.",
+    "values": "Presence only. Without it, show does not force the scroll position. This is separate from ongoing data-scroll: follow.",
+    "notes": "The target needs its own scrollable region. The framework schedules a frame and scrolls both axes to their ends.",
+    "method": null,
+    "example": "<button type=\"button\" data-effect=\"show, #auto-box\">Show scroll region</button>\n<section id=\"auto-box\" data-demo-scroll data-autoscroll hidden>\n\t<p>First line</p>\n\t<p>Second line</p>\n\t<p>Third line</p>\n\t<p>Fourth line</p>\n\t<p>Last line</p>\n</section>",
+    "status": "stable"
+  },
+  {
+    "name": "data-ch",
+    "description": "Listen for server notifications and update a fragment.",
+    "where": "On the target container whose contents should stay current.",
+    "values": "replace or append, stream URL, fragment URL[, sse or ws]. SSE is the default transport.",
+    "notes": "Use authorized same-origin endpoints; append requires a specific path. Connections are shared by stream URL, and reconnect requires server-side state recovery. The complete downloadable demo runs on a PHP server.",
+    "method": "data-ch-replace",
+    "status": "stable"
+  },
+  {
+    "name": "data-class",
+    "description": "Toggle a CSS class on matching elements.",
+    "where": "On a click control. Provide a CSS selector and an existing class name.",
+    "values": "toggle, selector, className. No default operation.",
+    "notes": "Use this when working with classes in consuming applications; it does not prescribe a KumbiaCSS class.",
+    "method": "data-class-toggle",
+    "status": "stable"
+  },
+  {
+    "name": "data-dialog",
+    "description": "Opt into opening an initial native modal on page load.",
+    "where": "On a visible, non-nested native dialog; this behaviour is only in the 3.8.1+ local candidate.",
+    "values": "open. The marker is consumed on the initial scan; omitted means no automatic opening.",
+    "notes": "Only one initial modal is opened, if none is already modal. Late AJAX fragments and unmarked dialogs do not open automatically. Not a feature of the published 3.3.0 distribution.",
+    "method": null,
+    "example": "<dialog id=\"dialog-start\" data-dialog=\"open\" aria-labelledby=\"dialog-start-title\">\n\t<header>\n\t\t<h2 id=\"dialog-start-title\">Information</h2>\n\t</header>\n\t<section>\n\t\t<p>This initial modal opens automatically.</p>\n\t</section>\n\t<footer>\n\t\t<button type=\"button\" command=\"close\" commandfor=\"dialog-start\">Close</button>\n\t</footer>\n</dialog>",
+    "status": "candidate"
+  },
+  {
+    "name": "data-dialog-close",
+    "description": "Navigate to a safe local destination when the initial modal closes.",
+    "where": "On the same native dialog as data-dialog=\"open\"; local 3.8.2 candidate only.",
+    "values": "A root-relative same-origin HTTP(S) path such as /radar. Omit for normal close. Absolute or network paths, backslashes, controls, spaces and credentials are rejected.",
+    "notes": "Native close replaces the history entry. Replacing content or destroying Kumbia does not navigate. Ordinary AJAX dialogs are unchanged.",
+    "method": null,
+    "example": "<dialog id=\"dialog-start\" data-dialog=\"open\" data-dialog-close=\"/radar\" aria-label=\"Sign in\">\n\t<section>\n\t\t<p>Sign-in information</p>\n\t</section>\n\t<footer>\n\t\t<button type=\"button\" command=\"close\" commandfor=\"dialog-start\">Close</button>\n\t</footer>\n</dialog>",
+    "status": "candidate"
+  },
+  {
+    "name": "data-dom",
+    "description": "Add or remove existing DOM elements.",
+    "where": "On click controls for remove and clone-append; remove-id is processed when trusted fragments are inserted or scanned.",
+    "values": "remove[, selector]; clone-append, source, selector; remove-id, elementId. No default operation.",
+    "notes": "Avoid duplicate element IDs; clone only a source that does not contain its destination. A removal marker is consumed after processing.",
+    "method": "data-dom-remove",
+    "status": "stable"
+  },
+  {
+    "name": "data-dragging",
+    "description": "Expose the temporary drag state of a file picker.",
+    "where": "KumbiaJS sets this attribute on a data-files container while a file is dragged over it. Application authors normally do not set it themselves.",
+    "values": "Presence while dragging; absent otherwise. There is no author-supplied value.",
+    "notes": "It is a generated state for styling. The validated native FileList remains the source of submission.",
+    "method": "data-files-pick",
+    "status": "stable"
+  },
+  {
+    "name": "data-effect",
+    "description": "Change visibility or animate an element on click.",
+    "where": "On a native button or link; optional selector targets an existing element.",
+    "values": "show, hide, toggle, fade-out or slide-down[, selector]. If selector is omitted the matched control is the target.",
+    "notes": "Animation respects reduced motion. Show clears the hidden state; hide leaves the element in the DOM.",
+    "method": "data-effect-toggle",
+    "status": "stable"
+  },
+  {
+    "name": "data-field",
+    "description": "Keep an otherwise successful field in a KumbiaJS form submission.",
+    "where": "On an input, textarea or select that is hidden by a containing element or legacy .hide.",
+    "values": "keep. Omitted fields under hidden containers are filtered by the KumbiaJS form logic; native hidden inputs already submit.",
+    "notes": "Does not override disabled, unnamed or unchecked controls. Server-side validation is still required.",
+    "method": "data-field-keep",
+    "status": "stable"
+  },
+  {
+    "name": "data-files",
+    "description": "Collect files locally from the native picker or drop zone.",
+    "where": "On a container with a direct label containing a file input, and a direct ul for previews. Optional direct output reports errors.",
+    "values": "pick, count, size[, videoSize]; numbers are positive integers, sizes in MiB. videoSize defaults to size; without multiple, at most one file.",
+    "notes": "Updates native FileList; remove buttons, reset and drop keep it synchronized. Do not send files until a form submission; enforce authoritative limits server-side.",
+    "method": "data-files-pick",
+    "status": "stable"
+  },
+  {
+    "name": "data-filter",
+    "description": "Filter existing rows locally as the user types.",
+    "where": "On an input; supply a row selector and optionally a field selector.",
+    "values": "text, rows[, field]. Default field is row text. An empty query or one shorter than minlength restores rows hidden by this filter.",
+    "notes": "No network request; case and accent insensitive. Previously hidden rows stay hidden. Emits kumbia:filter.",
+    "method": "data-filter-text",
+    "status": "stable"
+  },
+  {
+    "name": "data-group",
+    "description": "Identify content panels used by a grouped select.",
+    "where": "On the panels included in the scope of select[data-select=\"group, selector\"].",
+    "values": "The value must exactly match an option value. No default group is inferred.",
+    "notes": "Selecting a matching option shows its panel and hides the other panels in that scope. If no match exists, visibility stays unchanged.",
+    "method": "data-select-group",
+    "status": "stable"
+  },
+  {
+    "name": "data-guard",
+    "description": "Confirm before a native action or declarative click proceeds.",
+    "where": "On the same actionable element as the protected operation.",
+    "values": "confirm, message. Without it there is no confirmation guard.",
+    "notes": "Cancel prevents default behavior and stops propagation; this is a UI guard, not authorization.",
+    "method": "data-guard-confirm",
+    "status": "stable"
+  },
+  {
+    "name": "data-kumbia-replace-node",
+    "description": "Mark a secondary node replacement in a trusted AJAX POST response.",
+    "where": "On a hidden and inert top-level response wrapper with exactly one element child. The value identifies existing elements by selector.",
+    "values": "CSS selector, with required hidden and inert attributes; without such a wrapper ordinary fragment replacement applies.",
+    "notes": "A secondary replacement cannot overlap the primary target or another secondary target, and must match the existing element type. This is local source work, not the published 3.3.0 distribution.",
+    "method": null,
+    "example": "<span>Saved.</span>\n<span hidden inert data-kumbia-replace-node=\"#counter\">\n\t<small id=\"counter\">3</small>\n</span>",
+    "status": "source"
+  },
+  {
+    "name": "data-popover-timeout",
+    "description": "Close a native popover after a specified delay.",
+    "where": "On the popover target, not its opening button. The local source listens for the native beforetoggle event.",
+    "values": "A positive integer in milliseconds, at most 2147483647. Omitted or invalid means untimed.",
+    "notes": "The previous timer is cancelled when closing, reopening or destroying the library. Source-only behaviour, not included in the published 3.3.0 script.",
+    "method": null,
+    "example": "<button type=\"button\" popovertarget=\"notice\">Show notice</button>\n<aside id=\"notice\" popover data-popover-timeout=\"8000\">\n\t<p>This notice closes after eight seconds.</p>\n\t<button type=\"button\" popovertarget=\"notice\" popovertargetaction=\"hide\">Close</button>\n</aside>",
+    "status": "source"
+  },
+  {
+    "name": "data-scroll",
+    "description": "Follow appended content or opt in to direction-aware navigation.",
+    "where": "On a scrollable container for follow; the local source also detects a hide-down marker on document navigation.",
+    "values": "follow: force the region to its end initially and after children change. hide-down: local source opt-in to document scroll direction. No attribute means no opt-in.",
+    "notes": "The hide-down integration is source-only; presentation and keyboard focus are handled by the consuming CSS. Follow is documented in 3.3.0.",
+    "method": "data-scroll-follow",
+    "status": "stable"
+  },
+  {
+    "name": "data-scroll-direction",
+    "description": "Expose the direction of document movement.",
+    "where": "KumbiaJS local scroll-direction source sets this state on html when a data-scroll=\"hide-down\" marker exists.",
+    "values": "down while moving downward by at least 8 pixels; removed on upward movement or at the top. Do not author it as a static permanent state.",
+    "notes": "The consumer stylesheet decides presentation, including the keyboard focus exception. Not included in published 3.3.0.",
+    "method": null,
+    "example": "<nav data-scroll=\"hide-down\" aria-label=\"Primary\">\n\t<a href=\"/contents/data-scroll\">Scroll reference</a>\n</nav>\n<!-- When scrolling down, the local source sets data-scroll-direction=\"down\" on html. -->",
+    "status": "source"
+  },
+  {
+    "name": "data-select",
+    "description": "Navigate or toggle panels when a select changes.",
+    "where": "On a native select control.",
+    "values": "navigate, baseURL; group, scopeSelector. No default operation.",
+    "notes": "Navigate appends an encoded option path segment using a same-origin URL. Group matches the option value against data-group on panels.",
+    "method": "data-select-group",
+    "status": "stable"
+  }
+]

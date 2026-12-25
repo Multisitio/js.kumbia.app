@@ -91,7 +91,7 @@
       [
         "Filter as you type",
         "Type cafe without the accent, or paste Dragonbane. Clearing the field restores the matching set.",
-        "<label><span>Filter games</span>\n\t<input type=\"search\" data-filter=\"text, #local-games > li, strong\" placeholder=\"Type a title\" autocomplete=\"off\">\n</label>\n<ul id=\"local-games\">\n\t<li><strong>Café International</strong> · Board game</li>\n\t<li><strong>Dragonbane</strong> · Role-playing game</li>\n\t<li><strong>HeroQuest</strong> · Board game</li>\n</ul>"
+        "<label>\n\t<span>Filter games</span>\n\t<input type=\"search\" data-filter=\"text, #local-games > li, strong\" placeholder=\"Type a title\" autocomplete=\"off\">\n</label>\n<ul id=\"local-games\">\n\t<li><strong>Café International</strong> · Board game</li>\n\t<li><strong>Dragonbane</strong> · Role-playing game</li>\n\t<li><strong>HeroQuest</strong> · Board game</li>\n</ul>"
       ],
       [
         "Use Enter for a full search",
@@ -152,13 +152,13 @@
       ],
       [
         "Mark the active control",
-        "Move aria-current and the active class between matching controls.",
-        "<p><button type=\"button\" data-nav-option aria-current=\"true\" data-action=\"active, [data-nav-option]\">First</button>\n<button type=\"button\" data-nav-option data-action=\"active, [data-nav-option]\">Second</button></p>"
+        "Choose a button. KumbiaJS marks it current; KumbiaCSS highlights the selected action.",
+        "<section>\n\t<button type=\"button\" aria-current=\"true\" data-action=\"active\">First</button>\n\t<button type=\"button\" data-action=\"active\">Second</button>\n</section>"
       ],
       [
         "Alert and confirmation",
         "The browser provides the prompts. The confirm guard runs before the action; cancelling leaves the target untouched. This example uses fictional content only.",
-        "<p><button type=\"button\" data-action=\"alert, A native browser alert.\">Show an alert</button>\n<button type=\"button\" data-guard=\"confirm, Hide the example?\" data-effect=\"hide, #confirm-target\">Confirm hiding</button>\n<button type=\"button\" data-effect=\"show, #confirm-target\">Reset</button></p>\n<p id=\"confirm-target\">I stay visible if you cancel.</p>"
+        "<p>\n\t<button type=\"button\" data-action=\"alert, A native browser alert.\">Show an alert</button>\n\t<button type=\"button\" data-guard=\"confirm, Hide the example?\" data-effect=\"hide, #confirm-target\">Confirm hiding</button>\n\t<button type=\"button\" data-effect=\"show, #confirm-target\">Reset</button>\n</p>\n<p id=\"confirm-target\">I stay visible if you cancel.</p>"
       ],
       [
         "Activate another control",
@@ -261,7 +261,7 @@
       [
         "data-autoscroll",
         "Watch the log position when messages are added. This demo uses the same cloning action as the Actions page.",
-        "<button type=\"button\" data-dom=\"clone-append, #log-source li, #example-log\">Add a log entry</button>\n<ul id=\"log-source\" hidden><li>A new message arrived.</li></ul>\n<ol id=\"example-log\" data-demo-scroll data-scroll=\"follow\" tabindex=\"0\" aria-label=\"Example log\">\n\t<li>First entry</li>\n\t<li>Another entry</li>\n\t<li>Latest entry</li>\n</ol>"
+        "<button type=\"button\" data-dom=\"clone-append, #log-source li, #example-log\">Add a log entry</button>\n<ul id=\"log-source\" hidden>\n\t<li>A new message arrived.</li>\n</ul>\n<ol id=\"example-log\" data-demo-scroll data-scroll=\"follow\" tabindex=\"0\" aria-label=\"Example log\">\n\t<li>First entry</li>\n\t<li>Another entry</li>\n\t<li>Latest entry</li>\n</ol>"
       ],
       [
         "Remove an element by ID",

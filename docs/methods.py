@@ -82,7 +82,7 @@ class Methods:
 			if entry['slug'] == 'data-attr-toggle':
 				code = '\n'.join(line for line in code.splitlines() if 'data-attr="set,' not in line)
 			if entry['slug'] == 'data-guard-confirm':
-				code = code.replace('<p><button type="button" data-action="alert, A native browser alert.">Show an alert</button>\n','<p>')
+				code = code.replace('<p>\n\t<button type="button" data-action="alert, A native browser alert.">Show an alert</button>\n','<p>\n')
 			language = 'javascript' if entry['parent'] == 'api' else 'html'
 			result.append((title, description, code, not flags or flags[0], language))
 		if entry['slug'] == 'data-dom-remove-id':
@@ -121,7 +121,7 @@ class Methods:
 				md.extend([description, ''])
 			if live:
 				body.append('<fieldset data-live-example><legend>Live example</legend>\n' + code + '\n</fieldset>')
-				body.append('<details><summary>View HTML</summary>' + block(code, language) + '</details>')
+				body.append('<details><summary>View HTML</summary><section>' + block(code, language) + '</section></details>')
 			else:
 				body.append(block(code, language))
 			md.extend(fenced(code, language))

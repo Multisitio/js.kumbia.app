@@ -4,8 +4,8 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Introduction | KumbiaJS</title>
-	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120715">
-	<link rel="stylesheet" href="/css/docs.css?v=261208-reference-family-links-github-ribbon-1">
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=261225-data-action">
+	<link rel="stylesheet" href="/css/docs.css?v=261208-reference-family-links-github-ribbon-1-data-action">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/kumbia-3.3.0.js" defer></script>
 	<script src="/javascript/docs.js?v=261208-reference-family-links" defer></script>
@@ -103,6 +103,7 @@
 <li><a href="/contents/scroll-disconnect.html"><span aria-hidden="true">✦</span> scroll.disconnect()</a></li>
 <li><a href="/contents/kumbia-error.html"><span aria-hidden="true">✦</span> kumbia:error</a></li>
 </ul></li></ul>
+				<details><summary>Data attributes</summary><a href="/contents/data-action.html">data-action</a><a href="/contents/data-ajax.html">data-ajax</a><a href="/contents/data-attr.html">data-attr</a><a href="/contents/data-autoscroll.html">data-autoscroll</a><a href="/contents/data-ch.html">data-ch</a><a href="/contents/data-class.html">data-class</a><a href="/contents/data-dialog.html">data-dialog</a><a href="/contents/data-dialog-close.html">data-dialog-close</a><a href="/contents/data-dom.html">data-dom</a><a href="/contents/data-dragging.html">data-dragging</a><a href="/contents/data-effect.html">data-effect</a><a href="/contents/data-field.html">data-field</a><a href="/contents/data-files.html">data-files</a><a href="/contents/data-filter.html">data-filter</a><a href="/contents/data-group.html">data-group</a><a href="/contents/data-guard.html">data-guard</a><a href="/contents/data-kumbia-replace-node.html">data-kumbia-replace-node</a><a href="/contents/data-popover-timeout.html">data-popover-timeout</a><a href="/contents/data-scroll.html">data-scroll</a><a href="/contents/data-scroll-direction.html">data-scroll-direction</a><a href="/contents/data-select.html">data-select</a></details>
 			</aside>
 			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
 			<section>
@@ -126,9 +127,9 @@
 <button type="button" data-effect="toggle, #hello">Toggle message</button>
 <p id="hello" hidden>Hello, KumbiaJS!</p>
 </fieldset>
-<details><summary>View HTML</summary><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">script</span> <span data-token="attribute">src</span><span data-token="punctuation">=</span><span data-token="string">"kumbia-3.3.0.js"</span> <span data-token="attribute">defer</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">script</span><span data-token="punctuation">&gt;</span>
+<details><summary>View HTML</summary><section><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">script</span> <span data-token="attribute">src</span><span data-token="punctuation">=</span><span data-token="string">"kumbia-3.3.0.js"</span> <span data-token="attribute">defer</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">script</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="tag">button</span> <span data-token="attribute">type</span><span data-token="punctuation">=</span><span data-token="string">"button"</span> <span data-token="attribute">data-effect</span><span data-token="punctuation">=</span><span data-token="string">"toggle, #hello"</span><span data-token="punctuation">&gt;</span>Toggle message<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">button</span><span data-token="punctuation">&gt;</span>
-<span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"hello"</span> <span data-token="attribute">hidden</span><span data-token="punctuation">&gt;</span>Hello, KumbiaJS!<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></details>
+<span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"hello"</span> <span data-token="attribute">hidden</span><span data-token="punctuation">&gt;</span>Hello, KumbiaJS!<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></section></details>
 <hr><h2>One grammar, small families</h2><p>Put the operation first, then its arguments. The selector may be omitted where the action targets its own element. If an argument contains a comma, double-quote that field and use single quotes around the HTML attribute. Double a quote inside a quoted field.</p>
 <hr><h2>Requirements</h2><p>Use a modern browser over HTTP or HTTPS. AJAX expects trusted, same-origin HTML fragments. For writes, handle authentication, authorization and CSRF on the server. KumbiaJS is not a sanitizer or a router.</p>
 <p>Previous 3.x: <a download href="/javascript/kumbia-3.2.1.js">3.2.1</a> · <a download href="/javascript/kumbia-3.2.0.js">3.2.0</a> · <a download href="/javascript/kumbia-3.1.0.js">3.1.0</a> · <a download href="/javascript/kumbia-3.0.0.js">3.0.0</a>. Using the previous syntax? <a download href="/javascript/kumbia.js">Download KumbiaJS 2.6.0</a> or read the <a href="/contents/migration.html">migration guide</a>.</p>

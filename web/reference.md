@@ -149,7 +149,8 @@ Filter only the rows already in the page, without AJAX. Use Live search for requ
 Type cafe without the accent, or paste Dragonbane. Clearing the field restores the matching set.
 
 ```html
-<label><span>Filter games</span>
+<label>
+	<span>Filter games</span>
 	<input type="search" data-filter="text, #local-games > li, strong" placeholder="Type a title" autocomplete="off">
 </label>
 <ul id="local-games">
@@ -271,11 +272,13 @@ The same editable field changes visibility without copying its value. This toggl
 
 ### Mark the active control
 
-Move aria-current and the active class between matching controls.
+Choose a button. KumbiaJS marks it current; KumbiaCSS highlights the selected action.
 
 ```html
-<p><button type="button" data-nav-option aria-current="true" data-action="active, [data-nav-option]">First</button>
-<button type="button" data-nav-option data-action="active, [data-nav-option]">Second</button></p>
+<section>
+	<button type="button" aria-current="true" data-action="active">First</button>
+	<button type="button" data-action="active">Second</button>
+</section>
 ```
 
 ### Alert and confirmation
@@ -283,9 +286,11 @@ Move aria-current and the active class between matching controls.
 The browser provides the prompts. The confirm guard runs before the action; cancelling leaves the target untouched. This example uses fictional content only.
 
 ```html
-<p><button type="button" data-action="alert, A native browser alert.">Show an alert</button>
-<button type="button" data-guard="confirm, Hide the example?" data-effect="hide, #confirm-target">Confirm hiding</button>
-<button type="button" data-effect="show, #confirm-target">Reset</button></p>
+<p>
+	<button type="button" data-action="alert, A native browser alert.">Show an alert</button>
+	<button type="button" data-guard="confirm, Hide the example?" data-effect="hide, #confirm-target">Confirm hiding</button>
+	<button type="button" data-effect="show, #confirm-target">Reset</button>
+</p>
 <p id="confirm-target">I stay visible if you cancel.</p>
 ```
 
@@ -554,7 +559,9 @@ Watch the log position when messages are added. This demo uses the same cloning 
 
 ```html
 <button type="button" data-dom="clone-append, #log-source li, #example-log">Add a log entry</button>
-<ul id="log-source" hidden><li>A new message arrived.</li></ul>
+<ul id="log-source" hidden>
+	<li>A new message arrived.</li>
+</ul>
 <ol id="example-log" data-demo-scroll data-scroll="follow" tabindex="0" aria-label="Example log">
 	<li>First entry</li>
 	<li>Another entry</li>
@@ -855,7 +862,8 @@ data-filter="text, rows[, field]"
 Type cafe without the accent, or paste Dragonbane. Clearing the field restores the matching set.
 
 ```html
-<label><span>Filter games</span>
+<label>
+	<span>Filter games</span>
 	<input type="search" data-filter="text, #local-games > li, strong" placeholder="Type a title" autocomplete="off">
 </label>
 <ul id="local-games">
@@ -1172,8 +1180,10 @@ data-action="active[, selector]"
 ### Examples
 
 ```html
-<p><button type="button" data-nav-option aria-current="true" data-action="active, [data-nav-option]">First</button>
-<button type="button" data-nav-option data-action="active, [data-nav-option]">Second</button></p>
+<section>
+	<button type="button" aria-current="true" data-action="active">First</button>
+	<button type="button" data-action="active">Second</button>
+</section>
 ```
 
 **See also:** [data-attr: toggle](https://js.kumbia.app/contents/data-attr-toggle.html), [data-action: alert](https://js.kumbia.app/contents/data-action-alert.html)
@@ -1221,8 +1231,10 @@ data-guard="confirm, message"
 ### Examples
 
 ```html
-<p><button type="button" data-guard="confirm, Hide the example?" data-effect="hide, #confirm-target">Confirm hiding</button>
-<button type="button" data-effect="show, #confirm-target">Reset</button></p>
+<p>
+	<button type="button" data-guard="confirm, Hide the example?" data-effect="hide, #confirm-target">Confirm hiding</button>
+	<button type="button" data-effect="show, #confirm-target">Reset</button>
+</p>
 <p id="confirm-target">I stay visible if you cancel.</p>
 ```
 
@@ -1457,7 +1469,9 @@ data-scroll="follow"
 
 ```html
 <button type="button" data-dom="clone-append, #log-source li, #example-log">Add a log entry</button>
-<ul id="log-source" hidden><li>A new message arrived.</li></ul>
+<ul id="log-source" hidden>
+	<li>A new message arrived.</li>
+</ul>
 <ol id="example-log" data-demo-scroll data-scroll="follow" tabindex="0" aria-label="Example log">
 	<li>First entry</li>
 	<li>Another entry</li>
@@ -2051,3 +2065,503 @@ document.addEventListener("kumbia:error", function (event) {
 ```
 
 **See also:** [scroll.disconnect()](https://js.kumbia.app/contents/scroll-disconnect.html)
+
+## data-action
+
+[Web reference](https://js.kumbia.app/contents/data-action.html)
+
+Perform a declarative action on click. In this example, the selected button is highlighted.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** Buttons and links; optional target selector where allowed.
+
+**Values and default:** click, selector; active[, selector]; alert, message; copy[, selector]; share[, selector]. No action without the attribute.
+
+**Behaviour and notes:** Each action has its own method page. Copy and share depend on browser support and permissions; do not treat them as server actions.
+
+```html
+<section>
+	<button type="button" aria-current="true" data-action="active">First</button>
+	<button type="button" data-action="active">Second</button>
+</section>
+```
+
+**Operations:** [data-action: active](https://js.kumbia.app/contents/data-action-active.html), [data-action: alert](https://js.kumbia.app/contents/data-action-alert.html), [data-action: click](https://js.kumbia.app/contents/data-action-click.html), [data-action: copy](https://js.kumbia.app/contents/data-action-copy.html), [data-action: share](https://js.kumbia.app/contents/data-action-share.html)
+
+## data-ajax
+
+[Web reference](https://js.kumbia.app/contents/data-ajax.html)
+
+Request a trusted same-origin HTML fragment.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** On links, forms, live-search inputs or selects according to the operation.
+
+**Values and default:** replace, selector (link/form); append or prepend, selector (form); search, selector, url (input); load, selector, url (select). Without it native behavior remains.
+
+**Behaviour and notes:** Responses must be trusted server-rendered HTML; validate and authorize writes server-side. Older live-search responses cannot overwrite newer ones.
+
+```html
+<a href="/demos/fragment.php?kind=link" data-ajax="replace, #ajax-result">Load fragment</a>
+<p id="ajax-result" aria-live="polite">Waiting for the fragment.</p>
+```
+
+**Operations:** [data-ajax: replace](https://js.kumbia.app/contents/data-ajax-replace.html), [data-ajax: append](https://js.kumbia.app/contents/data-ajax-append.html), [data-ajax: prepend](https://js.kumbia.app/contents/data-ajax-prepend.html), [data-ajax: search](https://js.kumbia.app/contents/data-ajax-search.html), [data-ajax: load](https://js.kumbia.app/contents/data-ajax-load.html)
+
+## data-attr
+
+[Web reference](https://js.kumbia.app/contents/data-attr.html)
+
+Write or alternate an allowed attribute.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** On a click control, addressing an existing target selector.
+
+**Values and default:** set, selector, name, value; toggle, selector, name, a, b. No implicit operation.
+
+**Behaviour and notes:** Write policy supports title, aria-label, aria-pressed, aria-expanded, aria-current and password/text input type transitions; unsupported writes fail.
+
+```html
+<p data-field-group>
+	<label for="passphrase">
+		<span>Passphrase</span>
+		<input id="passphrase" type="password" placeholder=" " autocomplete="current-password">
+	</label>
+	<button type="button" data-attr="toggle, #passphrase, type, password, text" aria-controls="passphrase" aria-label="Show or hide passphrase" aria-pressed="false"></button>
+</p>
+```
+
+**Operations:** [data-attr: set](https://js.kumbia.app/contents/data-attr-set.html), [data-attr: toggle](https://js.kumbia.app/contents/data-attr-toggle.html)
+
+## data-autoscroll
+
+[Web reference](https://js.kumbia.app/contents/data-autoscroll.html)
+
+Scroll a target to its end when an effect shows it.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** Presence on the target element, with an explicit show or slide-down effect on a control.
+
+**Values and default:** Presence only. Without it, show does not force the scroll position. This is separate from ongoing data-scroll: follow.
+
+**Behaviour and notes:** The target needs its own scrollable region. The framework schedules a frame and scrolls both axes to their ends.
+
+```html
+<button type="button" data-effect="show, #auto-box">Show scroll region</button>
+<section id="auto-box" data-demo-scroll data-autoscroll hidden>
+	<p>First line</p>
+	<p>Second line</p>
+	<p>Third line</p>
+	<p>Fourth line</p>
+	<p>Last line</p>
+</section>
+```
+
+## data-ch
+
+[Web reference](https://js.kumbia.app/contents/data-ch.html)
+
+Listen for server notifications and update a fragment.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** On the target container whose contents should stay current.
+
+**Values and default:** replace or append, stream URL, fragment URL[, sse or ws]. SSE is the default transport.
+
+**Behaviour and notes:** Use authorized same-origin endpoints; append requires a specific path. Connections are shared by stream URL, and reconnect requires server-side state recovery. The complete downloadable demo runs on a PHP server.
+
+```html
+<section data-ch="replace, /chat/sse?ch=sheet_42, /sheets/summary/42">Sheet summary</section>
+```
+
+**Operations:** [data-ch: replace](https://js.kumbia.app/contents/data-ch-replace.html), [data-ch: append](https://js.kumbia.app/contents/data-ch-append.html)
+
+## data-class
+
+[Web reference](https://js.kumbia.app/contents/data-class.html)
+
+Toggle a CSS class on matching elements.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** On a click control. Provide a CSS selector and an existing class name.
+
+**Values and default:** toggle, selector, className. No default operation.
+
+**Behaviour and notes:** Use this when working with classes in consuming applications; it does not prescribe a KumbiaCSS class.
+
+```html
+<button type="button" data-class="toggle, #class-target, hide">Toggle the hide class</button>
+<p id="class-target">Only a class changes.</p>
+```
+
+**Operations:** [data-class: toggle](https://js.kumbia.app/contents/data-class-toggle.html)
+
+## data-dialog
+
+[Web reference](https://js.kumbia.app/contents/data-dialog.html)
+
+Opt into opening an initial native modal on page load.
+
+**Version:** Local 3.8.x candidate; not released with 3.3.0.
+
+**Where to use it:** On a visible, non-nested native dialog; this behaviour is only in the 3.8.1+ local candidate.
+
+**Values and default:** open. The marker is consumed on the initial scan; omitted means no automatic opening.
+
+**Behaviour and notes:** Only one initial modal is opened, if none is already modal. Late AJAX fragments and unmarked dialogs do not open automatically. Not a feature of the published 3.3.0 distribution.
+
+```html
+<dialog id="dialog-start" data-dialog="open" aria-labelledby="dialog-start-title">
+	<header>
+		<h2 id="dialog-start-title">Information</h2>
+	</header>
+	<section>
+		<p>This initial modal opens automatically.</p>
+	</section>
+	<footer>
+		<button type="button" command="close" commandfor="dialog-start">Close</button>
+	</footer>
+</dialog>
+```
+
+## data-dialog-close
+
+[Web reference](https://js.kumbia.app/contents/data-dialog-close.html)
+
+Navigate to a safe local destination when the initial modal closes.
+
+**Version:** Local 3.8.x candidate; not released with 3.3.0.
+
+**Where to use it:** On the same native dialog as data-dialog="open"; local 3.8.2 candidate only.
+
+**Values and default:** A root-relative same-origin HTTP(S) path such as /radar. Omit for normal close. Absolute or network paths, backslashes, controls, spaces and credentials are rejected.
+
+**Behaviour and notes:** Native close replaces the history entry. Replacing content or destroying Kumbia does not navigate. Ordinary AJAX dialogs are unchanged.
+
+```html
+<dialog id="dialog-start" data-dialog="open" data-dialog-close="/radar" aria-label="Sign in">
+	<section>
+		<p>Sign-in information</p>
+	</section>
+	<footer>
+		<button type="button" command="close" commandfor="dialog-start">Close</button>
+	</footer>
+</dialog>
+```
+
+## data-dom
+
+[Web reference](https://js.kumbia.app/contents/data-dom.html)
+
+Add or remove existing DOM elements.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** On click controls for remove and clone-append; remove-id is processed when trusted fragments are inserted or scanned.
+
+**Values and default:** remove[, selector]; clone-append, source, selector; remove-id, elementId. No default operation.
+
+**Behaviour and notes:** Avoid duplicate element IDs; clone only a source that does not contain its destination. A removal marker is consumed after processing.
+
+```html
+<p>Temporary item <button type="button" data-dom="remove, parent">Remove</button></p>
+```
+
+**Operations:** [data-dom: clone-append](https://js.kumbia.app/contents/data-dom-clone-append.html), [data-dom: remove](https://js.kumbia.app/contents/data-dom-remove.html), [data-dom: remove-id](https://js.kumbia.app/contents/data-dom-remove-id.html)
+
+## data-dragging
+
+[Web reference](https://js.kumbia.app/contents/data-dragging.html)
+
+Expose the temporary drag state of a file picker.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** KumbiaJS sets this attribute on a data-files container while a file is dragged over it. Application authors normally do not set it themselves.
+
+**Values and default:** Presence while dragging; absent otherwise. There is no author-supplied value.
+
+**Behaviour and notes:** It is a generated state for styling. The validated native FileList remains the source of submission.
+
+```html
+<section data-files="pick, 3, 5" aria-label="Attachments">
+	<ul hidden></ul>
+	<label>Choose or drop files <input type="file" name="files[]" accept="image/*,video/*" multiple></label>
+	<output aria-live="polite" hidden></output>
+</section>
+```
+
+**Operations:** [data-files: pick](https://js.kumbia.app/contents/data-files-pick.html)
+
+## data-effect
+
+[Web reference](https://js.kumbia.app/contents/data-effect.html)
+
+Change visibility or animate an element on click.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** On a native button or link; optional selector targets an existing element.
+
+**Values and default:** show, hide, toggle, fade-out or slide-down[, selector]. If selector is omitted the matched control is the target.
+
+**Behaviour and notes:** Animation respects reduced motion. Show clears the hidden state; hide leaves the element in the DOM.
+
+```html
+<button type="button" data-effect="toggle, #message">Toggle</button>
+<p id="message" hidden>Hello.</p>
+```
+
+**Operations:** [data-effect: show](https://js.kumbia.app/contents/data-effect-show.html), [data-effect: hide](https://js.kumbia.app/contents/data-effect-hide.html), [data-effect: toggle](https://js.kumbia.app/contents/data-effect-toggle.html), [data-effect: fade-out](https://js.kumbia.app/contents/data-effect-fade-out.html), [data-effect: slide-down](https://js.kumbia.app/contents/data-effect-slide-down.html)
+
+## data-field
+
+[Web reference](https://js.kumbia.app/contents/data-field.html)
+
+Keep an otherwise successful field in a KumbiaJS form submission.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** On an input, textarea or select that is hidden by a containing element or legacy .hide.
+
+**Values and default:** keep. Omitted fields under hidden containers are filtered by the KumbiaJS form logic; native hidden inputs already submit.
+
+**Behaviour and notes:** Does not override disabled, unnamed or unchecked controls. Server-side validation is still required.
+
+```html
+<form action="/demos/fragment.php" method="post" data-ajax="replace, #keep-result">
+	<label hidden><input name="message" value="Kept" data-field="keep"></label>
+	<button type="submit">Send the kept value</button>
+</form>
+<p id="keep-result" aria-live="polite">Waiting.</p>
+```
+
+**Operations:** [data-field: keep](https://js.kumbia.app/contents/data-field-keep.html)
+
+## data-files
+
+[Web reference](https://js.kumbia.app/contents/data-files.html)
+
+Collect files locally from the native picker or drop zone.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** On a container with a direct label containing a file input, and a direct ul for previews. Optional direct output reports errors.
+
+**Values and default:** pick, count, size[, videoSize]; numbers are positive integers, sizes in MiB. videoSize defaults to size; without multiple, at most one file.
+
+**Behaviour and notes:** Updates native FileList; remove buttons, reset and drop keep it synchronized. Do not send files until a form submission; enforce authoritative limits server-side.
+
+```html
+<section data-files="pick, 3, 5" aria-label="Attachments">
+	<ul hidden></ul>
+	<label>Choose or drop files <input type="file" name="files[]" accept="image/*,video/*" multiple></label>
+	<output aria-live="polite" hidden></output>
+</section>
+```
+
+**Operations:** [data-files: pick](https://js.kumbia.app/contents/data-files-pick.html)
+
+## data-filter
+
+[Web reference](https://js.kumbia.app/contents/data-filter.html)
+
+Filter existing rows locally as the user types.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** On an input; supply a row selector and optionally a field selector.
+
+**Values and default:** text, rows[, field]. Default field is row text. An empty query or one shorter than minlength restores rows hidden by this filter.
+
+**Behaviour and notes:** No network request; case and accent insensitive. Previously hidden rows stay hidden. Emits kumbia:filter.
+
+```html
+<label>
+	<span>Filter games</span>
+	<input type="search" data-filter="text, #local-games > li, strong" placeholder="Type a title" autocomplete="off">
+</label>
+<ul id="local-games">
+	<li><strong>Café International</strong> · Board game</li>
+	<li><strong>Dragonbane</strong> · Role-playing game</li>
+	<li><strong>HeroQuest</strong> · Board game</li>
+</ul>
+```
+
+**Operations:** [data-filter: text](https://js.kumbia.app/contents/data-filter-text.html)
+
+## data-group
+
+[Web reference](https://js.kumbia.app/contents/data-group.html)
+
+Identify content panels used by a grouped select.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** On the panels included in the scope of select[data-select="group, selector"].
+
+**Values and default:** The value must exactly match an option value. No default group is inferred.
+
+**Behaviour and notes:** Selecting a matching option shows its panel and hides the other panels in that scope. If no match exists, visibility stays unchanged.
+
+```html
+<label>Choose a format
+	<select data-select="group, [data-format-example]">
+		<option value="table">Board game</option>
+		<option value="role">Roleplaying</option>
+	</select>
+</label>
+<label data-format-example data-group="table">Board game <input></label>
+<label data-format-example data-group="role" hidden>Roleplaying game <input></label>
+```
+
+**Operations:** [data-select: group](https://js.kumbia.app/contents/data-select-group.html)
+
+## data-guard
+
+[Web reference](https://js.kumbia.app/contents/data-guard.html)
+
+Confirm before a native action or declarative click proceeds.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** On the same actionable element as the protected operation.
+
+**Values and default:** confirm, message. Without it there is no confirmation guard.
+
+**Behaviour and notes:** Cancel prevents default behavior and stops propagation; this is a UI guard, not authorization.
+
+```html
+<p>
+	<button type="button" data-guard="confirm, Hide the example?" data-effect="hide, #confirm-target">Confirm hiding</button>
+	<button type="button" data-effect="show, #confirm-target">Reset</button>
+</p>
+<p id="confirm-target">I stay visible if you cancel.</p>
+```
+
+**Operations:** [data-guard: confirm](https://js.kumbia.app/contents/data-guard-confirm.html)
+
+## data-kumbia-replace-node
+
+[Web reference](https://js.kumbia.app/contents/data-kumbia-replace-node.html)
+
+Mark a secondary node replacement in a trusted AJAX POST response.
+
+**Version:** Local source only; not included in the documented 3.3.0 distribution.
+
+**Where to use it:** On a hidden and inert top-level response wrapper with exactly one element child. The value identifies existing elements by selector.
+
+**Values and default:** CSS selector, with required hidden and inert attributes; without such a wrapper ordinary fragment replacement applies.
+
+**Behaviour and notes:** A secondary replacement cannot overlap the primary target or another secondary target, and must match the existing element type. This is local source work, not the published 3.3.0 distribution.
+
+```html
+<span>Saved.</span>
+<span hidden inert data-kumbia-replace-node="#counter">
+	<small id="counter">3</small>
+</span>
+```
+
+## data-popover-timeout
+
+[Web reference](https://js.kumbia.app/contents/data-popover-timeout.html)
+
+Close a native popover after a specified delay.
+
+**Version:** Local source only; not included in the documented 3.3.0 distribution.
+
+**Where to use it:** On the popover target, not its opening button. The local source listens for the native beforetoggle event.
+
+**Values and default:** A positive integer in milliseconds, at most 2147483647. Omitted or invalid means untimed.
+
+**Behaviour and notes:** The previous timer is cancelled when closing, reopening or destroying the library. Source-only behaviour, not included in the published 3.3.0 script.
+
+```html
+<button type="button" popovertarget="notice">Show notice</button>
+<aside id="notice" popover data-popover-timeout="8000">
+	<p>This notice closes after eight seconds.</p>
+	<button type="button" popovertarget="notice" popovertargetaction="hide">Close</button>
+</aside>
+```
+
+## data-scroll
+
+[Web reference](https://js.kumbia.app/contents/data-scroll.html)
+
+Follow appended content or opt in to direction-aware navigation.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** On a scrollable container for follow; the local source also detects a hide-down marker on document navigation.
+
+**Values and default:** follow: force the region to its end initially and after children change. hide-down: local source opt-in to document scroll direction. No attribute means no opt-in.
+
+**Behaviour and notes:** The hide-down integration is source-only; presentation and keyboard focus are handled by the consuming CSS. Follow is documented in 3.3.0.
+
+```html
+<button type="button" data-dom="clone-append, #log-source li, #example-log">Add a log entry</button>
+<ul id="log-source" hidden>
+	<li>A new message arrived.</li>
+</ul>
+<ol id="example-log" data-demo-scroll data-scroll="follow" tabindex="0" aria-label="Example log">
+	<li>First entry</li>
+	<li>Another entry</li>
+	<li>Latest entry</li>
+</ol>
+```
+
+**Operations:** [data-scroll: follow](https://js.kumbia.app/contents/data-scroll-follow.html)
+
+## data-scroll-direction
+
+[Web reference](https://js.kumbia.app/contents/data-scroll-direction.html)
+
+Expose the direction of document movement.
+
+**Version:** Local source only; not included in the documented 3.3.0 distribution.
+
+**Where to use it:** KumbiaJS local scroll-direction source sets this state on html when a data-scroll="hide-down" marker exists.
+
+**Values and default:** down while moving downward by at least 8 pixels; removed on upward movement or at the top. Do not author it as a static permanent state.
+
+**Behaviour and notes:** The consumer stylesheet decides presentation, including the keyboard focus exception. Not included in published 3.3.0.
+
+```html
+<nav data-scroll="hide-down" aria-label="Primary">
+	<a href="/contents/data-scroll">Scroll reference</a>
+</nav>
+<!-- When scrolling down, the local source sets data-scroll-direction="down" on html. -->
+```
+
+## data-select
+
+[Web reference](https://js.kumbia.app/contents/data-select.html)
+
+Navigate or toggle panels when a select changes.
+
+**Version:** Included in the 3.3.0 distribution.
+
+**Where to use it:** On a native select control.
+
+**Values and default:** navigate, baseURL; group, scopeSelector. No default operation.
+
+**Behaviour and notes:** Navigate appends an encoded option path segment using a same-origin URL. Group matches the option value against data-group on panels.
+
+```html
+<label>Choose a format
+	<select data-select="group, [data-format-example]">
+		<option value="table">Board game</option>
+		<option value="role">Roleplaying</option>
+	</select>
+</label>
+<label data-format-example data-group="table">Board game <input></label>
+<label data-format-example data-group="role" hidden>Roleplaying game <input></label>
+```
+
+**Operations:** [data-select: navigate](https://js.kumbia.app/contents/data-select-navigate.html), [data-select: group](https://js.kumbia.app/contents/data-select-group.html)

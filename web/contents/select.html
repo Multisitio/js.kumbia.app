@@ -4,8 +4,8 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Select | KumbiaJS</title>
-	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=26120715">
-	<link rel="stylesheet" href="/css/docs.css?v=261208-reference-family-links-github-ribbon-1">
+	<link rel="stylesheet" href="https://css.kumbia.app/css/kumbia.min.css?v=261225-data-action">
+	<link rel="stylesheet" href="/css/docs.css?v=261208-reference-family-links-github-ribbon-1-data-action">
 	<link rel="icon" href="/favicon.svg?v=261206-js" type="image/svg+xml" sizes="any">
 	<script src="/javascript/kumbia-3.3.0.js" defer></script>
 	<script src="/javascript/docs.js?v=261208-reference-family-links" defer></script>
@@ -103,6 +103,7 @@
 <li><a href="/contents/scroll-disconnect.html"><span aria-hidden="true">✦</span> scroll.disconnect()</a></li>
 <li><a href="/contents/kumbia-error.html"><span aria-hidden="true">✦</span> kumbia:error</a></li>
 </ul></li></ul>
+				<details><summary>Data attributes</summary><a href="/contents/data-action.html">data-action</a><a href="/contents/data-ajax.html">data-ajax</a><a href="/contents/data-attr.html">data-attr</a><a href="/contents/data-autoscroll.html">data-autoscroll</a><a href="/contents/data-ch.html">data-ch</a><a href="/contents/data-class.html">data-class</a><a href="/contents/data-dialog.html">data-dialog</a><a href="/contents/data-dialog-close.html">data-dialog-close</a><a href="/contents/data-dom.html">data-dom</a><a href="/contents/data-dragging.html">data-dragging</a><a href="/contents/data-effect.html">data-effect</a><a href="/contents/data-field.html">data-field</a><a href="/contents/data-files.html">data-files</a><a href="/contents/data-filter.html">data-filter</a><a href="/contents/data-group.html">data-group</a><a href="/contents/data-guard.html">data-guard</a><a href="/contents/data-kumbia-replace-node.html">data-kumbia-replace-node</a><a href="/contents/data-popover-timeout.html">data-popover-timeout</a><a href="/contents/data-scroll.html">data-scroll</a><a href="/contents/data-scroll-direction.html">data-scroll-direction</a><a href="/contents/data-select.html">data-select</a></details>
 			</aside>
 			<a href="#overlay" id="overlay" aria-label="Close menu"></a>
 			<section>
@@ -119,14 +120,14 @@
 </label>
 <p id="select-result" aria-live="polite">No color selected.</p>
 </fieldset>
-<details><summary>View HTML</summary><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>Choose a color
+<details><summary>View HTML</summary><section><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>Choose a color
 	<span data-token="punctuation">&lt;</span><span data-token="tag">select</span> <span data-token="attribute">data-ajax</span><span data-token="punctuation">=</span><span data-token="string">"load, #select-result, /demos/choice"</span><span data-token="punctuation">&gt;</span>
 		<span data-token="punctuation">&lt;</span><span data-token="tag">option</span> <span data-token="attribute">value</span><span data-token="punctuation">=</span><span data-token="string">""</span><span data-token="punctuation">&gt;</span>Choose…<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">option</span><span data-token="punctuation">&gt;</span>
 		<span data-token="punctuation">&lt;</span><span data-token="tag">option</span> <span data-token="attribute">value</span><span data-token="punctuation">=</span><span data-token="string">"green.html"</span><span data-token="punctuation">&gt;</span>Green<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">option</span><span data-token="punctuation">&gt;</span>
 		<span data-token="punctuation">&lt;</span><span data-token="tag">option</span> <span data-token="attribute">value</span><span data-token="punctuation">=</span><span data-token="string">"blue.html"</span><span data-token="punctuation">&gt;</span>Blue<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">option</span><span data-token="punctuation">&gt;</span>
 	<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">select</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>
-<span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"select-result"</span> <span data-token="attribute">aria-live</span><span data-token="punctuation">=</span><span data-token="string">"polite"</span><span data-token="punctuation">&gt;</span>No color selected.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></details>
+<span data-token="punctuation">&lt;</span><span data-token="tag">p</span> <span data-token="attribute">id</span><span data-token="punctuation">=</span><span data-token="string">"select-result"</span> <span data-token="attribute">aria-live</span><span data-token="punctuation">=</span><span data-token="string">"polite"</span><span data-token="punctuation">&gt;</span>No color selected.<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">p</span><span data-token="punctuation">&gt;</span></code></section></details>
 <hr><h2>Navigate to a page</h2><p>Append the selected value as one path segment to the base URL. Navigation remains same-origin.</p>
 <fieldset data-live-example><legend>Live example</legend>
 <label>Go to a reference page
@@ -137,13 +138,13 @@
 	</select>
 </label>
 </fieldset>
-<details><summary>View HTML</summary><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>Go to a reference page
+<details><summary>View HTML</summary><section><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>Go to a reference page
 	<span data-token="punctuation">&lt;</span><span data-token="tag">select</span> <span data-token="attribute">data-select</span><span data-token="punctuation">=</span><span data-token="string">"navigate, /contents"</span><span data-token="punctuation">&gt;</span>
 		<span data-token="punctuation">&lt;</span><span data-token="tag">option</span> <span data-token="attribute">value</span><span data-token="punctuation">=</span><span data-token="string">""</span><span data-token="punctuation">&gt;</span>Choose…<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">option</span><span data-token="punctuation">&gt;</span>
 		<span data-token="punctuation">&lt;</span><span data-token="tag">option</span> <span data-token="attribute">value</span><span data-token="punctuation">=</span><span data-token="string">"effects.html"</span><span data-token="punctuation">&gt;</span>Effects<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">option</span><span data-token="punctuation">&gt;</span>
 		<span data-token="punctuation">&lt;</span><span data-token="tag">option</span> <span data-token="attribute">value</span><span data-token="punctuation">=</span><span data-token="string">"scroll.html"</span><span data-token="punctuation">&gt;</span>Auto-scroll<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">option</span><span data-token="punctuation">&gt;</span>
 	<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">select</span><span data-token="punctuation">&gt;</span>
-<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span></code></details>
+<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span></code></section></details>
 <hr><h2>Switch visible groups</h2><p>The selector locates the groups. Only the data-group matching the selected value is shown. Switching keeps any values you typed.</p>
 <fieldset data-live-example><legend>Live example</legend>
 <label>Choose a format
@@ -155,14 +156,14 @@
 <label data-format-example data-group="table">Board game <input></label>
 <label data-format-example data-group="role" hidden>Roleplaying game <input></label>
 </fieldset>
-<details><summary>View HTML</summary><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>Choose a format
+<details><summary>View HTML</summary><section><code data-language="html"><span data-token="punctuation">&lt;</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>Choose a format
 	<span data-token="punctuation">&lt;</span><span data-token="tag">select</span> <span data-token="attribute">data-select</span><span data-token="punctuation">=</span><span data-token="string">"group, [data-format-example]"</span><span data-token="punctuation">&gt;</span>
 		<span data-token="punctuation">&lt;</span><span data-token="tag">option</span> <span data-token="attribute">value</span><span data-token="punctuation">=</span><span data-token="string">"table"</span><span data-token="punctuation">&gt;</span>Board game<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">option</span><span data-token="punctuation">&gt;</span>
 		<span data-token="punctuation">&lt;</span><span data-token="tag">option</span> <span data-token="attribute">value</span><span data-token="punctuation">=</span><span data-token="string">"role"</span><span data-token="punctuation">&gt;</span>Roleplaying<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">option</span><span data-token="punctuation">&gt;</span>
 	<span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">select</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>
 <span data-token="punctuation">&lt;</span><span data-token="tag">label</span> <span data-token="attribute">data-format-example</span> <span data-token="attribute">data-group</span><span data-token="punctuation">=</span><span data-token="string">"table"</span><span data-token="punctuation">&gt;</span>Board game <span data-token="punctuation">&lt;</span><span data-token="tag">input</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span>
-<span data-token="punctuation">&lt;</span><span data-token="tag">label</span> <span data-token="attribute">data-format-example</span> <span data-token="attribute">data-group</span><span data-token="punctuation">=</span><span data-token="string">"role"</span> <span data-token="attribute">hidden</span><span data-token="punctuation">&gt;</span>Roleplaying game <span data-token="punctuation">&lt;</span><span data-token="tag">input</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span></code></details>
+<span data-token="punctuation">&lt;</span><span data-token="tag">label</span> <span data-token="attribute">data-format-example</span> <span data-token="attribute">data-group</span><span data-token="punctuation">=</span><span data-token="string">"role"</span> <span data-token="attribute">hidden</span><span data-token="punctuation">&gt;</span>Roleplaying game <span data-token="punctuation">&lt;</span><span data-token="tag">input</span><span data-token="punctuation">&gt;</span><span data-token="punctuation">&lt;</span><span data-token="punctuation">/</span><span data-token="tag">label</span><span data-token="punctuation">&gt;</span></code></section></details>
 				<nav aria-label="Reference navigation"><a href="/contents/filter.html" rel="prev"><span aria-hidden="true">←</span> Local filter</a><a href="/contents/effects.html" rel="next">Effects <span aria-hidden="true">→</span></a></nav>
 			</section>
 		</section>
